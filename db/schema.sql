@@ -143,12 +143,12 @@ create unique index if not exists one_broadcast_award_per_team on public.score_e
 -- Badya University crews (art movements). Stable ids preserve saved progress,
 -- proof URLs and scores even if names or colours change later.
 insert into public.teams (id, name, color, mascot, god, chant) values
-  ('sapphire_scarabs', 'Azure Frescoes',   '#1f4e79', '🎨 Palette',   'The Fresco Master',  'Blue on blue, pigment true — Azure Frescoes, we paint you!'),
+('sapphire_scarabs', 'Azure Frescoes',   '#1f4e79', '🎨 Palette',   'The Fresco Master',  'Blue on blue, pigment true — Azure Frescoes, we paint you!'),
   ('crimson_cobras',   'Crimson Impastos', '#a93240', '🖌️ Brush',     'The Impasto Rebel',  'Thick paint, thicker pride — Crimson Impastos, brush aside!'),
   ('emerald_ibises',   'Verdant Sculptors','#246347', '🗿 Chisel',    'The Bronze Founder', 'Stone and bronze, form and line — Verdant Sculptors, divine!'),
   ('golden_jackals',   'Golden Mosaics',   '#94701d', '🔶 Tessera',   'The Gold Leaf Guild','Tesserae shine, gold leaves glow — Golden Mosaics, steal the show!'),
   ('violet_vultures',  'Violet Impressionists', '#7d3c98', '🎭 Beret', 'The Light Chaser',   'Light and haze, a violet blur — Violet Impressionists, we were here!')
-on conflict (id) do update set name=excluded.name, color=excluded.color, mascot=excluded.mascot, god=excluded.god, chant=excluded.chant;
+on conflict (id) do nothing;
 
 -- Host PIN (used by join.html + game.html). Default PIN: palette
 insert into public.settings (key, value) values

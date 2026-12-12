@@ -201,3 +201,69 @@ test('the database URL is found under any name Neon injects', async () => {
     Object.assign(process.env, saved);
   }
 });
+
+test('schema splitter keeps dollar-quoted function bodies whole', async () => {
+  const { splitSql } = await import('../lib/schema.js');
+  const statements = splitSql([
+    'create table t (a int);',
+    "create function f() returns int language plpgsql as $$ begin return 1; end $$;",
+    '-- a comment with a ; in it',
+    "create function g() returns int language sql as $body$ select 1; $body$;",
+    'select 1;',
+  ].join('\n'));
+  assert.equal(statements.length, 4);
+  assert.match(statements[1], /^\s*create function f/);
+  assert.match(statements[1], /end \$\$$/);
+  assert.match(statements[2], /select 1/);
+  assert.equal(statements.filter((s) => s.includes('return 1')).length, 1);
+});
+
+test('setup reports the installed schema and refuses unprotected re-applies', async () => {
+  // Fresh database already seeded by the harness, so GET is a status call.
+  let res = await call('/api/setup');
+  assert.equal(res.status, 200);
+  assert.equal(res.body.schema.installed, true);
+  assert.equal(res.body.schema.crews, 5);
+  assert.equal(res.body.schema.hostPinSet, true);
+
+  // Re-applying without the PIN is refused, and nothing changes.
+  res = await post('setup', {});
+  assert.equal(res.status, 403);
+  assert.match(res.body.error, /pinHash/);
+
+  // Wrong hash is refused too.
+  res = await post('setup', { pinHash: 'deadbeef' });
+  assert.equal(res.status, 403);
+
+  // With the right hash the idempotent schema applies cleanly and keeps data.
+  const before = await call('/api/snapshot');
+  res = await post('setup', { pinHash: sha256(PIN) });
+  assert.equal(res.status, 200, res.raw);
+  assert.ok(res.body.applied >= 60, `expected the full file, got ${res.body.applied}`);
+  assert.equal(res.body.schema.installed, true);
+  assert.equal(res.body.schema.crews, 5);
+  const after = await call('/api/snapshot');
+  assert.deepEqual(after.body.players, before.body.players, 'roster survives a re-apply');
+  assert.equal(after.body.settings.host_pin_sha256, before.body.settings.host_pin_sha256);
+});
+
+test('setup installs an entirely empty database without a PIN', async () => {
+  // Simulate the first-run case by dropping every table the schema owns.
+  const { sqlQuery } = await import('../lib/backend.js');
+  for (const table of ['broadcast_responses', 'host_broadcasts', 'secret_missions', 'finishes',
+    'game_meta', 'score_events', 'art_stops', 'players', 'settings', 'teams']) {
+    await sqlQuery(`drop table if exists public.${table} cascade`, []);
+  }
+  let res = await call('/api/setup');
+  assert.equal(res.body.schema.installed, false);
+
+  res = await post('setup', {});
+  assert.equal(res.status, 200, res.raw);
+  assert.equal(res.body.schema.installed, true);
+  assert.equal(res.body.schema.crews, 5);
+  assert.equal(res.body.schema.hostPinSet, true);
+
+  const snap = await call('/api/snapshot');
+  assert.equal(snap.body.teams.length, 5);
+  assert.equal(snap.body.settings.host_pin_sha256, sha256(PIN));
+});
