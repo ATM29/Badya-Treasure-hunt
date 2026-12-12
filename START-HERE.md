@@ -22,7 +22,8 @@ Nothing else. No Supabase project, no keys in the HTML, no build step.
 1. Open the Vercel project → **Storage** → **Create Database** → **Neon** → connect it to the project.
    Neon's integration adds the connection string automatically. Depending on the integration version it is called `DATABASE_URL`, `POSTGRES_URL`, `NEON_DATABASE_URL` or a prefixed variant — `lib/backend.js` accepts any of them, so no renaming is needed.
    **Redeploy after connecting**, because environment variables are only read by new deployments (Deployments → ⋯ → Redeploy).
-2. Open **Neon → SQL Editor** (from the Vercel storage tab) and paste the entire contents of [`db/schema.sql`](db/schema.sql). Run it.
+2. Install the tables — no SQL editor needed. Open **`/api/setup`** on the deployed site: the first visit reports what is missing, and an empty database installs `db/schema.sql` itself. (To re-apply on a database that already has data, send `POST {"pinHash": "<sha256 of the host PIN>"}`; the file is idempotent and never resets scores or progress.)
+   Prefer the SQL editor? Pasting all of [`db/schema.sql`](db/schema.sql) into **Neon → SQL Editor** does the same thing.
    - It creates the tables, the guard triggers, the RPCs and the five art crews.
    - It is idempotent: running it twice changes nothing and never wipes a game in progress.
 3. Sanity check:
