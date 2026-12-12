@@ -1,0 +1,2262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#151b2e" />
+<title>🖼️ Badya University · The Missing Masterpiece</title>
+<!-- Vercel Blob's browser client, bundled locally (assets/vercel-blob.js) so
+     uploads never depend on a third-party CDN and work offline-first on phones. -->
+<script src="assets/vercel-blob.js"></script>
+<script>window.upload = window.blob && window.blob.upload;</script>
+<style>
+  :root{
+    --ink:#151b2e;--ink-soft:#2d3550;--parchment:#f6f1e6;--paper:#fffdf7;
+    --canvas:#c8553d;--ochre:#c99a2e;--ochre-light:#eccf86;--verdigris:#2f6b5e;
+    --cobalt:#1f4e79;--plum:#7d3c98;--gallery:#5b5247;--hint:#7a6a4f;
+    --gold:var(--ochre);--gold-light:var(--ochre-light);--teal:var(--verdigris);--teal-dark:var(--ink);
+    --sand:var(--parchment);--red:#a93240;--green:#2f6b5e;--accent:var(--canvas);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{font-family:"Segoe UI",Tahoma,Verdana,sans-serif;color:var(--ink);background:var(--parchment);
+    line-height:1.45;padding-bottom:74px;min-height:100vh;}
+  .wrap{max-width:640px;margin:0 auto;padding:12px 12px 24px}
+  header.top{position:sticky;top:0;z-index:40;background:var(--ink);color:#fff;
+    margin:-12px -12px 12px;padding:10px 14px;display:flex;align-items:center;gap:10px;
+    box-shadow:0 4px 14px rgba(0,0,0,.25)}
+  header.top .team-pill{font-weight:800;font-size:14px;background:var(--accent);padding:5px 12px;border-radius:999px;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:55%}
+  header.top .score{margin-left:auto;font-weight:900;font-size:18px;color:var(--ochre-light)}
+  header.top .score small{display:block;font-size:9px;font-weight:700;color:#d8ccb4;letter-spacing:1px}
+  .card{background:var(--paper);border:1px solid #e3d9c4;border-radius:14px;padding:16px;margin:12px 0;
+    box-shadow:0 3px 10px rgba(0,0,0,.05)}
+  h1{font-size:22px;margin:.2em 0;color:var(--ink)}
+  h2{font-size:17px;margin:0 0 8px;color:var(--ink);border-bottom:3px solid var(--ochre);padding-bottom:6px}
+  .act-badge{display:inline-block;font-size:11px;font-weight:800;letter-spacing:1.5px;border-radius:999px;
+    padding:3px 12px;background:var(--ochre);color:#2b2104;margin-bottom:8px}
+  .act-badge.a2{background:var(--cobalt);color:#fff}
+  .stopnum{display:inline-flex;width:44px;height:44px;border-radius:50%;background:var(--cobalt);color:#fff;
+    font-weight:900;font-size:20px;align-items:center;justify-content:center;box-shadow:0 4px 10px rgba(0,0,0,.2)}
+  .riddle{background:#fbf6ea;border:1px dashed var(--ochre);border-radius:10px;padding:14px;font-style:italic;
+    font-size:16.5px;white-space:pre-line;margin:10px 0;color:#4a3b22}
+  .dare{background:#eef3ed;border-left:5px solid var(--verdigris);border-radius:8px;padding:12px 14px;font-size:15px;margin:10px 0}
+  .bonus{font-size:13px;color:var(--hint);margin-top:6px;font-style:italic}
+  input[type=text],input[type=password]{width:100%;padding:14px 12px;border-radius:10px;border:2px solid #d8cba9;font-size:17px;background:#fff;color:var(--ink)}
+  input[type=text]:focus,input[type=password]:focus{outline:none;border-color:var(--verdigris)}
+  .btn{display:block;width:100%;border:none;border-radius:11px;padding:15px;font-size:16px;font-weight:800;
+    cursor:pointer;text-align:center;text-decoration:none;margin-top:10px;font-family:inherit;color:inherit}
+  .btn:disabled{opacity:.5}
+  .btn.main{background:var(--verdigris);color:#fff}
+  .btn.gold{background:var(--ochre);color:#2b2104}
+  .btn.ghost{background:#fff;color:var(--ink);border:2px solid var(--verdigris)}
+  .btn.danger{background:#fff;color:var(--red);border:2px solid var(--red)}
+  .btn.small{display:inline-block;width:auto;padding:9px 14px;font-size:13px;border-radius:9px;margin-top:6px}
+  .row{display:flex;gap:8px}.row .btn{margin-top:0}
+  .msg{border-radius:10px;padding:10px 12px;margin-top:10px;font-weight:700;font-size:14px;display:none}
+  .msg.show{display:block}
+  .msg.ok{background:#eaf4ee;border:1px solid var(--green);color:#1c6b41}
+  .msg.err{background:#fdeef2;border:1px solid var(--red);color:#a5281b}
+  .msg.info{background:#eef2f7;border:1px solid var(--cobalt);color:#1f3d5c}
+  .teamgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .teamcard{border-radius:14px;padding:16px 10px;text-align:center;border:3px solid;cursor:pointer;background:#fff}
+  .teamcard:active{transform:scale(.97)}
+  .teamcard .ic{font-size:30px}
+  .teamcard .tn{font-weight:900;font-size:14px;margin-top:4px}
+  .teamcard .tg{font-size:11px;color:var(--hint)}
+  .countdown{font-size:44px;font-weight:900;color:var(--ink);text-align:center;
+    font-family:"Courier New",monospace;letter-spacing:2px;margin:14px 0 4px}
+  .letters{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:12px 0}
+  .lbox{width:40px;height:52px;border-radius:8px;background:#efe6cf;border:2px solid #d8cba9;
+    display:flex;align-items:center;justify-content:center;font-weight:900;font-size:24px;color:#c3b691;
+      position:relative;background-image:linear-gradient(155deg,#fbf7ee,#f1e9d6)}
+  .lbox.on{background:var(--ochre);border-color:#a87d16;color:#2b2104;animation:pop .4s ease}
+  .lbox .n{position:absolute;top:-7px;left:-5px;background:var(--ink);color:#fff;font-size:9px;
+    border-radius:6px;padding:1px 4px;font-weight:700}
+  .lbox.gap{margin-right:14px}
+  @keyframes pop{0%{transform:scale(.3) rotate(-12deg);opacity:0}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+  .words{display:flex;justify-content:center;gap:26px;font-weight:900;font-size:20px;color:var(--ink);letter-spacing:3px}
+  .words span.gapw{border-bottom:3px solid var(--ochre);padding-bottom:2px}
+  .reveal{position:fixed;inset:0;background:rgba(21,27,46,.95);z-index:100;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;color:#fff;text-align:center;padding:20px;animation:fade .3s}
+  @keyframes fade{from{opacity:0}to{opacity:1}}
+  .reveal .big{font-size:120px;font-weight:900;color:var(--ochre-light);animation:pop .6s ease;text-shadow:0 8px 30px rgba(0,0,0,.5);font-family:Georgia,serif}
+  .reveal .rw{font-size:20px;font-weight:800;margin-top:8px}
+  .progressbar{height:10px;background:#e5dcc4;border-radius:999px;overflow:hidden;margin:8px 0 4px}
+  .progressbar i{display:block;height:100%;background:linear-gradient(90deg,var(--verdigris),var(--ochre));border-radius:999px;transition:width .5s}
+  .progress-note{font-size:12px;color:var(--hint);text-align:right}
+  nav.bot{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:2px solid #e0d5b8;z-index:50;
+    display:flex;padding-bottom:env(safe-area-inset-bottom)}
+  nav.bot button{flex:1;background:none;border:none;padding:10px 2px 8px;font-size:11px;font-weight:800;
+    color:#8a7a5c;cursor:pointer;font-family:inherit}
+  nav.bot button .ic{display:block;font-size:20px}
+  nav.bot button.on{color:var(--ink)}
+  nav.bot button.on .ic{transform:translateY(-2px)}
+  .lbrow{display:flex;align-items:center;gap:10px;padding:10px 8px;border-bottom:1px solid #efe6cf}
+  .lbrow .rk{width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;font-weight:900;
+    display:flex;align-items:center;justify-content:center;font-size:14px}
+  .lbrow .nm{font-weight:800;font-size:14px;flex:1}
+  .lbrow .nm small{display:block;font-weight:600;font-size:11px;color:var(--hint)}
+  .lbrow .pts{font-weight:900;font-size:16px;color:var(--ink)}
+  .lbrow.me{background:#fbf1dc;border-radius:10px}
+  .pill{display:inline-block;font-size:10px;font-weight:800;padding:2px 8px;border-radius:999px;color:#fff;vertical-align:middle}
+  .timer{font-size:40px;font-weight:900;text-align:center;font-family:"Courier New",monospace;color:var(--ink)}
+  .timer.low{color:var(--red);animation:blink 1s infinite}
+  @keyframes blink{50%{opacity:.4}}
+  .gcard{background:linear-gradient(135deg,#fffdf7,#fbf1dc);border:2px solid var(--ochre);border-radius:14px;
+    padding:16px;margin:10px 0;box-shadow:0 6px 18px rgba(0,0,0,.1)}
+  .gcard h3{margin:0 0 8px;color:#2b2104;font-size:16px}
+  .qlabel{font-size:13px;font-weight:800;color:var(--ink);margin-top:12px}
+  .qtext{font-size:15px;font-weight:700;margin:3px 0 6px}
+  .hostbox details summary{cursor:pointer;font-weight:800;font-size:14px;color:var(--hint)}
+  .hidden{display:none!important}
+  .stamp{font-size:44px;text-align:center}
+  .tiny{font-size:12px;color:var(--hint)}
+  .center{text-align:center}
+  .roster-chip{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:8px}
+  .roster-chip span{font-size:11px;background:#efe6cf;border-radius:999px;padding:3px 9px;font-weight:700;color:#5a4a32}
+  .wrong-shake{animation:shake .4s}
+  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+  .loading{text-align:center;color:var(--hint);padding:18px;font-weight:600}
+  .frame{border:1px solid #d8c9a6;border-radius:12px;padding:10px;background:#fdf9f0;box-shadow:inset 0 0 0 6px #fffdf7, inset 0 0 0 7px #e3d9c4}
+  @media print{nav.bot,header.top{display:none}}
+</style>
+<link rel="stylesheet" href="art-theme.css" />
+</head>
+<body>
+
+<header class="top">
+  <span class="team-pill" id="teamPill">🎨 Pick an art crew</span>
+  <span class="score" id="scoreBox"><span id="scoreVal">0</span><small>POINTS</small></span>
+</header>
+
+<section class="gallery-banner" aria-label="Badya University art hunt"><span class="eyebrow">18 stops · one missing masterpiece</span><strong>The Missing Masterpiece</strong><p>A curator’s trail through the Badya University campus, painted in five colours</p><div class="brush-strip" aria-hidden="true"></div></section>
+<div class="wrap" id="gameContent">
+  <div id="msg" class="msg"></div>
+  <div id="screen"><div class="card center">Unpacking the gallery crates…</div></div>
+  <div id="pointsExtras"></div>
+</div>
+
+<nav class="bot">
+  <button id="tabPlay" class="on" onclick="go('play')"><span class="ic">🖼️</span>Trail</button>
+  <button id="tabLetters" onclick="go('letters')"><span class="ic">🔤</span>Letters</button>
+  <button id="tabBoard" onclick="go('board')"><span class="ic">🏆</span>Board</button>
+  <button id="tabHost" onclick="go('host')"><span class="ic">🔐</span>Host</button>
+</nav>
+
+<div id="broadcastLayer" role="dialog" aria-modal="true" aria-labelledby="broadcastTitle" hidden style="position:fixed;inset:0;z-index:10000;overflow:auto;background:#151b2e;padding:16px;color:#fff"></div>
+
+<input type="file" id="camera" accept="image/*" capture="environment" class="hidden" onchange="onPhoto(event)" />
+<input type="file" id="videoCam" accept="video/*" capture="environment" class="hidden" onchange="onVideo(event)" />
+
+<script>
+/* ============ CONFIG ============ */
+/* Entry mode: /play → player view (no Host tab), /host → host dashboard;
+   game.html?mode=play|host also works; plain game.html → everything. */
+const MODE=(()=>{const p=location.pathname.toLowerCase();
+  if(p.indexOf('host')>=0)return 'host';
+  if(p.indexOf('play')>=0)return 'play';
+  return (new URLSearchParams(location.search).get('mode')||'').toLowerCase();})();
+// Fixed per-crew orders: all start together, with distinct clues at every route position.
+// Keep venue IDs and letter slots stable for saved progress and host proof review.
+const ROUTES={
+ sapphire_scarabs:[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18],
+ crimson_cobras:[3,4,5,6,7,8,9,10,11,12,1,2,14,15,16,17,18,13],
+ emerald_ibises:[5,6,7,8,9,10,11,12,1,2,3,4,15,16,17,18,13,14],
+ golden_jackals:[8,9,10,11,12,1,2,3,4,5,6,7,16,17,18,13,14,15],
+ violet_vultures:[10,11,12,1,2,3,4,5,6,7,8,9,17,18,13,14,15,16]
+};
+const LETTERS='MOSAICMARBLESTATUE'.split('');
+
+const STOPS=[
+{n:1,loc:'The Main Fountain — Campus Courtyard',letter:'M',tier:1,
+ riddle:"Every masterpiece begins with a splash —\nhere water dances beneath the sun’s brass brush.\nFind the courtyard where the campus gathers,\nand let its ripples sketch your first line.",
+ dare:"Frame a living painting at the fountain: the whole crew becomes one famous canvas in a single still pose. No touching the water, no climbing.",
+ bonus:"★ Name your painting, then whisper its museum label to the camera. (+1)",
+ ans:['fountain','main fountain','courtyard','main courtyard','main fountain and courtyard']},
+{n:2,loc:'School of Fine Arts — Studio Wing',letter:'O',tier:1,
+ riddle:"Easels and turpentine, charcoal and clay —\nthe campus keeps its wildest colours here.\nFind the school where the first line of this hunt\nwas drawn before the trail was ever painted.",
+ dare:"Strike one exaggerated artist pose each: the tortured genius, the smug portrait, the melting sculpture. Hold the group freeze for five seconds.",
+ bonus:"★ Invent a movement name for your crew’s art. (+1)",
+ ans:['fine arts','school of fine arts','arts','art school','faculty of fine arts']},
+{n:3,loc:'School of Engineering — Workshop Hall',letter:'S',tier:1,
+ riddle:"Bridges, beams and blueprints bright,\nwhere measure meets imagination’s light.\nArt and science share this hall —\nfind the school that builds and draws.",
+ dare:"Create a ‘kinetic sculpture’ with your bodies: each teammate is one moving part, and the whole crew runs the machine for ten seconds.",
+ bonus:"★ Give your machine a pompous gallery title. (+2)",
+ ans:['engineering','school of engineering','engineer']},
+{n:4,loc:'School of Computer Science & Data Science',letter:'A',tier:1,
+ riddle:"Ones and zeroes, pixels and code,\nan algorithm walks a painted road.\nFind the school where digital brushes\nrender the future in bright new colours.",
+ dare:"Pose as one pixel each in a blocky ‘8-bit painting’. Snap the photo from a distance that keeps walkways clear.",
+ bonus:"★ Describe your pixel masterpiece in three words. (+1)",
+ ans:['computer science','computing','data science','computer','cs','school of computing']},
+{n:5,loc:'School of Business Administration & Applied Economics',letter:'I',tier:1,
+ riddle:"Ledgers and markets, a different kind of art —\nthe sculpture of value, the painting of charts.\nFind the school where numbers are framed\nand ambition is always in fine print.",
+ dare:"Mime an auction: one teammate is the auctioneer, the rest are priceless sculptures. Keep voices theatrical but low.",
+ bonus:"★ Auction an imaginary masterpiece in one breathless sentence. (+2)",
+ ans:['business','business administration','applied economics','economics','business school']},
+{n:6,loc:'School of Physical Therapy',letter:'C',tier:1,
+ riddle:"Movement is its medium, the body its clay —\nstretch and balance in a graceful display.\nFind the school where motion is studied\nand every joint becomes a brushstroke.",
+ dare:"Create a five-second slow-motion ‘frozen fountain’: everyone freezes mid-movement like a marble sculpture.",
+ bonus:"★ Caption your statue with a museum-style plaque. (+1)",
+ ans:['physical therapy','physiotherapy','pt','therapy']},
+{n:7,loc:'School of Dentistry — Clinical Labs',letter:'M',tier:1,
+ riddle:"White coats, bright lights, a smile as art —\nprecision here is measured part by part.\nFind the school where craft meets care\nand every grin is a tiny sculpture fair.",
+ dare:"Draw the world’s biggest imaginary smile with your hands, then pose as a giant toothbrush advert. No entering clinical areas.",
+ bonus:"★ Review imaginary toothpaste as if it were fine art. (+2)",
+ ans:['dentistry','dentist','dental','school of dentistry']},
+{n:8,loc:'School of Medicine — Teaching Hospital',letter:'A',tier:1,
+ riddle:"Anatomy is drawn like a Renaissance page,\nthe human form studied through every age.\nFind the school where art and healing meet,\nwith steady hands and careful feet.",
+ dare:"Recreate a famous anatomy sketch with your bodies: one teammate narrates like a museum guide for ten seconds.",
+ bonus:"★ Title your anatomy sketch in Latin-sounding nonsense. (+1)",
+ ans:['medicine','medical','school of medicine','hospital','teaching hospital']},
+{n:9,loc:'The Badya Library — Reading Mezzanine',letter:'R',tier:1,
+ riddle:"Shelves like a mosaic, spines in a row,\nwhere quiet minds let ideas grow.\nFind the library’s brightest hall —\nwhisper so the silence holds it all.",
+ dare:"Form a human bookshelf: each teammate is a different ‘book’ with a title whispered to the camera. Keep voices near-silent.",
+ bonus:"★ Invent a title for a book about your crew. (+1)",
+ ans:['library','the library','badya library','reading room']},
+{n:10,loc:'The Grand Auditorium — Main Stage',letter:'B',tier:1,
+ riddle:"Six hundred and fifty seats in a curve,\nwaiting for the applause you deserve.\nFind the theatre where every spotlight\npaints its players in gold and light.",
+ dare:"Perform a ten-second silent acceptance speech for ‘Best Crew in a Treasure Hunt’, complete with imaginary trophy. Stay off the stage unless the host says otherwise.",
+ bonus:"★ Thank an imaginary patron by name. (+1)",
+ ans:['auditorium','main auditorium','theatre','theater','auditorium theater','stage']},
+{n:11,loc:'Muse Pods — Creative Reflection Nooks',letter:'L',tier:1,
+ riddle:"Small quiet rooms for a wandering mind,\nwhere artists rest and ideas unwind.\nFind the pods made for muses to whisper —\nthen let your imagination grow crisper.",
+ dare:"Hold a thirty-second group ‘still life’ with one volunteer as the subject and everyone else as objects in the frame. Quiet and seated counts.",
+ bonus:"★ Name the imaginary fruit in your still life. (+1)",
+ ans:['muse pods','muse pod','pods','muse','muse room']},
+{n:12,loc:'The Food Court — Indoor & Al Fresco Dining',letter:'E',tier:1,
+ riddle:"Pods and platters, coffee and cake,\nwhere hungry artists take a break.\nFind the tables where the campus eats —\nfinish Act I before your next treat.",
+ dare:"Arrange an ‘edible still life’ with invisible food: everyone places one imaginary dish into the composition, then photograph the table from above.",
+ bonus:"★ Give your still life the longest possible French name. (+2)",
+ ans:['food court','cafeteria','dining','restaurant','food pods']},
+{n:13,loc:'The Badya Sports Complex — Futsal Court',letter:'S',tier:2,
+ riddle:"Green court, white lines, a moving mural —\nbodies in motion, quick and sure.\nFind the futsal ground where teamwork\nturns sport into performance art.",
+ dare:"Sculpt a five-second ‘athlete in motion’ freeze-frame: one person mid-action, everyone else capturing the energy around them.",
+ bonus:"★ Commentate your freeze-frame like an art critic. (+2)",
+ ans:['futsal','sports complex','sports','football','futsal court','sports court']},
+{n:14,loc:'The Padel & Tennis Courts — Outdoor Arena',letter:'T',tier:2,
+ riddle:"Rackets ready and sunlight thrown,\nwhere movement is art, and skill is shown.\nFind the outdoor courts that sparkle —\nand strike a pose before balls can startle.",
+ dare:"Recreate a classic sports-poster pose as a crew. Keep off the court surface if a match is running.",
+ bonus:"★ Design a crest for your crew’s imaginary national team. (+2)",
+ ans:['padel','tennis','courts','padel court','tennis court']},
+{n:15,loc:'The Jogging Track — Open-Air Circuit',letter:'A',tier:2,
+ riddle:"A ribbon of path under open sky,\nwhere long strides measure the day gone by.\nFind the track that loops like a brushstroke —\nwalk it, don’t sprint, and keep the pace slow.",
+ dare:"Create a one-minute ‘performance art lap’ in slow motion along a safe stretch. No running, no blocking other walkers.",
+ bonus:"★ Describe your performance in one curatorial sentence. (+2)",
+ ans:['jogging track','track','running track','jogging','circuit']},
+{n:16,loc:'The Sculpture Garden — Green Spaces',letter:'T',tier:2,
+ riddle:"Leaves and lawns and a whisper of stone,\nwhere the campus’s quietest art is grown.\nFind the green garden where sculptures rest —\nand let your bodies become its guests.",
+ dare:"Install a temporary ‘living sculpture’ of your own on the grass edge — no touching plants or existing sculptures, no leaving props behind.",
+ bonus:"★ Give your installation a plaque and an opening speech. (+2)",
+ ans:['garden','sculpture garden','green spaces','green space','park','sculpture']},
+{n:17,loc:'The Campus Store — Badya Merchandise',letter:'U',tier:2,
+ riddle:"A little shop with colours bold,\nwhere campus pride is bought and sold.\nFind the store of badges, caps and tees —\nand paint your crew in Badya’s degrees.",
+ dare:"Compose a museum-shop window display pose with imaginary merchandise. No purchases required.",
+ bonus:"★ Pitch an imaginary Badya art souvenir. (+2)",
+ ans:['campus store','store','merchandise','shop','badya store','badya merchandise']},
+{n:18,loc:'The Prayer Rooms & Reflection Courtyard',letter:'E',tier:2,
+ riddle:"A place of stillness, care and calm,\nwhere quiet heals like a soothing balm.\nFind the reflection courtyard outside —\nwalk softly, and let the art be your guide.",
+ dare:"Stand in a silent ‘still-life appreciation’ pose for eight seconds outside the prayer area. No noise, no obstruction, respectful of anyone praying.",
+ bonus:"★ Share one sentence on what stillness adds to art. (+2)",
+ ans:['prayer rooms','prayer room','prayer area','reflection courtyard','prayer']}
+];
+
+/* DARE OPTIONS START */
+const DARE_OPTIONS={
+  "1": [
+    {
+      "level": 1,
+      "title": "Fountain Critic",
+      "seconds": 10,
+      "requirements": [
+        "Introduce yourself as the campus’s least-qualified art critic",
+        "Declare the fountain a masterpiece in one loud sentence",
+        "End with an exaggerated gallery-owner bow"
+      ],
+      "proof": "video"
+    },
+    {
+      "level": 2,
+      "title": "Ripple Review",
+      "seconds": 20,
+      "requirements": [
+        "Introduce a review of the fountain as a live installation",
+        "Describe its ‘brushstrokes’ using only hand gestures",
+        "Interview an imaginary visitor with one ridiculous question",
+        "Finish with a freeze-frame critic pose"
+      ],
+      "proof": "video"
+    },
+    {
+      "level": 3,
+      "title": "The Fountain Vernissage",
+      "seconds": 30,
+      "requirements": [
+        "Host the opening night of the fountain exhibition",
+        "Assign each teammate a role: curator, artist, security, excited patron",
+        "Have a patron faint dramatically over its beauty",
+        "Reveal the ‘hidden meaning’ with total seriousness",
+        "Close with a synchronized ribbon-cutting pose"
+      ],
+      "proof": "video"
+    }
+  ],
+  "2": [
+    {
+      "level": 1,
+      "title": "Studio Muse",
+      "seconds": 10,
+      "requirements": [
+        "Pose as a sculptor’s muse for one dramatic second",
+        "Describe the statue you would chisel in three words",
+        "Hold the pose while one teammate ‘clicks’ an invisible camera"
+      ],
+      "proof": "video"
+    },
+    {
+      "level": 2,
+      "title": "Clay Fail",
+      "seconds": 20,
+      "requirements": [
+        "Introduce a live clay-sculpting demo",
+        "Have the ‘clay’ collapse at the worst moment",
+        "Deliver two contradictory artist excuses",
+        "End with everyone applauding the disaster"
+      ],
+      "proof": "video"
+    },
+    {
+      "level": 3,
+      "title": "The Fine Arts Recital",
+      "seconds": 30,
+      "requirements": [
+        "Stage a three-character art-school critique",
+        "Have the professor misunderstand the artwork completely",
+        "Reveal the true (and absurd) subject of the piece",
+        "Award an imaginary prize with a breathless speech",
+        "Finish with a slow-motion group sculpture"
+      ],
+      "proof": "video"
+    }
+  ],
+  "3": [
+    {
+      "level": 1,
+      "title": "Bridge Blueprint",
+      "seconds": 10,
+      "requirements": [
+        "Present an invisible blueprint to the crew",
+        "Point at one ‘load-bearing’ teammate",
+        "Finish with a confident engineering thumbs-up"
+      ],
+      "proof": "video"
+    },
+    {
+      "level": 2,
+      "title": "Kinetic Machine",
+      "seconds": 20,
+      "requirements": [
+        "Build a human machine where each teammate makes one sound",
+        "Start the machine slowly and speed it up",
+        "Have one part ‘break’ and freeze",
+        "Repair it with an invisible wrench and restart"
+      ],
+      "proof": "video"
+    },
+    {
+      "level": 3,
+      "title": "Engineering Art Show",
+      "seconds": 30,
+      "requirements": [
+        "Open a gallery of engineering ‘sculptures’",
+        "Have a visitor ask three increasingly silly questions",
+        "Reveal that the sculpture is actually a bridge",
+        "Walk an imaginary VIP across it",
+        "Finish with a synchronized ribbon-cut and bow"
+      ],
+      "proof": "video"
+    }
+  ],
+  "4": [
+    {
+      "level": 1,
+      "title": "Pixel Me",
+      "seconds": 10,
+      "requirements": [
+        "Strike a pose and hold it like a blocky video-game character",
+        "Announce your ‘pixel size’ out loud",
+        "Freeze for three seconds without blinking"
+      ],
+      "proof": "video"
+    },
+    {
+      "level": 2,
+      "title": "Internet Art",
+      "seconds": 20,
+      "requirements": [
+        "Host a tiny exhibition of digital art",
+        "Describe one download as if it were priceless",
+        "Have a teammate refresh the room dramatically",
+        "End with a synchronized ‘loading’ pose"
+      ],
+      "proof": "video"
+    },
+    {
+      "level": 3,
+      "title": "The Algorithm’s Masterpiece",
+      "seconds": 30,
+      "requirements": [
+        "Reveal an ‘algorithm’ that paints by itself",
+        "Have each teammate act out one step of the algorithm",
+        "Show the surprising final output",
+        "Interview the artist as if they were a mystery genius",
+        "Close with a PowerPoint-style pitch bow"
+      ],
+      "proof": "video"
+    }
+  ],
+  "5": [
+    {
+      "level": 1,
+      "title": "Auction Opener",
+      "seconds": 10,
+      "requirements": [
+        "Announce an imaginary masterpiece to the room",
+        "Set a starting bid of one imaginary coin",
+        "Drop the gavel with a dramatic pose"
+      ],
+      "proof": "video"
+    },
+    {
+      "level": 2,
+      "title": "Bid War",
+      "seconds": 20,
+      "requirements": [
+        "Run an auction with two rival imaginary bidders",
+        "Escalate the bids to an absurd number",
+        "Have the winner reveal they have no money",
+        "Auctioneer recovers with one triumphant line"
+      ],
+      "proof": "video"
+    },
+    {
+      "level": 3,
+      "title": "The Value of Art",
+      "seconds": 30,
+      "requirements": [
+        "Host a panel on whether the artwork is ‘worth it’",
+        "Give an economist, an artist and a tourist three conflicting opinions",
+        "Reveal the price tag and gasp together",
+        "Have one teammate faint slowly on cue",
+        "Finish with a synchronized ‘sold!’ pose"
+      ],
+      "proof": "video"
+    }
+  ],
+  "6": [
+    {
+      "level": 1,
+      "title": "Frozen Statue",
+      "seconds": 10,
+      "requirements": [
+        "Choose one body part and freeze the whole crew around it",
+        "Hold the pose for five seconds",
+        "Release with a loud ‘museum closes’ sigh"
+      ],
+      "proof": "video"
+    },
+    {
+      "level": 2,
+      "title": "Stretch the Canvas",
+      "seconds": 20,
+      "requirements": [
+        "Become one giant canvas where everyone is a corner",
+        "Slowly ‘stretch’ into the full shape",
+        "Have one corner wobble and recover",
+        "Hold the finished canvas for three seconds"
+      ],
+      "proof": "video"
+    },
+    {
+      "level": 3,
+      "title": "Motion Anatomy",
+      "seconds": 30,
+      "requirements": [
+        "Perform a slow-motion ‘anatomy sketch’ of the crew",
+        "Narrate each body part as if in a museum",
+        "Have one limb go on strike",
+        "Negotiate with the limb until it rejoins",
+        "Finish as a perfect synchronized sculpture"
+      ],
+      "proof": "video"
+    }
+  ],
+  "7": [
+    {
+      "level": 1,
+      "title": "Biggest Smile",
+      "seconds": 10,
+      "requirements": [
+        "Draw a giant invisible smile in the air",
+        "Pose as a giant toothbrush advert",
+        "Hold for three seconds"
+      ],
+      "proof": "video"
+    },
+    {
+      "level": 2,
+      "title": "Dental Gallery",
+      "seconds": 20,
+      "requirements": [
+        "Curate a gallery of imaginary dental art",
+        "Describe one piece as if it were priceless",
+        "Have the curator inspect the artwork with a tiny mirror",
+        "Finish with a synchronized ‘cheese’ pose"
+      ],
+      "proof": "video"
+    },
+    {
+      "level": 3,
+      "title": "Smile Makeover Show",
+      "seconds": 30,
+      "requirements": [
+        "Host a makeover show for a famous imaginary smile",
+        "Introduce the before and after ‘states’",
+        "Reveal the grand transformation with a drumroll",
+        "Have the audience (the crew) applaud in slow motion",
+        "Close with a group victory smile"
+      ],
+      "proof": "video"
+    }
+  ],
+  "8": [
+    {
+      "level": 1,
+      "title": "Sketch of a Hero",
+      "seconds": 10,
+      "requirements": [
+        "Pose as a hands-on-hips hero for one second",
+        "Explain the pose like a museum guide",
+        "End with a serious art-signature gesture"
+      ],
+      "proof": "video"
+    },
+    {
+      "level": 2,
+      "title": "Anatomy Class",
+      "seconds": 20,
+      "requirements": [
+        "Recreate one famous anatomy pose as a crew",
+        "Point out two imaginary details to the camera",
+        "Have one ‘student’ ask a ridiculous question",
+        "Hold the final pose for three seconds"
+      ],
+      "proof": "video"
+    },
+    {
+      "level": 3,
+      "title": "The Great Diagnosis",
+      "seconds": 30,
+      "requirements": [
+        "Stage a mystery where the museum’s masterpiece looks unwell",
+        "Assign a detective, a doctor and a suspicious frame role",
+        "Interrogate the frame with two dramatic questions",
+        "Reveal the harmless truth",
+        "Finish with a synchronized ‘case closed’ pose"
+      ],
+      "proof": "video"
+    }
+  ],
+  "9": [
+    {
+      "level": 1,
+      "title": "Book Spine",
+      "seconds": 10,
+      "requirements": [
+        "Stand like a book spine and announce your title",
+        "Whisper one sentence of the plot",
+        "End with a very quiet page-turn sound"
+      ],
+      "proof": "video"
+    },
+    {
+      "level": 2,
+      "title": "Silent Library Choir",
+      "seconds": 20,
+      "requirements": [
+        "Form a choir of imaginary books",
+        "Perform a totally silent song with gestures",
+        "Have one book fall off the shelf",
+        "Recover without making a sound"
+      ],
+      "proof": "video"
+    },
+    {
+      "level": 3,
+      "title": "The Librarian’s Masterpiece",
+      "seconds": 30,
+      "requirements": [
+        "Present a sculpture made entirely of imaginary books",
+        "Explain each tier as a different genre",
+        "Have a reader knock it over in slow motion",
+        "Rebuild it in a new and ridiculous order",
+        "Finish with a silent synchronized bow"
+      ],
+      "proof": "video"
+    }
+  ],
+  "10": [
+    {
+      "level": 1,
+      "title": "Acceptance Speech",
+      "seconds": 10,
+      "requirements": [
+        "Hold an imaginary golden trophy",
+        "Give a ten-second acceptance speech",
+        "Thank one imaginary patron by name"
+      ],
+      "proof": "video"
+    },
+    {
+      "level": 2,
+      "title": "Stage Fright",
+      "seconds": 20,
+      "requirements": [
+        "Introduce the crew’s ‘big performance’",
+        "Have one teammate freeze completely",
+        "Improve the moment into a dramatic monologue",
+        "End with a synchronized spotlight pose"
+      ],
+      "proof": "video"
+    },
+    {
+      "level": 3,
+      "title": "The Grand Premiere",
+      "seconds": 30,
+      "requirements": [
+        "Host a premiere for an imaginary play",
+        "Introduce the director, the star and the nervous critic",
+        "Have the curtain fall too early",
+        "Deliver a quick improvised encore",
+        "Close with a synchronized red-carpet pose"
+      ],
+      "proof": "video"
+    }
+  ],
+  "11": [
+    {
+      "level": 1,
+      "title": "Muse Whisper",
+      "seconds": 10,
+      "requirements": [
+        "Whisper one creative idea to the camera",
+        "Act out receiving it as a lightning bolt",
+        "Pose as a thinker for two seconds"
+      ],
+      "proof": "video"
+    },
+    {
+      "level": 2,
+      "title": "Still Life Table",
+      "seconds": 20,
+      "requirements": [
+        "Arrange a still life with the crew as objects",
+        "Name each object as if cataloguing it",
+        "Have one object sneeze",
+        "Restore the perfect still life and freeze"
+      ],
+      "proof": "video"
+    },
+    {
+      "level": 3,
+      "title": "The Idea Factory",
+      "seconds": 30,
+      "requirements": [
+        "Run a tiny ‘idea factory’ with assigned roles",
+        "Receive a silly idea and inspect it",
+        "Reject it, then quietly approve it",
+        "Package the idea for an imaginary client",
+        "Finish with a synchronized launch pose"
+      ],
+      "proof": "video"
+    }
+  ],
+  "12": [
+    {
+      "level": 1,
+      "title": "Edible Still Life",
+      "seconds": 10,
+      "requirements": [
+        "Place one imaginary dish into the composition",
+        "Name the dish with a French accent",
+        "Take a pretend overhead photograph"
+      ],
+      "proof": "video"
+    },
+    {
+      "level": 2,
+      "title": "Food Critic",
+      "seconds": 20,
+      "requirements": [
+        "Review an imaginary meal like fine art",
+        "Describe two ‘brushstrokes’ of flavour",
+        "Have a teammate disagree with you loudly",
+        "Agree on a single ridiculous rating"
+      ],
+      "proof": "video"
+    },
+    {
+      "level": 3,
+      "title": "The Last Supper Masterpiece",
+      "seconds": 30,
+      "requirements": [
+        "Recreate a famous group portrait with invisible food",
+        "Give each teammate a role and a dish",
+        "Announce the ‘hidden symbol’ in the table spread",
+        "Have one guest reach for the wrong plate",
+        "Finish with a classical painted-pose freeze"
+      ],
+      "proof": "video"
+    }
+  ],
+  "13": [
+    {
+      "level": 1,
+      "title": "Athlete Freeze",
+      "seconds": 10,
+      "requirements": [
+        "Freeze mid-action like an athlete sculpture",
+        "Have one teammate be the ‘energy’ around you",
+        "Hold for three seconds"
+      ],
+      "proof": "video"
+    },
+    {
+      "level": 2,
+      "title": "Match Commentator",
+      "seconds": 20,
+      "requirements": [
+        "Commentate an imaginary futsal match",
+        "Call one impossible trick shot",
+        "React to a totally unfair imaginary referee",
+        "Finish with a broadcast sign-off"
+      ],
+      "proof": "video"
+    },
+    {
+      "level": 3,
+      "title": "The Sports Mural",
+      "seconds": 30,
+      "requirements": [
+        "Build a living mural of a futsal match",
+        "Assign the striker, the goalkeeper, the crowd and the ball",
+        "Replay the winning move in slow motion",
+        "Have the crowd celebrate in statues",
+        "Finish with a synchronized victory pose"
+      ],
+      "proof": "video"
+    }
+  ],
+  "14": [
+    {
+      "level": 1,
+      "title": "Poster Pose",
+      "seconds": 10,
+      "requirements": [
+        "Strike a classic sports-poster pose",
+        "Invent a crest name for the crew’s team",
+        "Hold for three seconds"
+      ],
+      "proof": "video"
+    },
+    {
+      "level": 2,
+      "title": "Racket Ballet",
+      "seconds": 20,
+      "requirements": [
+        "Perform a slow-motion ‘racket ballet’",
+        "Have each teammate add one elegant movement",
+        "Introduce the imaginary umpire who awards a perfect score",
+        "End in a perfectly timed group silhouette"
+      ],
+      "proof": "video"
+    },
+    {
+      "level": 3,
+      "title": "Grand Slam Sculpture",
+      "seconds": 30,
+      "requirements": [
+        "Present an imaginary sculpture titled ‘Grand Slam’",
+        "Have each teammate be a different racket",
+        "Reveal the hidden meaning to an imaginary critic",
+        "Have the critic ask one absurd question",
+        "Finish with a synchronized trophy-lift pose"
+      ],
+      "proof": "video"
+    }
+  ],
+  "15": [
+    {
+      "level": 1,
+      "title": "Slow Lap",
+      "seconds": 10,
+      "requirements": [
+        "Walk an imaginary lap in extreme slow motion",
+        "Narrate it like performance art",
+        "Freeze at the finish line"
+      ],
+      "proof": "video"
+    },
+    {
+      "level": 2,
+      "title": "Track Critique",
+      "seconds": 20,
+      "requirements": [
+        "Review the track as if it were a painting",
+        "Point out two invisible brushstrokes",
+        "Have a teammate applaud slowly",
+        "Finish with a signature pose"
+      ],
+      "proof": "video"
+    },
+    {
+      "level": 3,
+      "title": "The Marathon of Art",
+      "seconds": 30,
+      "requirements": [
+        "Stage a race where everyone runs in slow motion",
+        "Introduce a dramatic ‘photo finish’",
+        "Reveal all participants tied for first",
+        "Give a breathless joint interview",
+        "Close with a synchronized medal pose"
+      ],
+      "proof": "video"
+    }
+  ],
+  "16": [
+    {
+      "level": 1,
+      "title": "Living Sculpture",
+      "seconds": 10,
+      "requirements": [
+        "Install a living sculpture of the crew",
+        "Give it a title and a price",
+        "Hold it for three seconds"
+      ],
+      "proof": "video"
+    },
+    {
+      "level": 2,
+      "title": "Curator’s Tour",
+      "seconds": 20,
+      "requirements": [
+        "Give a guided tour of an imaginary garden sculpture",
+        "Point out two invisible details",
+        "Have the sculpture ‘move’ and blame the wind",
+        "End with a very serious art nod"
+      ],
+      "proof": "video"
+    },
+    {
+      "level": 3,
+      "title": "The Opening Gala",
+      "seconds": 30,
+      "requirements": [
+        "Host the opening of a garden exhibition",
+        "Introduce the artist, the patron and a confused pigeon",
+        "Reveal the sculpture’s absurd secret",
+        "Have the patron give a tearful speech",
+        "Finish with a synchronized ribbon-cut pose"
+      ],
+      "proof": "video"
+    }
+  ],
+  "17": [
+    {
+      "level": 1,
+      "title": "Window Display",
+      "seconds": 10,
+      "requirements": [
+        "Compose a museum-shop window display pose",
+        "Pitch one imaginary souvenir",
+        "Freeze with a price tag hand gesture"
+      ],
+      "proof": "video"
+    },
+    {
+      "level": 2,
+      "title": "Souvenir Advert",
+      "seconds": 20,
+      "requirements": [
+        "Host a live shopping-channel advert",
+        "Sell an imaginary Badya art souvenir",
+        "Have a teammate act as the delighted customer",
+        "Close with a slogan and a pose"
+      ],
+      "proof": "video"
+    },
+    {
+      "level": 3,
+      "title": "Merchandise Auction",
+      "seconds": 30,
+      "requirements": [
+        "Auction a one-of-a-kind imaginary campus artwork",
+        "Describe its ‘provenance’ dramatically",
+        "Have two bidders fight over it",
+        "Reveal it is actually a mug",
+        "Finish with a synchronized sold-out pose"
+      ],
+      "proof": "video"
+    }
+  ],
+  "18": [
+    {
+      "level": 1,
+      "title": "Stillness Pose",
+      "seconds": 10,
+      "requirements": [
+        "Stand in a silent appreciation pose",
+        "Hold it for five seconds without speaking",
+        "End with a small respectful nod"
+      ],
+      "proof": "video"
+    },
+    {
+      "level": 2,
+      "title": "Silent Portrait",
+      "seconds": 20,
+      "requirements": [
+        "Paint a portrait of the crew using only gestures",
+        "Have each teammate contribute one silent stroke",
+        "Reveal the finished portrait with a slow turn",
+        "Finish with a quiet synchronized bow"
+      ],
+      "proof": "video"
+    },
+    {
+      "level": 3,
+      "title": "The Quiet Masterpiece",
+      "seconds": 30,
+      "requirements": [
+        "Create a completely silent thirty-second masterpiece",
+        "Use only poses, one shared imaginary brush and one slow turn",
+        "Have every teammate take a turn as the artist",
+        "React to an imaginary visitor who misunderstands the work",
+        "Finish in a still composition, then release together"
+      ],
+      "proof": "video"
+    }
+  ]
+};
+/* DARE OPTIONS END */
+
+const GCARDS=[
+  {
+    "id": 1,
+    "title": "🎁 Card 1 — The Missing Frame Riddle",
+    "body": "Answer one art riddle on your phone. Talk it through together; if you get it wrong, strike a sculptor’s pose for 10 seconds and try again. No props needed.",
+    "type": "riddle",
+    "questions": [
+      {
+        "q": "I am a wooden or metal border that holds a painting and keeps it from bending. What am I?",
+        "a": [
+          "frame",
+          "a frame",
+          "picture frame",
+          "art frame"
+        ]
+      },
+      {
+        "q": "I am a soft tool that holds and spreads colour, typically attached to a handle. What am I?",
+        "a": [
+          "brush",
+          "paintbrush",
+          "a brush"
+        ]
+      },
+      {
+        "q": "I am a flat board where an artist mixes colours before painting. What am I?",
+        "a": [
+          "palette",
+          "a palette",
+          "mixing palette"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "title": "🎨 Card 2 — The Curator’s Riddle",
+    "body": "Solve one riddle posed by the Curator. Wrong? Strike a thinker’s pose for 10 seconds, then try again.",
+    "type": "riddle"
+  },
+  {
+    "id": 3,
+    "title": "🖌️ Card 3 — Palette Ready Quiz",
+    "body": "Answer five short art questions on your phone. Get 4 out of 5 to pass. Quiet teamwork encouraged; no props or movement needed.",
+    "type": "quiz",
+    "questions": [
+      {
+        "q": "Which two colours can you mix to make green?",
+        "a": [
+          "blue and yellow",
+          "yellow and blue",
+          "blue yellow"
+        ]
+      },
+      {
+        "q": "What is the name of the world-famous painting of a smiling woman by Leonardo da Vinci?",
+        "a": [
+          "mona lisa",
+          "la gioconda",
+          "the mona lisa"
+        ]
+      },
+      {
+        "q": "What do we call the three colours red, blue and yellow when you mix them but cannot create them?",
+        "a": [
+          "primary colors",
+          "primary colours",
+          "pprimary"
+        ]
+      },
+      {
+        "q": "Which art form uses a chisel and a block of stone?",
+        "a": [
+          "sculpture",
+          "sculpting",
+          "carving",
+          "statue"
+        ]
+      },
+      {
+        "q": "How many art crews are in this Badya hunt?",
+        "a": [
+          "5",
+          "five"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "title": "🖼️ Card 4 — Gallery Guide Quiz",
+    "body": "Five art questions. Need 4 of 5. Quiet teamwork is encouraged.",
+    "type": "quiz"
+  },
+  {
+    "id": 5,
+    "title": "🎭 Card 5 — The Living Statue",
+    "body": "As a team, become one enormous imaginary sculpture: choose a single form, then hold it perfectly still for 15 seconds while one teammate narrates it like a gallery guide. Perform where you are standing or seated; the host witnesses. No props, walking, climbing or special clothing needed.",
+    "type": "physical"
+  },
+  {
+    "id": 6,
+    "title": "🔔 Card 6 — The Colour Chorus",
+    "body": "Perform a 15-second team ‘colour chant’: each teammate repeats one colour name in a rhythm, building a crescendo, then freeze. No music, props or singing ability required. Keep it considerate of nearby guests.",
+    "type": "physical"
+  }
+];
+const SPHINX=[
+  {
+    "q": "I hang on a wall with a border, and I show a scene but I am not a window. What am I?",
+    "a": [
+      "painting",
+      "a painting",
+      "picture",
+      "artwork"
+    ]
+  },
+  {
+    "q": "I am a mono… I am a large painting used as a wall covering, often found in palaces. What am I?",
+    "a": [
+      "mural",
+      "a mural",
+      "fresco",
+      "wall painting"
+    ]
+  },
+  {
+    "q": "I am a statue made of metal, poured while hot, and I commemorate heroes. What am I?",
+    "a": [
+      "bronze statue",
+      "bronze",
+      "statue",
+      "sculpture"
+    ]
+  },
+  {
+    "q": "I am a small cube or tile used to build a picture from many colours. What am I?",
+    "a": [
+      "tessera",
+      "tile",
+      "mosaic piece",
+      "mosaic tile"
+    ]
+  },
+  {
+    "q": "I am the flat surface that an oil painter works on, often stretched over wood. What am I?",
+    "a": [
+      "canvas",
+      "a canvas",
+      "stretcher"
+    ]
+  }
+];
+const QUIZ=[
+  {
+    "q": "Which artist painted the ceiling of the Sistine Chapel?",
+    "a": [
+      "michelangelo",
+      "michael angelo"
+    ]
+  },
+  {
+    "q": "What do we call a painting of a person, usually of the face?",
+    "a": [
+      "portrait",
+      "a portrait"
+    ]
+  },
+  {
+    "q": "Which style of art shows small coloured dots placed side by side?",
+    "a": [
+      "pointillism",
+      "pointilism",
+      "dot painting"
+    ]
+  },
+  {
+    "q": "What is a display of artworks in a public space called?",
+    "a": [
+      "exhibition",
+      "gallery",
+      "art exhibition",
+      "show"
+    ]
+  },
+  {
+    "q": "What kind of paint is mixed with water and dries quickly?",
+    "a": [
+      "watercolor",
+      "watercolors",
+      "water colour",
+      "watercolour"
+    ]
+  }
+];
+const FINAL_WORDS='mosaic marble statue';
+const MISSIONS=[
+ {id:1,title:'🎸 Album Cover',body:'Create a band album-cover photo in the style of a famous art movement. Give every willing teammate a role; seated poses count equally. No strangers or purchases needed.'},
+ {id:2,title:'🖼️ Gallery Sales Pitch',body:'Record a 15-second advert selling the curator a completely imaginary painting. Say its title, artist and one ridiculous reason to buy it. No props needed.'},
+ {id:3,title:'🗿 The Human Sculpture',body:'Create a sculpture silhouette with team poses and a plinth made of one volunteer’s arms. Standing or seated counts equally. No climbing, lifting or blocking walkways.'}
+];
+const NICE_STOPS=[2,8,14];
+const NICE_CRITERIA=['Every willing teammate has a role (seated/no-contact roles count)', 'Include a spoken or mimed reference to a famous artwork', 'Add an original crew phrase or signature gesture'];
+const FINISH_PTS={1:10,2:6,3:3};
+
+/* ============ STATE ============ */
+let S={team:localStorage.getItem('ght_team')||null,teams:[],progress:[],meta:null,events:[],settings:{},
+       finishes:[],players:[],missions:[],tab:'play',hostMode:false,playView:'riddle',curStop:null,reveal:null,
+       _loaded:false,photo:null,mediaType:null,gauntletPick:null,gTimer:null,gStart:0,waitTimer:null,hintMsg:'',wrongN:0,quiz:{},justDone:null,
+       pinHash:localStorage.getItem('ght_pin_hash')||null};
+let lastData='',loadGeneration=0;
+
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));}
+function showMsg(t,kind){const m=$('msg');m.className='msg show '+(kind||'ok');m.textContent=t;
+  if(kind!=='err')setTimeout(()=>{m.className='msg';},5000);}
+function norm(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+  .replace(/[^a-z0-9\s]/g,' ').replace(/\s+/g,' ').trim().replace(/^the /,'');}
+function team(){return S.teams.find(t=>t.id===S.team);}
+function releaseTime(){const st=S.settings.hunt_started_at;if(!st)return null;
+  return new Date(st).getTime();}
+function routeFor(id=S.team){return ROUTES[id]||ROUTES.sapphire_scarabs;}
+function routePosition(n,id=S.team){return routeFor(id).indexOf(n)+1;}
+function routeLabel(n,id=S.team){return `Clue ${routePosition(n,id)}/18 · stop #${n}`;}
+function dareResolved(p){return !!(p&&(p.dare_done||p.host_status==='failed'));}
+function retriesLeft(p){return Math.max(0,3-((p&&p.dare_rejections)||0));}
+function fullyDone(n){const p=S.progress.find(x=>x.team_id===S.team&&x.stop_number===n);return !!(p&&p.riddle_solved&&dareResolved(p));}
+function activeStop(){for(const n of routeFor())if(!fullyDone(n))return n;return 0;}
+function curStop(){const a=activeStop();return a||18;}
+function letterOn(n){const p=S.progress.find(x=>x.team_id===S.team&&x.stop_number===n);return !!(p&&p.riddle_solved&&dareResolved(p));}
+function lettersCount(){let k=0;for(let n=1;n<=18;n++)if(letterOn(n))k++;return k;}
+function myScore(){return S.events.filter(e=>e.team_id===S.team).reduce((a,e)=>a+e.points,0);}
+function totalFor(tid){return S.events.filter(e=>e.team_id===tid).reduce((a,e)=>a+e.points,0);}
+function gauntletDone(){return !!(S.meta&&S.meta.gauntlet_done);}
+function finished(){return !!(S.meta&&S.meta.finished);}
+function tierPts(t){return t===2?8:5;}
+const DARE_LEVELS=['🙂 Cheeky','🤡 Ridiculous','🎭 Absolutely Shameless'];
+const DARE_SAFETY='Perform only for your own consenting crew and camera, at conversation volume in a permitted public spot. No strangers or staff participation, purchases, touching displays or artworks, climbing, lifting or blocking entrances. Standing and seated versions count equally. One volunteer may play multiple roles; off-camera narration counts. Embarrassment is optional—never pressure anyone.';
+function darePoints(st,level=1){return tierPts(st.tier)+(level-1)*5;}
+function dareChoiceKey(n){return 'ght_dare_choice_'+S.team+'_'+n;}
+function chosenDareLevel(st,p){
+  if(p&&(p.dare_choice_locked||p.dare_legacy))return p.dare_level||1;
+  const saved=+(localStorage.getItem(dareChoiceKey(st.n))||0);
+  return [1,2,3].includes(saved)?saved:0;
+}
+function dareDetails(st,p,level){
+  if(p&&p.dare_legacy)return {level:1,title:'Original art dare (preserved)',seconds:0,requirements:[st.dare],proof:'image or video'};
+  return (DARE_OPTIONS[st.n]||[{}])[(level||p?.dare_level||1)-1]||{level:1,title:'Dare',seconds:10,requirements:[st.dare]};
+}
+function dareChecklist(st,p,level){
+  const d=dareDetails(st,p,level);
+  const reqs=Array.isArray(d.requirements)?d.requirements:[];
+  return `<div class="dare"><b>${esc(d.title)}</b><p class="tiny">${p&&p.dare_legacy?'Original task and points preserved':esc(DARE_LEVELS[(d.level||1)-1])+' · '+d.seconds+'+ seconds · video proof'} · <b>+${darePoints(st,d.level||1)} dare points if approved</b></p><ol>${reqs.map(r=>`<li>${esc(r)}</li>`).join('')}</ol></div>`;
+}
+async function chooseDare(n,level){
+  if(!normalPlayAllowed())return;
+  const p=S.progress.find(p=>p.team_id===S.team&&p.stop_number===n);
+  if(S.dareSending||![1,2,3].includes(level)||!p||!p.riddle_solved||p.dare_choice_locked||p.host_status==='pending'||dareResolved(p))return;
+  const tid=S.team;S.dareMediaVersion=(S.dareMediaVersion||0)+1;
+  localStorage.setItem(dareChoiceKey(n),String(level));
+  S.photo=null;S.mediaType=null;S.mediaStop=n;
+  await clearMedia(n);if(S.team===tid&&S.tab==='play'&&activeStop()===n)renderDare(STOPS[n-1]);
+}
+
+/* ============ DATA (Vercel Functions + Neon + Vercel Blob) ============ */
+async function api(path,body){
+  // Host-only actions carry the PIN hash the panel already verified.
+  if(body&&HOST_ACTIONS.has(body.action)&&S.pinHash)body={...body,pinHash:S.pinHash};
+  const res=await fetch(path,body===undefined?{cache:'no-store'}:{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});
+  let data={};try{data=await res.json();}catch(e){}
+  if(!res.ok||data.ok===false)throw new Error(data.error||('Request failed ('+res.status+')'));
+  return data;
+}
+async function loadAll(){
+  const generation=++loadGeneration;
+  try{
+    const d=await api('/api/snapshot');
+    if(generation!==loadGeneration)return false;
+    S.teams=d.teams||[];S.players=d.players||[];S.progress=d.progress||[];
+    S.meta=(d.meta||[]).find(x=>x.team_id===S.team)||null;
+    S.events=d.events||[];S.settings=d.settings||{};
+    S.finishes=d.finishes||[];S.missions=d.missions||[];
+    const bc=d.broadcastState||{};
+    S.broadcasts=(bc.broadcasts||[]).filter(b=>MODE==='host'||b.state!=='draft');S.broadcastResponses=bc.responses||[];
+    S.serverOffset=Date.parse(bc.server_now)-Date.now();if(!Number.isFinite(S.serverOffset))S.serverOffset=0;
+    S._loaded=true;
+    // A refresh keeps the host panel unlocked for a staff phone that already
+    // entered the PIN (the hash is only useful while it still matches settings).
+    if(!S.hostMode&&MODE==='host'&&S.pinHash&&S.pinHash===S.settings.host_pin_sha256){S.hostMode=true;if(S.tab!=='host')S.tab='host';}
+    if(S.team&&!S.meta)await ensureMeta();
+    restoreWorkshopRuntime();
+    if(S.team&&!S.settings.hunt_started_at){localStorage.removeItem('ght_broadcast_pause_draft_'+S.team);S.pausedInputs=null;}
+    if(S.team&&S.settings.hunt_started_at&&!S.pausedInputs&&MODE!=='host'){try{const draft=JSON.parse(localStorage.getItem('ght_broadcast_pause_draft_'+S.team)||'null');if(draft&&draft.team===S.team){S.pausedInputs=draft;if(['play','letters','board','missions','broadcasts'].includes(draft.tab))S.tab=draft.tab;S.missionPick=draft.missionPick||null;}}catch(e){}}
+    const sig=JSON.stringify([S.progress,S.events,S.settings,S.finishes,S.meta,S.players,S.teams,S.missions,S.broadcasts,S.broadcastResponses]);
+    if(sig!==lastData){lastData=sig;render();}
+    syncBroadcastOverlay();
+    return true;
+  }catch(e){
+    if(generation===loadGeneration)showMsg('Could not refresh: '+e.message,'err');
+    return false;
+  }
+}
+async function ensureMeta(){
+  const t=S.team;if(!t)return;
+  const free=t==='emerald_ibises'?2:1;
+  try{await api('/api/game',{action:'ensureMeta',teamId:t,free});}catch(e){}
+  await loadAll();
+}
+
+/* ============ NAV ============ */
+function go(tab){if(MODE==='play'&&tab==='host')tab='play';
+  // In host mode the trail is optional: unlock first, then play if needed.
+  if(MODE==='host'&&!S.hostMode&&['play','letters','board'].includes(tab))tab='host';
+  if(tab!==S.tab&&(tab==='missions'||S.tab==='missions')){S.photo=null;S.mediaType=null;S.mediaStop=null;S.missionPick=null;}
+  S.tab=tab;
+  ['Play','Letters','Board','Host'].forEach(x=>{const b=$('tab'+x);if(b)b.classList.toggle('on',x.toLowerCase()===tab);});
+  render();}
+function render(){
+  const inputDraft=captureCurrentInputs();
+  persistWorkshopRuntime();
+  if(syncBroadcastOverlay())return;
+  const t=team();
+  $('teamPill').textContent=t?`${t.mascot} ${t.name}`:'🎨 Pick an art crew';
+  $('teamPill').style.background=t?t.color:'var(--accent)';
+  $('scoreVal').textContent=S.team?myScore():'–';
+  renderPointsExtras();
+  if(!S.team){renderGate();return;}
+  if(S.tab==='broadcasts'&&MODE!=='host'){renderBroadcastHistory();S.renderedContext=viewContext();return;}
+  if(S.tab==='missions'&&MODE!=='host'){renderMissions();applyInputDraft(inputDraft);restorePausedInputs();S.renderedContext=viewContext();return;}
+  if(S.tab==='play')renderPlay();
+  else if(S.tab==='letters')renderLetters();
+  else if(S.tab==='board')renderBoard();
+  else if(MODE==='host')renderHost();
+  else renderPlay();
+  applyInputDraft(inputDraft);restorePausedInputs();S.renderedContext=viewContext();
+}
+function renderPointsExtras(){
+  const el=$('pointsExtras');if(!el)return;
+  if(MODE==='host'||!S.team||!S.settings.hunt_started_at||S.tab==='missions'){el.innerHTML='';return;}
+  const failed=S.progress.filter(p=>p.team_id===S.team&&p.host_status==='failed');
+  el.innerHTML=(failed.length?`<p class="card tiny">❌ ${failed.length} dare${failed.length===1?'':'s'} closed after three rejections: zero dare points, riddle points kept. You can continue other dares. See Letters for host feedback.</p>`:'')+`<button class="btn ghost" onclick="go('missions')">🎁 Secret missions · up to +9 points</button><button class="btn ghost small" onclick="go('broadcasts')">📹 Curator requests &amp; results</button>`;
+}
+function renderGate(){
+  $('screen').innerHTML=`
+  <div class="card center">
+    <img class="gallery-scene" src="masterpiece-scene.svg" alt="An illustrated gallery wall with a blank golden frame, paint palette and brushes" />
+    <h1>The Missing Masterpiece</h1><p class="gallery-story"><b>Badya University · The Art Heist.</b> A phantom curator has stolen the university’s Masterpiece and scattered eighteen letters across campus! Follow the art trail, collect the letters, and bring the painting back to the Main Fountain.</p>
+    <p class="tiny">No purchases needed. Walk safely, do not touch artworks, and ask before filming others. Every task has a seated or no-contact version.</p>
+    <p class="tiny">Pick your art crew to play. Everyone on the team can use the same crew on their own phones — progress syncs live.</p>
+    <div class="teamgrid" id="tg"></div>
+    <p class="tiny" style="margin-top:12px">Not on the roster yet? <a href="join.html" style="color:var(--ink);font-weight:800">Join an art crew first →</a></p>
+  </div>`;
+  const g=$('tg');g.innerHTML='';
+  S.teams.forEach(t=>{
+    const n=S.players.filter(p=>p.team_id===t.id).length;
+    const d=document.createElement('div');
+    d.className='teamcard';d.style.borderColor=t.color;d.style.color=t.color;
+    d.innerHTML=`<div class="ic">${esc(t.mascot.split(' ')[0])}</div><div class="tn">${esc(t.name)}</div>
+      <div class="tg">${esc(t.god)} · ${n} joined</div><p class="tiny">${esc(t.chant||'')}</p>`;
+    d.onclick=()=>pickTeam(t.id);
+    g.appendChild(d);
+  });
+}
+async function pickTeam(id){
+  S.team=id;localStorage.setItem('ght_team',id);
+  await ensureMeta();await loadAll();
+  // /host belongs in the host view; on /play picking a crew starts the trail.
+  go(MODE==='host'?'host':'play');
+}
+function changeTeam(){localStorage.removeItem('ght_team');S.team=null;S.meta=null;render();}
+
+/* ============ WAIT / RELEASE ============ */
+function renderWait(msLeft,started){
+  const t=team();
+  const mm=String(Math.floor(msLeft/60000)).padStart(2,'0');
+  const ss=String(Math.floor((msLeft%60000)/1000)).padStart(2,'0');
+  $('screen').innerHTML=`
+  <div class="card center">
+    <div style="font-size:40px">⏳</div>
+    <h1>${started?'Your crew isn’t released yet':'Waiting for the curator’s signal'}</h1>
+    ${started?`<p class="tiny">${esc(t.name)} starts at the same time as every other crew, on its own art trail.</p>
+      <div class="countdown">${mm}:${ss}</div>
+      <p class="tiny">Stretch. Hydrate. Rehearse your crew chant.</p>`:
+      `<p class="tiny">The host opens the <b>🔐 Host</b> tab and taps <b>▶️ Start the hunt</b> — all five crews start together, each on a different clue.</p>`}
+    <button class="btn ghost small" onclick="changeTeam()">Not ${esc(t.name)}? Switch crew</button>
+  </div>`;
+}
+function tickWait(){
+  if(!S.team||S.tab!=='play')return;
+  const st=S.settings.hunt_started_at;
+  if(!st){renderWait(0,false);return;}
+  const rel=releaseTime();const left=rel-Date.now();
+  if(left>0)renderWait(left,true);else render();
+}
+
+/* ============ PLAY ============ */
+function renderPlay(){
+  if(S.waitTimer){clearInterval(S.waitTimer);S.waitTimer=null;}
+  if(!S._loaded){$('screen').innerHTML='<div class="card center"><div class="loading">Hanging the paintings…</div></div>';return;}
+  if(!S.settings.hunt_started_at){renderWait(0,false);S.waitTimer=setInterval(tickWait,1000);return;}
+  if(releaseTime()>Date.now()){tickWait();S.waitTimer=setInterval(tickWait,1000);return;}
+  if(finished()){renderFinished();return;}
+  if(S.reveal){renderReveal();return;}
+  if(S.justDone){const j=S.justDone;renderDoneCard(STOPS[j-1],j);return;}
+  let n=activeStop();
+  if(n===0){renderFinale();return;}
+  if(n>=13&&!gauntletDone()){renderGauntlet();return;}
+  const st=STOPS[n-1];
+  const pr=S.progress.find(p=>p.team_id===S.team&&p.stop_number===n);
+  if(pr&&pr.riddle_solved&&!dareResolved(pr)){
+    if(pr.host_status==='pending'){renderWaiting(st,pr);return;}
+    renderDareAsync(st);return;
+  }
+  if(pr&&pr.riddle_solved&&pr.dare_done){S.photo=null;S.mediaType=null;clearMedia(n);renderDoneCard(st,n);return;}
+  renderRiddle(st);
+}
+function progressNote(){
+  const done=lettersCount();
+  return `<div class="progressbar"><i style="width:${done/18*100}%"></i></div>
+  <div class="progress-note">${done}/18 letters · ${S.teams.length} art crews hunting</div>`;
+}
+function renderRiddle(st){
+  const pr=S.progress.find(p=>p.team_id===S.team&&p.stop_number===st.n)||{};
+  const hints=S.meta?S.meta.free_hints_left:1;
+  $('screen').innerHTML=`
+  <div class="card">
+    <span class="act-badge ${st.tier===2?'a2':''}">${st.tier===2?'ACT II · THE GOLDEN FRAME':'ACT I · THE ART TRAIL'}</span>
+    <div style="display:flex;align-items:center;gap:10px">
+      <span class="stopnum">${routePosition(st.n)}</span>
+      <b style="font-size:14px;color:#5a4a32">${esc(routeLabel(st.n))}<br/>Solve the riddle → find the spot → do the dare</b>
+    </div>
+    ${progressNote()}
+    <div class="riddle">${esc(st.riddle)}</div>
+    ${S.meta&&S.meta.double_stop?`<p class="bonus">🃏 The Curator’s Golden Double is committed to ${esc(routeLabel(S.meta.double_stop))}. Dare points only; no refund on failure.</p>`:`<button class="btn gold" id="doubleBtn" onclick="useDouble(${st.n})">🃏 Use my one Golden Double on this dare</button><p class="tiny">Choose before solving this riddle and revealing the dare. Doubles approved base dare points only—not ★, missions or creativity.</p>`}
+    <div id="ansBox">
+      <input type="text" id="ansIn" placeholder="Type the place name…" autocomplete="off" autocapitalize="none" />
+      <button class="btn main" onclick="submitAnswer(${st.n})">Unlock the letter 🔓</button>
+      <div class="row" style="margin-top:8px">
+        <button class="btn ghost small" onclick="useHint(${st.n})">🎨 Palette hint ${hints>0?'(free)':'(−2)'}</button>
+      </div>
+      ${S.hintMsg?`<div class="msg show info">${esc(S.hintMsg)}</div>`:''}
+    </div>
+    <div class="msg" id="playMsg"></div>
+    <p class="tiny" style="margin-top:10px">💡 Say it out loud first — the riddle knows. Stuck? Ask a classmate, a statue, or your fellow curators. (No Googling! −3)</p>
+  </div>`;
+  const i=$('ansIn');if(i){i.addEventListener('keydown',e=>{if(e.key==='Enter')submitAnswer(st.n);});}
+}
+async function useDouble(n){
+  if(!normalPlayAllowed())return;
+  if(!confirm('Use your only Golden Double token on this dare? It stays committed through retries and is lost if all three attempts fail.'))return;
+  const b=$('doubleBtn');if(b)b.disabled=true;
+  try{await api('/api/game',{action:'reserveDouble',teamId:S.team,stopNumber:n});}catch(e){if(b)b.disabled=false;pmsg(e.message,'err');return;}
+  await loadAll();render();showMsg('🃏 Golden Double committed! An approved dare earns twice its base dare points.','ok');
+}
+function pmsg(t,kind){const m=$('playMsg');if(!m)return;m.className='msg show '+(kind||'err');m.textContent=t;}
+async function submitAnswer(n){
+  if(!normalPlayAllowed())return;
+  const st=STOPS[n-1];const raw=$('ansIn').value;const na=norm(raw);
+  if(!na){pmsg('Type an answer first — the phantom curator is watching.','err');return;}
+  const ok=st.ans.some(a=>{const x=norm(a);return x&&((na.length>=4&&x.includes(na))||(x.length>=4&&na.includes(x)));});
+  if(!ok){
+    S.wrongN++;
+    const box=$('ansBox');box.classList.remove('wrong-shake');void box.offsetWidth;box.classList.add('wrong-shake');
+    try{await api('/api/game',{action:'recordWrong',teamId:S.team,stopNumber:n});}catch(e){}
+    pmsg(S.wrongN%3===2?'The painter’s ghost laughs — not that one. Try again! 🎨':'Not that one. Read the riddle again…','err');
+    return;
+  }
+  let lat=null,lng=null;
+  try{const pos=await new Promise((res,rej)=>{if(!navigator.geolocation)return rej();
+    navigator.geolocation.getCurrentPosition(p=>res(p),()=>rej(),{timeout:6000,maximumAge:30000});});
+    lat=pos.coords.latitude;lng=pos.coords.longitude;}catch(e){}
+  try{
+    const d=await api('/api/game',{action:'solveRiddle',teamId:S.team,stopNumber:n,lat,lng});
+    if(d.already){await loadAll();pmsg('Already solved — on to the dare!','ok');S.playView='dare';render();return;}
+  }catch(e){pmsg('Network hiccup: '+e.message,'err');return;}
+  S.reveal={letter:st.letter,n:n};
+  await loadAll();
+  renderReveal();
+}
+function renderReveal(){
+  if(syncBroadcastOverlay())return;
+  const old=$('revealOv');if(old)old.remove();
+  const r=S.reveal;
+  const d=document.createElement('div');d.className='reveal';d.id='revealOv';
+  d.innerHTML=`<div class="tiny" style="color:#d8ccb4;letter-spacing:3px">CLUE ${routePosition(r.n)} SOLVED · +${tierPts(STOPS[r.n-1].tier)}</div>
+    <div class="big">${r.letter}</div>
+    <div class="rw">Letter ${r.n} revealed — complete the dare to bank it!</div>
+    <button class="btn gold" style="max-width:280px;margin-top:26px" onclick="closeReveal()">Now do the dare 📸</button>`;
+  document.body.appendChild(d);
+}
+function closeReveal(){
+  if(!normalPlayAllowed())return;const d=$('revealOv');if(d)d.remove();S.reveal=null;S.playView='dare';
+  const n=curStop();renderDareAsync(STOPS[n-1]);}
+function renderDare(st){
+  const pr=S.progress.find(p=>p.team_id===S.team&&p.stop_number===st.n);
+  if(dareResolved(pr)){renderDoneCard(st,st.n);return;}
+  const level=chosenDareLevel(st,pr),locked=!!(pr&&(pr.dare_choice_locked||pr.dare_legacy));
+  const options=DARE_OPTIONS[st.n]||[];
+  $('screen').innerHTML=`
+  <div class="card">
+    ${pr&&pr.host_status==='denied'?`<div class="msg show err" style="margin-bottom:8px">❌ Host: ${esc(pr.host_comment||'That proof did not pass — try again.')}</div>`:''}
+    <span class="act-badge ${st.tier===2?'a2':''}">${st.tier===2?'ACT II · GOLDEN FRAME':'ACT I · DARE'}</span>
+    <div style="display:flex;align-items:center;gap:10px"><span class="stopnum">${routePosition(st.n)}</span>
+    <b style="font-size:14px;color:#5a4a32">${esc(routeLabel(st.n))}<br/>${esc(st.loc)}</b></div>
+    <h2>Choose your dare · bigger performance, bigger points</h2>
+    <p class="tiny">One scored dare per stop—not all three added together. Your choice locks on the first submitted proof and stays locked through both retries. Before submitting, you may change your choice; this clears the captured proof.</p>
+    ${locked?`<p class="tiny"><b>🔒 Dare locked: ${esc(DARE_LEVELS[level-1])}</b> · same challenge for all remaining attempts.</p>`:options.map(d=>`<details class="card" ${level===d.level?'open':''}><summary>${esc(DARE_LEVELS[d.level-1])} · +${darePoints(st,d.level)} points${level===d.level?' · SELECTED':''}</summary>${dareChecklist(st,null,d.level)}<button class="btn ${level===d.level?'main':'ghost'}" onclick="chooseDare(${st.n},${d.level})">${level===d.level?'✓ Selected':'Choose '+esc(DARE_LEVELS[d.level-1])}</button></details>`).join('')}
+    ${level?dareChecklist(st,pr,level):'<p class="tiny"><b>Choose a difficulty above to enable video capture.</b></p>'}
+    <p class="tiny">${esc(DARE_SAFETY)}</p>
+    <p class="tiny"><b>${retriesLeft(pr)} submission${retriesLeft(pr)===1?'':'s'} remaining.</b> One original attempt + two retries. Only a host rejection uses a chance; retaking media or a failed upload does not. After three rejections: zero dare points, letter released, continue to other dares.</p>
+    ${S.meta&&S.meta.double_stop===st.n?'<p class="bonus">🃏 Golden Double active: approved base dare points ×2. Retries keep it; final failure loses it.</p>':''}
+    ${NICE_STOPS.includes(st.n)?`<div class="card"><b>⭐ Gallery Wall · up to +3 extra</b><p class="tiny">Host awards +1 per criterion on approved proof; never doubled.</p>${NICE_CRITERIA.map(x=>`<p class="tiny">+1 · ${esc(x)}</p>`).join('')}</div>`:''}
+    <p class="bonus">${esc(st.bonus)}</p>
+    ${S.photo?(S.mediaType==='video'
+      ?`<video src="${S.photo}" controls playsinline preload="metadata" style="width:100%;border-radius:12px;border:3px solid var(--ochre);margin-top:8px"></video>`
+      :`<img src="${S.photo}" style="width:100%;border-radius:12px;border:3px solid var(--ochre);margin-top:8px" />`):''}
+    ${level?`<div class="row" style="margin-top:8px">
+      ${pr&&pr.dare_legacy?`<button class="btn main" style="flex:1" onclick="$('camera').click()">📷 ${S.photo&&S.mediaType==='image'?'Retake photo':'Photo'}</button>`:''}
+      <button class="btn ghost" style="flex:1" onclick="$('videoCam').click()">🎥 ${S.photo&&S.mediaType==='video'?'Retake video':'Video'}</button>
+    </div>
+    ${S.photo?`<button class="btn gold" id="claimBtn" onclick="acceptDare(${st.n})">📤 Submit ${S.mediaType==='video'?'video':'photo'} · +${darePoints(st,level)} if approved</button>`:''}`:''}
+    <div class="msg" id="playMsg"></div>
+    <p class="tiny" style="margin-top:10px">${pr&&pr.dare_legacy?'📷 This preserved original dare still accepts photo or video proof; its original points and remaining chances are unchanged.':'🎥 Show every checklist item in one video: at least 10 seconds (Cheeky), 20 seconds (Ridiculous), or 30 seconds (Absolutely Shameless). The host checks duration and requirements. An approved dare earns its selected points once. 🎨'}</p>
+  </div>`;
+  bindMediaFallbacks($('screen'));
+}
+/* captured dare media survives reloads (IndexedDB) */
+function idbOpen(){return new Promise((res,rej)=>{const q=indexedDB.open('ght_media',1);
+  q.onupgradeneeded=()=>{q.result.createObjectStore('k');};q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error);});}
+async function saveMedia(stop,type,blob){try{const db=await idbOpen();
+  db.transaction('k','readwrite').objectStore('k').put({type:type,blob:blob,ts:Date.now()},String(stop));}catch(e){}}
+async function loadMedia(stop){try{const db=await idbOpen();
+  return await new Promise(res=>{const r=db.transaction('k').objectStore('k').get(String(stop));
+    r.onsuccess=()=>res(r.result||null);r.onerror=()=>res(null);});}catch(e){return null;}}
+async function clearMedia(stop){try{const db=await idbOpen();
+  db.transaction('k','readwrite').objectStore('k').delete(String(stop));}catch(e){}}
+async function renderDareAsync(st){
+  const viewTeam=S.team,mediaVersion=S.dareMediaVersion||0;
+  if(S.mediaStop!==st.n){S.photo=null;S.mediaType=null;S.mediaStop=st.n;}
+  if(!S.photo){const m=await loadMedia(st.n);
+    if(S.team!==viewTeam||S.tab!=='play'||activeStop()!==st.n||S.mediaStop!==st.n||(S.dareMediaVersion||0)!==mediaVersion)return;
+    if(m&&!S.photo){S.photo=URL.createObjectURL(m.blob);S.mediaType=m.type;}}
+  if(S.team===viewTeam&&S.tab==='play'&&activeStop()===st.n&&!syncBroadcastOverlay())renderDare(st);
+}
+function mediaFallback(el){
+  if(el.dataset.fb)return;el.dataset.fb='1';
+  const isV=el.tagName==='VIDEO';
+  const d=document.createElement('div');
+  d.style='border:2px dashed var(--ochre);border-radius:12px;padding:16px;margin-top:8px;text-align:center;background:#fdf8ec';
+  d.innerHTML=`<div style="font-size:28px">${isV?'🎬':'🖼️'}</div>
+    <p class="tiny" style="margin:6px 0">This browser can't preview it inline — open it full screen.</p>
+    <a class="btn main" style="display:inline-block;text-decoration:none;margin-top:4px" href="${el.getAttribute('src')}" target="_blank" rel="noopener">▶️ Open it</a>`;
+  el.replaceWith(d);
+}
+function bindMediaFallbacks(root){
+  if(!root||!root.querySelectorAll)return;
+  for(const el of root.querySelectorAll('video[src],img[data-fallback]')) el.onerror=()=>mediaFallback(el);
+}
+function renderWaiting(st,pr){
+  $('screen').innerHTML=`
+  <div class="card center">
+    <div class="stamp">📤</div>
+    <h1>Proof sent!</h1>
+    <p><b>${esc(st.loc)}</b></p>
+    ${dareChecklist(st,pr,pr.dare_level||1)}
+    ${pr.media_url?(pr.media_type==='video'
+      ?`<video src="${esc(pr.media_url)}" controls playsinline preload="metadata" onerror="mediaFallback(this)" style="width:100%;border-radius:12px;border:3px solid var(--ochre);margin:8px 0"></video>`
+      :`<img src="${esc(pr.media_url)}" onerror="mediaFallback(this)" style="width:100%;border-radius:12px;border:3px solid var(--ochre);margin:8px 0" />`):''}
+    <p class="tiny">⏳ Waiting for the host to verify your ${pr.media_type==='video'?'video':'photo'} — attempt ${((pr.dare_rejections||0)+1)}/3. Approval moves you on; rejection gives a retry until all three are used.</p>
+    <p class="tiny">Sent ${pr.submitted_at?new Date(pr.submitted_at).toLocaleTimeString():''} · this screen updates by itself</p>
+    <div class="loading" style="margin-top:8px">Watching for the host's verdict…</div>
+  </div>`;
+}
+function onPhoto(ev){
+  const f=ev.target.files&&ev.target.files[0];if(!f)return;
+  S.photo=URL.createObjectURL(f);S.mediaType='image';ev.target.value='';
+  saveMedia(curStop(),'image',f);
+  const n=curStop();renderDare(STOPS[n-1]);
+}
+function onVideo(ev){
+  const f=ev.target.files&&ev.target.files[0];if(!f)return;
+  S.photo=URL.createObjectURL(f);S.mediaType='video';ev.target.value='';
+  saveMedia(curStop(),'video',f);
+  const n=curStop();renderDare(STOPS[n-1]);
+}
+/* Browser-direct upload to Vercel Blob: videos never pass through a
+   serverless function, so the 4.5 MB request limit does not apply. */
+async function uploadProof(label,media){
+  const photo=media?media.url:S.photo,isVid=(media?media.type:S.mediaType)==='video',tid=media?media.owner:S.team;
+  const blob=await (await fetch(photo)).blob();
+  const head=new Uint8Array(await blob.slice(0,16).arrayBuffer());
+  const ftyp=head[4]===0x66&&head[5]===0x74&&head[6]===0x79&&head[7]===0x70;
+  const ebml=head[0]===0x1A&&head[1]===0x45&&head[2]===0xDF&&head[3]===0xA3;
+  let mime,ext;
+  if(isVid){
+    if(ebml){mime='video/webm';ext='webm';}
+    else if(ftyp&&String.fromCharCode(head[8],head[9],head[10],head[11])==='qt  '){mime='video/quicktime';ext='mov';}
+    else if(ftyp){mime='video/mp4';ext='mp4';}
+    else if((blob.type||'').indexOf('video/')===0){mime=blob.type;ext=mime.indexOf('quicktime')>=0?'mov':mime.indexOf('webm')>=0?'webm':'mp4';}
+    else{mime='video/mp4';ext='mp4';}
+  }else{
+    mime=(blob.type||'').indexOf('image/')===0?blob.type:'image/jpeg';
+    ext=mime.indexOf('png')>=0?'png':mime.indexOf('webp')>=0?'webp':(mime.indexOf('heic')>=0||mime.indexOf('heif')>=0)?'heic':'jpg';
+  }
+  const folder=/^mission-/.test(label)?'mission':/^host-broadcast/.test(label)?'host-broadcast':'proof';
+  const safeLabel=String(label).replace(/[^a-z0-9-]+/gi,'-').slice(0,40);
+  const pathname=`${folder}/${tid}/${safeLabel}-${Date.now()}-${Math.random().toString(36).slice(2,8)}.${ext}`;
+  // Local development has no Blob store: the dev server advertises a stub and
+  // stores the file under /dev-media/ so every upload flow can be exercised.
+  const probe=await fetch('/api/upload',{method:'HEAD'}).catch(()=>null);
+  if(probe&&probe.ok&&probe.headers.get('x-dev-blob-stub')==='1'){
+    const put=await fetch('/dev-media/upload?pathname='+encodeURIComponent(pathname),{method:'POST',body:blob});
+    const saved=await put.json();
+    if(!put.ok||!saved.url)throw new Error(saved.error||'Local upload failed');
+    return saved.url;
+  }
+  if(!window.upload)throw new Error('The upload library did not load. Check the network and refresh.');
+  const result=await window.upload(pathname,blob,{
+    access:'public',
+    handleUploadUrl:'/api/upload',
+    contentType:mime,
+    multipart:isVid && blob.size>4*1024*1024,
+  });
+  return result.url;
+}
+async function acceptDare(n){
+  if(!normalPlayAllowed())return;
+  if(S.dareSending)return;
+  const tid=S.team;
+  const pr=S.progress.find(p=>p.team_id===S.team&&p.stop_number===n);
+  if(!pr||dareResolved(pr)||pr.host_status==='pending'||!pr.riddle_solved||retriesLeft(pr)===0){pmsg('This dare is closed or awaiting review. Refresh for the latest state.','err');return;}
+
+  const st=STOPS[n-1],level=chosenDareLevel(st,pr);
+  if(!level){pmsg('Choose your dare difficulty first.','err');return;}
+  if(!pr.dare_legacy&&S.mediaType!=='video'){pmsg('This performance needs video proof showing all checklist items.','err');return;}
+  if(!S.photo){pmsg('Capture a photo or video first.','err');return;}
+  S.dareSending=true;
+  const btn=$('claimBtn');if(btn)btn.disabled=true;
+  pmsg('Uploading your proof…','ok');
+  try{
+    const mediaType=S.mediaType;
+    const pub=await uploadProof(n);
+    await api('/api/game',{action:'submitDare',teamId:tid,stopNumber:n,dareLevel:level,mediaUrl:pub,mediaType,dareRejections:pr.dare_rejections||0});
+    await loadAll();go('play');
+    showMsg('📤 Proof sent! The host will verify it — hold tight. 🎨','ok');
+  }catch(e){
+    pmsg(String(e.message||e),'err');
+    if(btn)btn.disabled=false;
+  }finally{S.dareSending=false;}
+}
+function renderDoneCard(st,n){
+  const pr=S.progress.find(p=>p.team_id===S.team&&p.stop_number===n);
+  $('screen').innerHTML=`
+  <div class="card center">
+    <div class="stamp">${pr&&pr.host_status==='failed'?'❌':'✅'}</div>
+    <h1>Clue ${routePosition(n)} complete</h1>
+    <p><b>${esc(st.loc)}</b></p>
+    ${pr?`<p class="tiny">${esc(DARE_LEVELS[(pr.dare_level||1)-1])} · ${pr.host_status==='failed'?'0 dare points':darePoints(st,pr.dare_level||1)+' base dare points'}</p>`:''}
+    <p class="tiny">Letter <b>${st.letter}</b> added to the gallery wall · ${pr&&pr.host_status==='failed'?'dare failed, zero dare points; riddle points kept':'points banked'}</p>
+    ${pr&&pr.host_comment?`<p class="tiny" style="color:#2e7d5b;font-weight:700">💬 Host: “${esc(pr.host_comment)}”</p>`:''}
+    ${progressNote()}
+    ${activeStop()!==0?`<button class="btn main" onclick="S.justDone=null;S.playView='riddle';render()">Continue your crew’s trail → 🎨</button>`:
+      `<button class="btn gold" onclick="S.justDone=null;render()">All stops done — go to the finale 🏁</button>`}
+  </div>`;
+}
+async function useHint(n){
+  if(!normalPlayAllowed())return;
+  const st=STOPS[n-1];const canon=norm(st.ans[0]).replace(/\s/g,'');
+  const clue=`🎨 Hint: starts with "${canon[0].toUpperCase()}" · ${canon.length} letters`;
+  try{
+    const d=await api('/api/game',{action:'hint',teamId:S.team,stopNumber:n});
+    S.hintMsg=clue+(d.free?' (free Palette hint used)':' (−2 points — the phantom curator judges)');
+  }catch(e){pmsg(e.message,'err');return;}
+  await loadAll();render();
+}
+
+/* ============ CURATOR’S WORKSHOP (the mid-hunt gauntlet) ============ */
+function renderGauntlet(){
+  if(S.gTimer){clearInterval(S.gTimer);S.gTimer=null;}
+  const meta=S.meta||{};
+  if(meta.gauntlet_done){renderGauntletPass(meta);return;}
+  if(!meta.gauntlet_card){
+    $('screen').innerHTML=`
+    <div class="card center">
+      <div style="font-size:44px">🎨</div>
+      <h1>The Curator’s Workshop Challenge</h1>
+      <p><b>All 12 Act I stops are done.</b> Report to the <b>Curator’s Workshop Hub — the shaded courtyard outside the Main Auditorium</b>, then draw your challenge.</p>
+      <p class="tiny">One card. Two minutes. +10 if you pass (+3 speed bonus if you finish under 2:00). Fail? Redraw once — 0 points, maximum dignity lost.</p>
+      ${progressNote()}
+      <button class="btn gold" onclick="drawCard()">🃏 Draw your card</button>
+    </div>`;
+    return;
+  }
+  const card=GCARDS[(meta.gauntlet_card||1)-1];
+  $('screen').innerHTML=`
+  <div class="card">
+    <span class="act-badge">CURATOR’S WORKSHOP CHALLENGE</span>
+    <div class="gcard"><h3>${esc(card.title)}</h3><p>${esc(card.body)}</p></div>
+    <div id="gArea"></div>
+    <div class="msg" id="playMsg"></div>
+  </div>`;
+  if(card.type==='riddle')renderSphinx();
+  else if(card.type==='quiz')renderQuiz();
+  else renderPhysical();
+  if(S.gStart)gStartTimer();
+}
+async function drawCard(){
+  if(!normalPlayAllowed())return;
+  const pick=1+Math.floor(Math.random()*6);
+  localStorage.setItem('ght_gcard_'+S.team,String(pick));
+  try{await api('/api/game',{action:'drawCard',teamId:S.team});}catch(e){pmsg('Could not draw: '+e.message,'err');return;}
+  await loadAll();render();
+}
+function gStartTimer(){
+  if(!normalPlayAllowed())return;
+  if(!S.gStart)S.gStart=serverNow();
+  persistWorkshopRuntime();
+  if(S.gTimer)clearInterval(S.gTimer);
+  const tick=()=>{
+    const el=workshopElapsed();const left=Math.max(0,120000-el);
+    const mm=String(Math.floor(left/60000)),ss=String(Math.floor((left%60000)/1000)).padStart(2,'0');
+    const t=$('gtimer');if(t){t.textContent=`${mm}:${ss}`;t.classList.toggle('low',left<30000);}
+  };
+  tick();S.gTimer=setInterval(tick,500);
+  const b=$('ggo');if(b){b.disabled=true;b.textContent='⏱ Timer running — GO GO GO!';}
+}
+function renderPhysical(){
+  $('gArea').innerHTML=`
+    <div class="timer" id="gtimer">2:00</div>
+    <button class="btn main" id="ggo" onclick="gStartTimer()">⏱ Start the 2:00 clock</button>
+    <button class="btn gold" onclick="completeGauntlet()">✅ We did it! (host witnessed)</button>
+    <p class="tiny">Do it at the hub. The host (or the most responsible bystander) must see it happen.</p>`;
+}
+function workshopQuestions(type){
+  const card=GCARDS[((S.meta||{}).gauntlet_card||1)-1];
+  return card&&card.type===type&&card.questions?card.questions:(type==='quiz'?QUIZ:SPHINX);
+}
+function workshopRiddleKey(){return 'ght_sphinx_'+S.team+((S.meta||{}).gauntlet_card===1?'_card1':'');}
+function renderSphinx(){
+  const questions=workshopQuestions('riddle');
+  let idx=localStorage.getItem(workshopRiddleKey());
+  if(idx==null||!Number.isInteger(+idx)||+idx<0||+idx>=questions.length){idx=String(Math.floor(Math.random()*questions.length));localStorage.setItem(workshopRiddleKey(),idx);}
+  const r=questions[+idx];
+  $('gArea').innerHTML=`
+    <div class="timer" id="gtimer">2:00</div>
+    <p class="qlabel">THE CURATOR ASKS:</p><div class="qtext">${esc(r.q)}</div>
+    <input type="text" id="sqIn" placeholder="Your answer…" autocapitalize="none" />
+    <button class="btn main" id="ggo" onclick="gStartTimer()">⏱ Start the clock & answer</button>
+    <button class="btn gold" onclick="answerSphinx()">Unlock the pass 🎨</button>`;
+}
+async function answerSphinx(){
+  if(!normalPlayAllowed())return;
+  const idx=+(localStorage.getItem(workshopRiddleKey())||'0');const r=workshopQuestions('riddle')[idx];
+  if(!r){renderSphinx();return;}
+  const na=norm($('sqIn').value);
+  const ok=r.a.some(a=>{const x=norm(a);return na===x||(x.includes(na)&&na.length>=3)||(na.includes(x)&&x.length>=3);});
+  if(!ok){pmsg('The curator taps a chisel. Not quite! Strike a thinker’s pose for 10 seconds and try again.','err');return;}
+  completeGauntlet();
+}
+function renderQuiz(){
+  const questions=workshopQuestions('quiz');
+  const quizTitle=(S.meta||{}).gauntlet_card===3?'PALETTE READY QUIZ':'GALLERY GUIDE QUIZ';
+  if(!S.quiz.started){
+    $('gArea').innerHTML=`<p class="qlabel">${quizTitle} — 5 questions, need 4 ✅</p>
+      <button class="btn main" onclick="startWorkshopQuiz()">Start the quiz ⏱</button>
+      <p class="tiny">Timer starts on tap. Quiet teamwork encouraged.</p>`;
+    return;
+  }
+  if(S.quiz.i>=questions.length){
+    const pass=S.quiz.correct>=4;
+    $('gArea').innerHTML=`
+      <div class="center"><div style="font-size:44px">${pass?'🎨✅':'🎭'}</div>
+      <h1>${pass?'You passed!':'Not enough'}</h1>
+      <p>${S.quiz.correct}/5 correct — ${pass?'The gallery is full of answers.':'Need 4 of 5. Try again — the muses are cheering you on.'}</p></div>
+      ${pass?`<button class="btn gold" onclick="completeGauntlet()">Claim the workshop pass ✅</button>`:
+        `<button class="btn ghost" onclick="S.quiz={started:false};render()">Retry quiz</button>`}`;
+    return;
+  }
+  const q=workshopQuestions('quiz')[S.quiz.i];
+  $('gArea').innerHTML=`
+    <div class="timer" id="gtimer">2:00</div>
+    <p class="qlabel">QUESTION ${S.quiz.i+1}/5 · correct so far: ${S.quiz.correct}</p>
+    <div class="qtext">${esc(q.q)}</div>
+    <input type="text" id="quizIn" placeholder="Answer…" autocapitalize="none" />
+    <button class="btn main" id="ggo" onclick="gStartTimer()">⏱ Start the clock</button>
+    <button class="btn gold" onclick="answerQuiz()">Submit answer</button>`;
+}
+async function answerQuiz(){
+  if(!normalPlayAllowed())return;
+  const q=workshopQuestions('quiz')[S.quiz.i];const na=norm($('quizIn').value);
+  const ok=q.a.some(a=>{const x=norm(a);return na===x||x===na||(x.includes(na)&&na.length>=2)||(na.includes(x)&&x.length>=2);});
+  if(ok){S.quiz.correct++;}
+  S.quiz.i++;persistWorkshopRuntime();render();
+  if(ok)showMsg('✅ Correct!','ok');else showMsg('❌ Wrong — the muses say try the next one.','err');
+}
+async function completeGauntlet(){
+  if(!normalPlayAllowed())return;
+  if(S.gTimer){clearInterval(S.gTimer);S.gTimer=null;}
+  const ms=S.gStart?workshopElapsed():999999;
+  let resp;
+  try{resp=await api('/api/game',{action:'completeWorkshop',teamId:S.team,ms});}catch(e){pmsg('Error: '+e.message,'err');return;}
+  if(!resp.already){showMsg(`Workshop cleared! +10${resp.speed?' +3 speed':''} — Act II unlocks! 🗺️`,'ok');}
+  localStorage.removeItem(workshopRiddleKey());
+  S.quiz={};S.gStart=0;localStorage.removeItem(workshopRuntimeKey());await loadAll();go('play');
+}
+function renderGauntletPass(meta){
+  $('screen').innerHTML=`
+  <div class="card center">
+    <div class="stamp">🗺️</div>
+    <h1>Act II unlocked</h1>
+    <p>The curator is impressed. The six Act II stops are live on your crew’s own trail — the letters spell <b>STUDIO</b>.</p>
+    <p class="tiny">Workshop time: ${meta.gauntlet_ms!=null?Math.round(meta.gauntlet_ms/1000)+'s':'—'}${meta.gauntlet_ms<120000?' · ⚡ speed bonus!':''}</p>
+    ${progressNote()}
+    <button class="btn main" onclick="S.playView='riddle';go('play')">Continue the art trail → 🎨</button>
+  </div>`;
+}
+
+/* ============ FINALE ============ */
+function renderFinale(){
+  const fin=S.finishes.find(f=>f.team_id===S.team);
+  $('screen').innerHTML=`
+  <div class="card">
+    <span class="act-badge">🎨 GRAND FINALE · STOP 1</span>
+    <h1>Bring the Masterpiece home</h1>
+    <div class="riddle">Eighteen artful clues, from M to E —
+the phantom curator’s secret is where to be.
+Mosaic… Marble… Statue.
+Say it slowly, then walk to where the waters flow.
+RETURN TO STOP 1! 🖼️</div>
+    <p class="tiny">You're back at the Main Fountain. Type the three words the letters spell to claim your finish:</p>
+    <input type="text" id="finIn" placeholder="The three words…" autocapitalize="none" />
+    <button class="btn gold" onclick="claimFinish()">Claim the Masterpiece 🏆</button>
+    <div class="msg" id="playMsg"></div>
+    ${fin?`<p class="tiny" style="margin-top:10px">Finished at place <b>#${fin.finish_order}</b>.</p>`:''}
+  </div>`;
+}
+async function claimFinish(){
+  if(!normalPlayAllowed())return;
+  const na=norm($('finIn').value);
+  if(na!==FINAL_WORDS){pmsg('The phantom curator scoffs. That is not what the letters spell. (Look at your Letters tab 📋)','err');return;}
+  let rank;
+  try{const d=await api('/api/game',{action:'claimFinish',teamId:S.team});rank=d.rank;}catch(e){pmsg('Error: '+e.message,'err');return;}
+  await loadAll();
+  if(rank)showMsg(`🏁 FINISHED! Place #${rank}${rank<=3?` — +${FINISH_PTS[rank]} bonus!`:''} The Masterpiece is (maybe) yours.`,`ok`);
+  go('play');
+}
+function renderFinished(){
+  const fin=S.finishes.find(f=>f.team_id===S.team);
+  const rank=fin?fin.finish_order:'—';
+  $('screen').innerHTML=`
+  <div class="card center">
+    <div style="font-size:56px">🏆</div>
+    <h1>You saved the Masterpiece!</h1>
+    <p>Finish order <b>#${rank}</b> (not score rank) · final letters <b>${lettersCount()}/18</b></p>
+    <p class="tiny">The gallery is saved! Find the host for the prize, the crown, and a team photo in front of the fountain. 🖼️🎨</p>
+    ${progressNote()}
+    <button class="btn ghost small" onclick="changeTeam()">Switch crew</button>
+  </div>`;
+}
+
+/* ============ LETTERS ============ */
+function renderLetters(){
+  let boxes='';
+  for(let n=1;n<=18;n++){
+    const on=letterOn(n);
+    boxes+=`<div class="lbox ${on?'on':''} ${(n===6||n===12)?'gap':''}"><span class="n">${n}</span>${on?LETTERS[n-1]:'?'}</div>`;
+  }
+  const done=lettersCount();
+  $('screen').innerHTML=`
+  <div class="card center">
+    <h2>🔤 The letters on the gallery wall</h2>
+    ${S.progress.filter(p=>p.team_id===S.team&&p.host_status==='failed').map(p=>`<p class="tiny">❌ ${esc(routeLabel(p.stop_number))}: dare closed after three rejected attempts, 0 dare points. Letter released so you can continue.${p.host_comment?` Host: ${esc(p.host_comment)}`:''}</p>`).join('')}
+    <div class="letters">${boxes}</div>
+    ${done>=12?`<div class="words"><span class="gapw">MOSAIC</span><span class="gapw">MARBLE</span>${done>=18?'<span class="gapw">STATUE</span>':''}</div>`:
+      `<p class="tiny">Collect all 18 to spell where the Masterpiece is hidden…</p>`}
+    ${done===18?`<p style="font-weight:800;color:var(--ink);margin-top:10px">Now walk to Stop 1 and type the three words! 🏃</p>`:''}
+    ${progressNote()}
+    <p class="tiny">Letters fill their numbered slots, not the order you visit. Every letter = riddle solved + dare resolved (approved or out of attempts). Failed dares earn no dare points. Points are already in your score.</p>
+  </div>`;
+}
+
+/* ============ BOARD ============ */
+function renderBoard(){
+  const rows=S.teams.map(t=>{
+    const letters=S.progress.filter(p=>p.team_id===t.id&&p.riddle_solved&&dareResolved(p)).length;
+    const fin=S.finishes.find(f=>f.team_id===t.id);
+    return {t,pts:totalFor(t.id),letters,fin};
+  }).sort((a,b)=>b.pts-a.pts);
+  $('screen').innerHTML=`
+  <div class="card">
+    <h2>🏆 Art crew leaderboard</h2>
+    ${rows.map((r,i)=>`<div class="lbrow ${r.t.id===S.team?'me':''}">
+      <span class="rk">${i+1}</span>
+      <span class="nm">${esc(r.t.mascot.split(' ')[0])} ${esc(r.t.name)}
+        <small>${r.letters}/18 letters${r.fin?` · 🏁 #${r.fin.finish_order}`:''}</small></span>
+      <span class="pts">${r.pts}</span></div>`).join('')}
+    <p class="tiny" style="margin-top:10px">Highest points wins. Finishing first is a bonus, not an automatic win. Updates live, including host awards.</p>
+    <a class="btn ghost small" href="scoreboard.html">Open the big scoreboard →</a>
+  </div>`;
+}
+
+/* Optional missions never block the route. Every crew receives the same three tasks. */
+function missionRow(id){return (S.missions||[]).find(p=>p.team_id===S.team&&p.mission_id===id);}
+function selectMission(id){S.photo=null;S.mediaType=null;S.mediaStop=null;S.missionPick=id;renderMissions();}
+function renderMissions(){
+  if(!S.settings.hunt_started_at){go('play');return;}
+  const pick=MISSIONS.find(m=>m.id===S.missionPick),pr=pick&&missionRow(pick.id);
+  $('screen').innerHTML=`<div class="card"><h2>🎁 Secret art missions</h2><p>Optional · +3 per approved mission · maximum +9 per crew. Same tasks for everyone. Submit before your finale; pending proofs can still be reviewed afterward. Each mission has one attempt + two retries. No strangers, purchases, climbing or props needed.</p>
+    ${MISSIONS.map(m=>{const p=missionRow(m.id);return `<button class="btn ghost" onclick="selectMission(${m.id})">${esc(m.title)} · ${p?esc(p.host_status)+' ('+(p.dare_rejections||0)+'/3 rejections)':'not submitted'}</button>`;}).join('')}
+    <button class="btn main" onclick="S.missionPick=null;S.photo=null;S.mediaType=null;S.mediaStop=null;go('play')">Back to my trail →</button></div>
+    ${pick?`<div class="card"><h2>${esc(pick.title)}</h2><p>${esc(pick.body)}</p>
+      ${pr&&pr.host_comment?`<p class="tiny">Host: ${esc(pr.host_comment)}</p>`:''}
+      ${pr&&['approved','failed','pending'].includes(pr.host_status)?`<p><b>${pr.host_status==='approved'?'+3 points awarded':pr.host_status==='failed'?'Closed — zero mission points':'Awaiting host review. You can keep playing.'}</b></p>`:finished()?'<p>New mission submissions close when you finish the hunt.</p>':`
+      <p class="tiny">${retriesLeft(pr)} submissions remaining.</p>
+      <input id="missionFile" type="file" accept="image/*,video/*" onchange="captureMission(event)" />
+      <div id="missionPreview">${S.photo?(S.mediaType==='video'?`<video src="${S.photo}" controls playsinline style="width:100%"></video>`:`<img src="${S.photo}" alt="Mission proof preview" style="width:100%" />`):''}</div>
+      <button class="btn gold" id="missionSend" onclick="submitMission(${pick.id})">📤 Submit mission proof</button>`}
+      <div class="msg" id="playMsg"></div></div>`:''}`;
+}
+function captureMission(ev){
+  const file=ev.target.files&&ev.target.files[0];if(!file)return;
+  if(S.photo)URL.revokeObjectURL(S.photo);
+  S.mediaType=file.type.startsWith('video/')||/\.(mov|mp4|webm)$/i.test(file.name)?'video':'image';
+  S.photo=URL.createObjectURL(file);
+  $('missionPreview').innerHTML=S.mediaType==='video'?`<video src="${S.photo}" controls playsinline style="width:100%"></video>`:`<img src="${S.photo}" alt="Mission proof preview" style="width:100%" />`;
+}
+async function submitMission(id){
+  if(!normalPlayAllowed())return;
+  if(S.missionSending)return;
+  const pr=missionRow(id);
+  if(!MISSIONS.some(m=>m.id===id)||!S.photo||finished()||(pr&&['approved','failed','pending'].includes(pr.host_status))){pmsg('Choose proof for an open mission first.','err');return;}
+  const tid=S.team;
+  S.missionSending=true;const b=$('missionSend');if(b)b.disabled=true;
+  try{
+    pmsg('Uploading mission proof…','ok');
+    const mediaType=S.mediaType,pub=await uploadProof('mission-'+id);
+    await api('/api/game',{action:'submitMission',teamId:tid,missionId:id,mediaUrl:pub,mediaType,dareRejections:(pr&&pr.dare_rejections)||0});
+    S.photo=null;S.mediaType=null;await loadAll();renderMissions();showMsg('Mission sent! Keep playing while the host reviews it.','ok');
+  }catch(e){pmsg(e.message||String(e),'err');if(b)b.disabled=false;}
+  finally{S.missionSending=false;}
+}
+function renderMissionReview(){
+  const el=$('missionReview');if(!el)return;
+  const rows=(S.missions||[]).filter(p=>p.host_status==='pending');
+  const nameOf=id=>{const t=S.teams.find(t=>t.id===id);return t?t.name:id;};
+  el.innerHTML=rows.length?rows.map(p=>{const key='mission_'+p.team_id+'_'+p.mission_id;return `<div class="card"><b>${esc(nameOf(p.team_id))} · ${esc(MISSIONS[p.mission_id-1].title)}</b>
+    <p class="tiny">${esc(MISSIONS[p.mission_id-1].body)} · Attempt ${(p.dare_rejections||0)+1}/3 · approve +3 once; third rejection closes this mission only.</p>
+    ${p.media_type==='video'?`<video src="${esc(p.media_url)}" controls playsinline preload="metadata" style="width:100%"></video>`:`<img src="${esc(p.media_url)}" alt="Mission proof" style="width:100%" />`}
+    <a href="${esc(p.media_url)}" target="_blank" rel="noopener">Open proof ↗</a>
+    <input id="${key}" type="text" placeholder="Feedback (required to reject)" value="${esc(S.drafts&&S.drafts[key]||'')}" oninput="S.drafts=S.drafts||{};S.drafts['${key}']=this.value" />
+    <button class="btn main" onclick="reviewMission('${p.team_id}',${p.mission_id},true)">✅ Accept +3</button>
+    <button class="btn danger" onclick="reviewMission('${p.team_id}',${p.mission_id},false)">❌ Reject${p.dare_rejections>=2?' — final attempt':''}</button></div>`;}).join(''):'<p class="tiny">No missions waiting.</p>';
+  el.innerHTML+=(S.missions||[]).filter(p=>p.host_status!=='pending').map(p=>`<p class="tiny">${esc(nameOf(p.team_id))} · Mission ${p.mission_id}: ${esc(p.host_status)} · ${p.dare_rejections||0}/3 rejections${p.host_comment?' — '+esc(p.host_comment):''}</p>`).join('');
+}
+async function reviewMission(tid,id,ok){
+  if(!S.hostMode)return;
+  const key='mission_'+tid+'_'+id,comment=$(key).value.trim();
+  if(!ok&&!comment){alert('Add feedback before rejecting.');return;}
+  try{await api('/api/game',{action:'reviewMission',teamId:tid,missionId:id,ok,comment});}
+  catch(e){alert(e.message);await loadAll();return;}
+  if(S.drafts)delete S.drafts[key];await loadAll();showMsg(ok?'Mission accepted: +3 points.':'Mission rejected; team sees feedback and remaining chances.','ok');
+}
+
+/* ============ HOST ============ */
+function renderHost(){
+  if(!S.hostMode){
+    $('screen').innerHTML=`
+    <div class="card hostbox">
+      <h2>🔐 Host controls</h2>
+      <details open><summary>Enter the host PIN</summary>
+        <div style="margin-top:10px">
+          <input type="password" id="pinIn" placeholder="Host PIN" autocomplete="off" />
+          <button class="btn main" onclick="hostLogin()">Unlock</button>
+        </div>
+      </details>
+      <p class="tiny">Players should use the Trail tab. This panel starts the hunt, awards twist points, and resets the game.</p>
+    </div>`;
+    return;
+  }
+  const started=S.settings.hunt_started_at;
+  $('screen').innerHTML=`
+  <div class="card hostbox">
+    <h2>🎨 Curator mission control</h2>
+    <p class="tiny">Hunt clock: <b>${started?new Date(started).toLocaleTimeString():'not started'}</b></p>
+    <button class="btn main" onclick="startHunt()">${started?'⏱ Restart the shared start time':'▶️ Start the hunt'}</button>
+    <p class="tiny">One start time for all five crews. Different starting clues and stop orders; no staggered delays.</p>
+    <hr style="border:none;border-top:1px dashed var(--ochre);margin:14px 0" />
+    <div id="hostBroadcastPanel"></div>
+    <h2>🎁 Quick points (twists ★ quests penalties)</h2>
+    <select id="qaTeam" style="width:100%;padding:12px;border-radius:9px;border:1px solid #d8cba9;font-size:15px">
+      ${S.teams.map(t=>`<option value="${t.id}">${esc(t.name)}</option>`).join('')}
+    </select>
+    <div class="row" style="margin-top:8px">
+      <input type="text" id="qaPts" placeholder="±points" inputmode="numeric" style="flex:1" />
+      <input type="text" id="qaWhy" placeholder="why…" style="flex:2" />
+    </div>
+    <button class="btn gold" onclick="quickAward()">Award points</button>
+    <hr style="border:none;border-top:1px dashed var(--ochre);margin:14px 0" />
+    <h2>🗺️ Art crew trails</h2>
+    <p class="tiny">All start together. Numbers are stop IDs, not clue positions. The workshop follows each crew’s first 12 clues; the fountain finale is shared.</p>
+    ${S.teams.map(t=>`<p class="tiny"><b>${esc(t.name)}</b><br/>${routeFor(t.id).slice(0,12).join(' → ')} → 🎨 Workshop → ${routeFor(t.id).slice(12).join(' → ')} → Fountain</p>`).join('')}
+    <h2>📸 Art dare proof review</h2>
+    <p class="tiny">Each stop offers Cheeky / Ridiculous / Absolutely Shameless: +5/+10/+15 in Act I; +8/+13/+18 in Act II. One choice locks on first submission; original attempt + two retries. Third rejection closes only that dare, earns no dare/Double/creativity points, and releases its letter. Retakes and upload failures do not use a chance. Base dare/Double/Gallery Wall awards are automatic on approval; do not add them again in Quick points.</p>
+    <div id="reviewList"><div class="loading">Loading…</div></div>
+    <h2>🎁 Secret mission review · +3 each</h2><div id="missionReview"></div>
+    <hr style="border:none;border-top:1px dashed var(--ochre);margin:14px 0" />
+    <button class="btn danger" onclick="resetAll()">🧹 Reset the whole game</button>
+    <p class="tiny">Clears scores, letters, workshop & finishes — and stops the clock. Keeps the roster of players.</p>
+    <button class="btn ghost small" onclick="S.hostMode=false;render()">Lock panel</button>
+  </div>`;
+  renderReview();
+  renderMissionReview();
+  renderHostBroadcastPanel();
+}
+function renderReview(){
+  const el=$('reviewList');if(!el)return;
+  const pend=S.progress.filter(p=>p.host_status==='pending')
+    .sort((a,b)=>(a.submitted_at||'')<(b.submitted_at||'')?-1:1);
+  const hist=S.progress.filter(p=>p.host_status==='approved'||p.host_status==='denied'||p.host_status==='failed')
+    .sort((a,b)=>(b.submitted_at||'')<(a.submitted_at||'')?-1:1).slice(0,8);
+  const tname=id=>{const t=S.teams.find(t=>t.id===id);return t?t.name:id;};
+  let html='';
+  if(!pend.length)html+='<p class="tiny">✅ No proofs waiting — the curator is all caught up.</p>';
+  pend.forEach(p=>{
+    const key=p.team_id+'_'+p.stop_number;
+    const st=STOPS[p.stop_number-1];
+    html+=`<div class="card" style="border:2px solid var(--ochre);margin-top:10px">
+      <b>${esc(tname(p.team_id))}</b> · ${esc(routeLabel(p.stop_number,p.team_id))} · ${esc(st?st.loc:'')}<br/>
+      ${dareChecklist(st,p,p.dare_level||1)}
+      <p class="tiny">Check the full checklist and ${p.dare_legacy?'original proof requirements':dareDetails(st,p,p.dare_level||1).seconds+'-second minimum video duration'} before accepting. Do not demand stranger participation or unsafe behavior.</p>
+      <p class="tiny"><b>Attempt ${(p.dare_rejections||0)+1}/3</b> · Reject ${(p.dare_rejections||0)>=2?'closes this dare (0 points); team continues':'leaves '+(2-(p.dare_rejections||0))+' retries'}</p>
+      <span class="tiny">🕒 ${p.submitted_at?new Date(p.submitted_at).toLocaleTimeString():''} · ${p.media_type==='video'?'🎥 video':'📷 photo'}</span>
+      ${p.media_url?(p.media_type==='video'
+        ?`<video src="${esc(p.media_url)}" controls playsinline preload="metadata" onerror="mediaFallback(this)" style="width:100%;border-radius:10px;margin-top:6px"></video>`
+        :`<img src="${esc(p.media_url)}" onerror="mediaFallback(this)" style="width:100%;border-radius:10px;margin-top:6px" />`):''}
+      <input type="text" id="rc_${key}" placeholder="Comment for the team (required to deny)" value="${S.drafts&&S.drafts[key]?esc(S.drafts[key]):''}" oninput="S.drafts=S.drafts||{};S.drafts['${key}']=this.value" style="width:100%;margin-top:8px;padding:10px;border-radius:8px;border:1px solid #d8cba9" />
+      ${NICE_STOPS.includes(p.stop_number)?`<div><b>⭐ Gallery Wall · award only on approval</b>${NICE_CRITERIA.map((x,i)=>`<label style="display:block;font-size:13px;margin:8px 0"><input type="checkbox" id="nice_${key}_${i}" ${S.niceDrafts&&S.niceDrafts[key]&&S.niceDrafts[key][i]?'checked':''} onchange="S.niceDrafts=S.niceDrafts||{};S.niceDrafts['${key}']=S.niceDrafts['${key}']||{};S.niceDrafts['${key}'][${i}]=this.checked" /> +1 ${esc(x)}</label>`).join('')}</div>`:''}
+      <div class="row" style="margin-top:8px">
+        <button class="btn main" style="flex:1" onclick="reviewDecision('${p.team_id}',${p.stop_number},true)">✅ Approve</button>
+        <button class="btn danger" style="flex:1" onclick="reviewDecision('${p.team_id}',${p.stop_number},false)">${(p.dare_rejections||0)>=2?'❌ Reject — final attempt':'❌ Reject'}</button>
+      </div>
+    </div>`;
+  });
+  if(hist.length){
+    html+='<h2 style="font-size:15px;margin-top:14px">📜 Recently reviewed</h2>';
+    hist.forEach(p=>{
+      html+=`<p class="tiny">${p.host_status==='approved'?'✅':'❌'} <b>${esc(tname(p.team_id))}</b> · ${esc(routeLabel(p.stop_number,p.team_id))} · ${esc(DARE_LEVELS[(p.dare_level||1)-1])} · ${p.host_status==='failed'?'CLOSED · 0 dare points':(p.dare_rejections||0)+' rejections'}${p.host_comment?` — “${esc(p.host_comment)}”`:''}</p>`;
+    });
+  }
+  el.innerHTML=html;
+}
+async function reviewDecision(team,stop,ok){
+  if(!S.hostMode)return;
+  const key=team+'_'+stop;const ta=$('rc_'+key);const comment=ta?ta.value.trim():'';
+  if(!ok&&!comment){alert('Add a comment so the team knows what to fix.');return;}
+  const creativity=ok&&NICE_STOPS.includes(stop)?NICE_CRITERIA.reduce((sum,_,i)=>sum+($('nice_'+key+'_'+i)?.checked?1:0),0):0;
+  let resp;
+  try{resp=await api('/api/game',{action:'reviewDare',teamId:team,stopNumber:stop,ok,comment,creativity});}
+  catch(e){alert('Review failed; no points awarded: '+e.message);await loadAll();return;}
+  showMsg(ok?'✅ Accepted — dare points and any bonuses awarded.':resp.status==='failed'?'❌ Third rejection — dare closed with zero dare points. Team can continue.':`❌ Rejected — ${3-(resp.rejections||0)} retries remain for this dare.`,'ok');
+  if(S.drafts)delete S.drafts[key];if(S.niceDrafts)delete S.niceDrafts[key];
+  await loadAll();
+}
+const HOST_ACTIONS=new Set(['reviewDare','quickAward','resetAll','clearScores','startHunt','reviewMission','launchBroadcast','endBroadcast','reviewBroadcast']);
+async function sha256hex(text){
+  const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text));
+  return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');
+}
+async function hostLogin(){
+  const pin=$('pinIn').value;if(!pin)return alert('Enter the PIN');
+  const hex=await sha256hex(pin);
+  if(hex===S.settings.host_pin_sha256){S.hostMode=true;S.pinHash=hex;localStorage.setItem('ght_pin_hash',hex);render();}
+  else{alert('Wrong PIN.');$('pinIn').value='';}
+}
+async function startHunt(){
+  if(S.settings.hunt_started_at&&!confirm('Restart the shared start time? All five crews share the new start time; progress is kept.'))return;
+  try{await api('/api/game',{action:'startHunt',startedAt:new Date().toISOString()});}
+  catch(e){alert('Failed: '+e.message);return;}
+  await loadAll();showMsg('Hunt started! All five art crews are live on different clue trails.','ok');go('play');
+}
+async function quickAward(){
+  const tid=$('qaTeam').value;const pts=parseInt($('qaPts').value,10);const why=$('qaWhy').value.trim()||'Host award';
+  if(isNaN(pts)||pts===0)return alert('Enter points (e.g. 3 or -2)');
+  try{await api('/api/game',{action:'quickAward',teamId:tid,points:pts,description:why});}
+  catch(e){alert('Failed: '+e.message);return;}
+  $('qaPts').value='';$('qaWhy').value='';
+  await loadAll();showMsg(`Awarded ${pts} to ${S.teams.find(t=>t.id===tid).name}.`,'ok');
+}
+async function resetAll(){
+  const v=prompt('Type RESET to wipe all scores, letters, workshop progress and finishes:');
+  if(v!=='RESET')return;
+  try{await api('/api/game',{action:'resetAll',confirm:'RESET'});}
+  catch(e){alert('Reset failed: '+e.message);return;}
+  S.quiz={};S.gStart=0;S.workshopRuntimeLoaded=null;for(const t of S.teams)localStorage.removeItem('ght_workshop_runtime_'+t.id);S.playView='riddle';
+  await loadAll();showMsg('Game reset. Fresh hunt — start the clock when ready.','ok');go('host');
+}
+
+/* ============ THE CURATOR’S BROADCAST (host video + global pause) ============ */
+function serverNow(){return Date.now()+(S.serverOffset||0);}
+function broadcastOpen(b,at=serverNow()){return !!(b&&b.state==='active'&&Date.parse(b.started_at)<=at&&(!b.deadline_at||Date.parse(b.deadline_at)>at));}
+function currentBroadcast(){return (S.broadcasts||[]).find(b=>broadcastOpen(b))||null;}
+function broadcastResponse(id,tid=S.team){return (S.broadcastResponses||[]).find(r=>r.broadcast_id===id&&r.team_id===tid)||null;}
+function normalPlayAllowed(){if(!currentBroadcast())return true;syncBroadcastOverlay();showMsg('The hunt is paused for the Curator’s Broadcast. Your progress and attempts are safe.','info');return false;}
+function workshopRuntimeKey(){return 'ght_workshop_runtime_'+S.team;}
+function persistWorkshopRuntime(){
+  if(!S.team||!S.meta||!S.meta.gauntlet_card)return;
+  if(S.meta.gauntlet_done){localStorage.removeItem(workshopRuntimeKey());return;}
+  localStorage.setItem(workshopRuntimeKey(),JSON.stringify({card:S.meta.gauntlet_card,start:S.gStart||0,quiz:S.quiz||{}}));
+}
+function restoreWorkshopRuntime(){
+  if(!S.team||!S.meta)return;
+  const key=S.team+':'+(S.meta.gauntlet_card||0)+':'+!!S.meta.gauntlet_done;
+  if(S.workshopRuntimeLoaded===key)return;S.workshopRuntimeLoaded=key;
+  if(S.gTimer){clearInterval(S.gTimer);S.gTimer=null;}
+  S.gStart=0;S.quiz={};
+  if(S.meta.gauntlet_done){localStorage.removeItem(workshopRuntimeKey());return;}
+  try{const saved=JSON.parse(localStorage.getItem(workshopRuntimeKey())||'null');
+    if(saved&&saved.card===S.meta.gauntlet_card){S.gStart=Number(saved.start)||0;S.quiz=saved.quiz||{};}
+  }catch(e){}
+}
+function workshopElapsed(start=S.gStart,at=serverNow()){
+  if(!start)return 0;
+  const intervals=(S.broadcasts||[]).filter(b=>b.started_at&&b.state!=='draft').map(b=>[
+    Math.max(start,Date.parse(b.started_at)),Math.min(at,b.ended_at?Date.parse(b.ended_at):at,b.deadline_at?Date.parse(b.deadline_at):at)
+  ]).filter(([a,z])=>z>a).sort((a,b)=>a[0]-b[0]);
+  let paused=0,end=start;
+  for(const [a,z] of intervals){paused+=Math.max(0,z-Math.max(a,end));end=Math.max(end,z);}
+  return Math.max(0,at-start-paused);
+}
+function startWorkshopQuiz(){if(!normalPlayAllowed())return;S.quiz={started:true,i:0,correct:0};if(!S.gStart)S.gStart=serverNow();persistWorkshopRuntime();render();}
+function viewContext(){return {team:S.team,stop:activeStop(),tab:S.tab,missionPick:S.missionPick||null,quizIndex:S.quiz&&S.quiz.i};}
+function captureCurrentInputs(){
+  const values={};for(const id of ['ansIn','sqIn','quizIn']){const el=$(id);if(el)values[id]=el.value;}
+  return {...(S.renderedContext||viewContext()),values};
+}
+function applyInputDraft(p){
+  if(!p)return;
+  if(p.team===S.team&&p.stop===activeStop()&&p.tab===S.tab&&p.quizIndex===(S.quiz&&S.quiz.i)){
+    for(const [id,value] of Object.entries(p.values||{})){const el=$(id);if(el)el.value=value;}
+  }
+}
+function rememberPausedInputs(){
+  if(S.pausedInputs)return;S.pausedInputs=captureCurrentInputs();
+  localStorage.setItem('ght_broadcast_pause_draft_'+S.team,JSON.stringify(S.pausedInputs));
+}
+function restorePausedInputs(){
+  const p=S.pausedInputs;if(!p||currentBroadcast())return;
+  applyInputDraft(p);localStorage.removeItem('ght_broadcast_pause_draft_'+p.team);S.pausedInputs=null;
+}
+function mediaMarkup(url,type,alt='Proof'){
+  return type==='video'?`<video src="${esc(url)}" controls playsinline preload="metadata" onerror="mediaFallback(this)" style="width:100%;border-radius:12px"></video><a class="btn ghost small" href="${esc(url)}" target="_blank" rel="noopener">Open video ↗</a>`:`<img src="${esc(url)}" alt="${esc(alt)}" onerror="mediaFallback(this)" style="width:100%;border-radius:12px" /><a class="btn ghost small" href="${esc(url)}" target="_blank" rel="noopener">Open proof ↗</a>`;
+}
+function broadcastStatus(r,b){
+  if(!r)return broadcastOpen(b)?'No response yet. Participation is optional.':'Request closed. No response submitted; no points deducted.';
+  if(r.host_status==='approved')return `✅ Accepted — +${b.points} bonus points awarded once.`;
+  if(r.host_status==='pending')return '📤 Proof sent — waiting for host review. No points yet. It can still be reviewed after the hunt resumes.';
+  if(r.host_status==='declined')return 'You declined this optional request. No points deducted. Wait safely for the hunt to resume.';
+  if(r.host_status==='failed')return 'Three submissions rejected. This bonus request is closed for your crew; no points deducted from other tasks.';
+  return broadcastOpen(b)?`❌ Rejected — ${retriesLeft(r)} retries remaining. Read the host’s feedback and try again before the request closes.`:'❌ Rejected. This request has ended, so no further submissions are possible. No points deducted.';
+}
+function syncBroadcastOverlay(){
+  const el=$('broadcastLayer');if(!el)return false;
+  const b=MODE!=='host'&&S.team?currentBroadcast():null;
+  if(!b){
+    if(S.overlayBroadcast){el.hidden=true;el.innerHTML='';S.overlayBroadcast=null;S.overlaySignature=null;
+      const main=$('gameContent');if(main)main.inert=false;for(const id of ['tabPlay','tabLetters','tabBoard','tabHost']){const n=$(id);if(n)n.disabled=false;}
+    }
+    return false;
+  }
+  persistWorkshopRuntime();if(S.gTimer){clearInterval(S.gTimer);S.gTimer=null;}
+  rememberPausedInputs();
+  const r=broadcastResponse(b.id),signature=JSON.stringify([b,r,S.team]);
+  if(S.overlaySignature===signature)return true;
+  const first=!S.overlayBroadcast;S.overlayBroadcast=b.id;S.overlaySignature=signature;
+  if(first&&document.querySelectorAll)for(const v of document.querySelectorAll('video'))v.pause();
+  const main=$('gameContent');if(main)main.inert=true;for(const id of ['tabPlay','tabLetters','tabBoard','tabHost']){const n=$(id);if(n)n.disabled=true;}
+  const canSubmit=!r||r.host_status==='denied';
+  el.hidden=false;
+  el.innerHTML=`<div class="card" style="max-width:640px;margin:0 auto;color:var(--ink)">
+    <span class="act-badge">🚨 THE CURATOR’S BROADCAST</span>
+    <h1 id="broadcastTitle" tabindex="-1">${esc(b.title)}</h1>
+    <p><b>Stop somewhere safe.</b> The normal hunt is paused for every crew. Your current clue, captured dare proof and remaining attempts are preserved.</p>
+    ${mediaMarkup(b.video_url,'video','Host announcement')}
+    <h2>Your hosts’ special request · +${b.points} points</h2>
+    <p style="white-space:pre-wrap">${esc(b.instructions)}</p>
+    <p class="tiny">Every crew can earn these points, not just the fastest. The Golden Double does not apply. Participation is optional; no unsafe tasks or pressure to involve strangers.</p>
+    <p id="broadcastCountdown" class="tiny">${b.deadline_at?'Time remaining: '+broadcastRemaining(b):'No time limit — the host will resume the hunt.'}</p>
+    <p><b>${esc(broadcastStatus(r,b))}</b></p>
+    ${r&&r.host_comment?`<p class="msg show err">Host: ${esc(r.host_comment)}</p>`:''}
+    ${canSubmit?`<p class="tiny">${retriesLeft(r)} submissions remaining: original attempt plus two retries. Only rejection uses a chance. New submissions/retries close when the host resumes or the deadline passes; pending proofs can still be reviewed later.</p>
+    <input id="broadcastFile" type="file" accept="image/*,video/*" onchange="captureBroadcastProof(event,'${b.id}')" />
+    <div id="broadcastPreview"></div>
+    <button class="btn gold" id="broadcastSend" onclick="submitBroadcastProof('${b.id}')">📤 Submit response · +${b.points} if accepted</button>
+    <button class="btn ghost small" onclick="declineBroadcast('${b.id}')">I’ll skip this (no penalty)</button>`:'<p class="tiny">No new submissions for this request.</p>'}
+    <div class="msg" id="broadcastMsg"></div>
+  </div>`;
+  if(r&&r.host_status==='denied')restoreBroadcastProof(b.id);
+  return true;
+}
+function broadcastRemaining(b){return Math.max(0,Math.ceil((Date.parse(b.deadline_at)-serverNow())/1000))+' seconds';}
+function broadcastTick(){
+  const b=currentBroadcast();const el=$('broadcastCountdown');
+  if(b&&el)el.textContent=b.deadline_at?'Time remaining: '+broadcastRemaining(b):'No time limit — the host will resume the hunt.';
+}
+function broadcastFileKey(id){return 'broadcast_'+S.team+'_'+id;}
+function captureBroadcastProof(ev,id){
+  const file=ev.target.files&&ev.target.files[0];if(!file)return;
+  S.broadcastMedia=S.broadcastMedia||{};
+  if(S.broadcastMedia[broadcastFileKey(id)])URL.revokeObjectURL(S.broadcastMedia[broadcastFileKey(id)].url);
+  S.broadcastMedia[broadcastFileKey(id)]={url:URL.createObjectURL(file),type:file.type.startsWith('video/')||/\.(mov|mp4|webm)$/i.test(file.name)?'video':'image',owner:S.team,file};
+  renderBroadcastPreview(id);
+}
+function renderBroadcastPreview(id){const el=$('broadcastPreview'),media=S.broadcastMedia&&S.broadcastMedia[broadcastFileKey(id)];if(el&&media&&S.overlayBroadcast===id)el.innerHTML=mediaMarkup(media.url,media.type);}
+function restoreBroadcastProof(id){
+  const key=broadcastFileKey(id),el=$('broadcastPreview');if(!el||!S.broadcastMedia||!S.broadcastMedia[key])return;
+  el.innerHTML=mediaMarkup(S.broadcastMedia[key].url,S.broadcastMedia[key].type);
+}
+async function submitBroadcastProof(id){
+  const media=S.broadcastMedia&&S.broadcastMedia[broadcastFileKey(id)];
+  const r=broadcastResponse(id);
+  if(!media){showMsg('Choose a photo or video response first.','err');return;}
+  const b=$('broadcastSend');if(b)b.disabled=true;
+  try{
+    const pub=await uploadProof('broadcast-'+id,media);
+    await api('/api/game',{action:'submitBroadcast',broadcastId:id,teamId:S.team,mediaUrl:pub,mediaType:media.type,dareRejections:(r&&r.dare_rejections)||0});
+    await loadAll();showMsg('Response sent! The host will review it after or during the pause.','ok');
+  }catch(e){showMsg(e.message,'err');if(b)b.disabled=false;}
+}
+async function declineBroadcast(id){
+  if(!confirm('Skip this optional request? No points are deducted.'))return;
+  try{await api('/api/game',{action:'declineBroadcast',broadcastId:id,teamId:S.team});}
+  catch(e){showMsg(e.message,'err');return;}
+  await loadAll();
+}
+function renderBroadcastHistory(){
+  $('screen').innerHTML=`<div class="card"><h2>📹 Curator requests &amp; results</h2><button class="btn main" onclick="go('play')">Back to my trail</button>${(S.broadcasts||[]).filter(b=>b.state!=='draft').slice().reverse().map(b=>{const r=broadcastResponse(b.id);return `<article class="card"><h3>${esc(b.title)} · +${b.points}</h3><p style="white-space:pre-wrap">${esc(b.instructions)}</p><details><summary>Replay hosts’ video</summary>${mediaMarkup(b.video_url,'video')}</details><p>${esc(broadcastStatus(r,b))}</p>${r&&r.host_comment?`<p>Host: ${esc(r.host_comment)}</p>`:''}</article>`;}).join('')||'<p>No host requests yet.</p>'}</div>`;
+}
+function hostBroadcastDraft(){return S.hostBroadcastDraft||(S.hostBroadcastDraft={title:'',instructions:'',points:'10',minutes:'5'});}
+function setBroadcastDraft(field,value){hostBroadcastDraft()[field]=value;}
+function captureHostBroadcast(ev){
+  const file=ev.target.files&&ev.target.files[0];if(!file)return;
+  if(file.size>50*1024*1024){alert('Choose a host video smaller than 50 MB.');return;}
+  if(!file.type.startsWith('video/')&&!/\.(mov|mp4|webm)$/i.test(file.name)){alert('Choose a recorded video file.');return;}
+  if(S.hostBroadcastMedia)URL.revokeObjectURL(S.hostBroadcastMedia.url);
+  S.hostBroadcastMedia={url:URL.createObjectURL(file),type:'video',owner:'hosts',name:file.name,file};
+  renderHostBroadcastPanel();
+}
+function renderHostBroadcastPanel(){
+  const el=$('hostBroadcastPanel');if(!el||!S.hostMode)return;
+  const d=hostBroadcastDraft(),all=S.broadcasts||[],active=currentBroadcast(),drafts=all.filter(b=>b.state==='draft');
+  el.innerHTML=`<section class="card broadcast-panel"><h2>🚨 The Curator’s Broadcast</h2>
+    <p class="tiny">Upload a recorded host video, add written instructions and choose bonus points. Save a draft first, then launch it for all crews. Launch pauses normal play; host proof review remains available. Record a short, consent-based request and never ask crews to stop in an unsafe place.</p>
+    ${active?`<div class="msg show info"><b>LIVE: ${esc(active.title)}</b> · +${active.points} per approved crew · ${active.deadline_at?'closes '+new Date(active.deadline_at).toLocaleTimeString():'until you resume'}<button class="btn danger" onclick="endBroadcast('${active.id}')">End Broadcast &amp; Resume Hunt</button></div>`:'<p class="tiny">No active broadcast. Expired requests automatically stop pausing play.</p>'}
+    <details ${drafts.length?'':'open'}><summary>Prepare a new video request</summary>
+    <label>Title <input id="bcTitle" type="text" maxlength="120" value="${esc(d.title)}" oninput="setBroadcastDraft('title',this.value)" /></label>
+    <label>Written instructions / acceptance checklist <textarea id="bcInstructions" maxlength="3000" rows="5" style="width:100%;font:inherit;padding:10px" oninput="setBroadcastDraft('instructions',this.value)">${esc(d.instructions)}</textarea></label>
+    <label>Bonus points (1–100) <input id="bcPoints" type="number" min="1" max="100" value="${esc(d.points)}" oninput="setBroadcastDraft('points',this.value)" /></label>
+    <label>Minutes after launch (1–60; leave blank for no time limit) <input id="bcMinutes" type="number" min="1" max="60" value="${esc(d.minutes)}" oninput="setBroadcastDraft('minutes',this.value)" /></label>
+    <label>Recorded host video <input id="bcVideo" type="file" accept="video/*" onchange="captureHostBroadcast(event)" /></label>
+    ${S.hostBroadcastMedia?`<p class="tiny">Selected: ${esc(S.hostBroadcastMedia.name)}</p>${mediaMarkup(S.hostBroadcastMedia.url,'video')}`:''}
+    <button class="btn gold" id="saveBroadcast" onclick="saveBroadcastDraft()" ${S.savingBroadcast?'disabled':''}>${S.savingBroadcast?'Uploading & saving…':'Save Video Request as Draft'}</button>
+    <p class="tiny">Saving does not interrupt players. Keep this tab open while uploading; save before refreshing.</p></details>
+    ${drafts.map(b=>`<div class="card"><h3>Draft: ${esc(b.title)}</h3><p style="white-space:pre-wrap">${esc(b.instructions)}</p><p>+${b.points} per crew · ${b.duration_seconds?b.duration_seconds/60+' minutes':'no time limit'}</p><details><summary>Preview saved video</summary>${mediaMarkup(b.video_url,'video')}</details><button class="btn main" onclick="launchBroadcast('${b.id}')" ${active?'disabled':''}>📹 Broadcast &amp; Pause Hunt</button></div>`).join('')}
+    <h3>Broadcast response review</h3><p class="tiny">+points are automatic, once per crew; never doubled. Each request: original proof + two retries while open. Third rejection closes only this request for that crew. Declining costs nothing. New submissions/retries close on resume/deadline, but already-pending proof can still be reviewed afterward. Do not award these points again in Quick points.</p>
+    ${(S.broadcastResponses||[]).filter(r=>r.host_status==='pending').map(r=>{const b=all.find(b=>b.id===r.broadcast_id),key='bcr_'+r.broadcast_id+'_'+r.team_id;return !b?'':`<article class="card"><h3>${esc((S.teams.find(t=>t.id===r.team_id)||{}).name||r.team_id)} · ${esc(b.title)}</h3><p>+${b.points} if accepted · attempt ${(r.dare_rejections||0)+1}/3 · ${broadcastOpen(b)?'request open':'request closed; review still allowed'}</p><p style="white-space:pre-wrap">${esc(b.instructions)}</p>${mediaMarkup(r.media_url,r.media_type)}<input id="${key}" type="text" placeholder="Feedback (required to reject)" value="${esc(S.drafts&&S.drafts[key]||'')}" oninput="S.drafts=S.drafts||{};S.drafts['${key}']=this.value" /><button class="btn main" onclick="reviewBroadcast('${r.broadcast_id}','${r.team_id}',true)">✅ Accept +${b.points}</button><button class="btn danger" onclick="reviewBroadcast('${r.broadcast_id}','${r.team_id}',false)">❌ Reject${r.dare_rejections>=2?' — final attempt':''}</button></article>`;}).join('')||'<p class="tiny">No broadcast proofs awaiting review.</p>'}
+    ${all.filter(b=>b.state!=='draft').slice().reverse().map(b=>`<details><summary>${esc(b.title)} · ${broadcastOpen(b)?'LIVE':'closed'} · +${b.points}</summary>${S.teams.map(t=>{const r=broadcastResponse(b.id,t.id);return `<p class="tiny"><b>${esc(t.name)}</b>: ${r?esc(r.host_status)+' · '+(r.dare_rejections||0)+'/3 rejections':'not responded'}${r&&r.host_comment?' — '+esc(r.host_comment):''}</p>`;}).join('')}${b.state==='active'?`<button class="btn ghost small" onclick="endBroadcast('${b.id}')">End / clear expired broadcast</button>`:''}</details>`).join('')}
+  </section>`;
+}
+async function saveBroadcastDraft(){
+  if(!S.hostMode||S.savingBroadcast)return;
+  const d={...hostBroadcastDraft()},points=Number(d.points),minutes=String(d.minutes).trim()===''?null:Number(d.minutes),media=S.hostBroadcastMedia;
+  if(!d.title.trim()||!d.instructions.trim()||!media||!Number.isInteger(points)||points<1||points>100||(minutes!==null&&(!Number.isInteger(minutes)||minutes<1||minutes>60))){alert('Add a title, instructions and video. Points: 1–100. Minutes: 1–60 or blank.');return;}
+  S.savingBroadcast=true;renderHostBroadcastPanel();
+  try{
+    const url=await uploadProof('host-broadcast',media);
+    await api('/api/game',{action:'saveBroadcast',title:d.title.trim(),instructions:d.instructions.trim(),videoUrl:url,points,minutes});
+    S.hostBroadcastDraft=null;S.hostBroadcastMedia=null;await loadAll();showMsg('Video request saved as a draft. Players have NOT been paused.','ok');
+  }catch(e){alert('Could not save the request: '+e.message);}
+  finally{S.savingBroadcast=false;renderHostBroadcastPanel();}
+}
+async function launchBroadcast(id){
+  if(!S.hostMode)return;const b=(S.broadcasts||[]).find(b=>b.id===id);if(!b)return;
+  if(!confirm(`Broadcast “${b.title}” to ALL crews and pause normal play? Each accepted crew can earn +${b.points}. The request and points cannot change after launch.`))return;
+  try{await api('/api/game',{action:'launchBroadcast',id});}catch(e){alert(e.message);return;}
+  await loadAll();showMsg('Broadcast launched. Connected players receive it via polling; offline phones on reconnect.','ok');
+}
+async function endBroadcast(id){
+  if(!S.hostMode||!confirm('Resume the hunt for every crew? New broadcast submissions and retries close now. Pending proofs can still be reviewed.'))return;
+  try{await api('/api/game',{action:'endBroadcast',id});}catch(e){alert(e.message);return;}
+  await loadAll();showMsg('Broadcast ended. All crews can resume where they left off.','ok');
+}
+async function reviewBroadcast(id,tid,ok){
+  if(!S.hostMode)return;const key='bcr_'+id+'_'+tid,comment=$(key).value.trim();
+  if(!ok&&!comment){alert('Add feedback before rejecting.');return;}
+  try{await api('/api/game',{action:'reviewBroadcast',broadcastId:id,teamId:tid,ok,comment});}
+  catch(e){alert('Review failed; no bonus awarded: '+e.message);await loadAll();return;}
+  if(S.drafts)delete S.drafts[key];await loadAll();showMsg(ok?'Broadcast response accepted — bonus awarded once.':'Rejected — the crew sees your feedback.','ok');
+}
+
+/* ============ BOOT ============ */
+if(MODE==='play'){const th=$('tabHost');if(th)th.style.display='none';}
+if(MODE==='host'){S.tab='host';}
+loadAll();
+setInterval(()=>{if(S.team)loadAll();},6000);
+setInterval(broadcastTick,1000);
+window.addEventListener('focus',()=>loadAll());
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)loadAll();});
+</script>
+</body>
+</html>

@@ -1,0 +1,236 @@
+[
+  {
+    "n": 1,
+    "loc": "The Main Fountain — Campus Courtyard",
+    "letter": "M",
+    "tier": 1,
+    "ans": [
+      "fountain",
+      "main fountain",
+      "courtyard",
+      "main courtyard",
+      "main fountain and courtyard"
+    ]
+  },
+  {
+    "n": 2,
+    "loc": "School of Fine Arts — Studio Wing",
+    "letter": "O",
+    "tier": 1,
+    "ans": [
+      "fine arts",
+      "school of fine arts",
+      "arts",
+      "art school",
+      "faculty of fine arts"
+    ]
+  },
+  {
+    "n": 3,
+    "loc": "School of Engineering — Workshop Hall",
+    "letter": "S",
+    "tier": 1,
+    "ans": [
+      "engineering",
+      "school of engineering",
+      "engineer"
+    ]
+  },
+  {
+    "n": 4,
+    "loc": "School of Computer Science & Data Science",
+    "letter": "A",
+    "tier": 1,
+    "ans": [
+      "computer science",
+      "computing",
+      "data science",
+      "computer",
+      "cs",
+      "school of computing"
+    ]
+  },
+  {
+    "n": 5,
+    "loc": "School of Business Administration & Applied Economics",
+    "letter": "I",
+    "tier": 1,
+    "ans": [
+      "business",
+      "business administration",
+      "applied economics",
+      "economics",
+      "business school"
+    ]
+  },
+  {
+    "n": 6,
+    "loc": "School of Physical Therapy",
+    "letter": "C",
+    "tier": 1,
+    "ans": [
+      "physical therapy",
+      "physiotherapy",
+      "pt",
+      "therapy"
+    ]
+  },
+  {
+    "n": 7,
+    "loc": "School of Dentistry — Clinical Labs",
+    "letter": "M",
+    "tier": 1,
+    "ans": [
+      "dentistry",
+      "dentist",
+      "dental",
+      "school of dentistry"
+    ]
+  },
+  {
+    "n": 8,
+    "loc": "School of Medicine — Teaching Hospital",
+    "letter": "A",
+    "tier": 1,
+    "ans": [
+      "medicine",
+      "medical",
+      "school of medicine",
+      "hospital",
+      "teaching hospital"
+    ]
+  },
+  {
+    "n": 9,
+    "loc": "The Badya Library — Reading Mezzanine",
+    "letter": "R",
+    "tier": 1,
+    "ans": [
+      "library",
+      "the library",
+      "badya library",
+      "reading room"
+    ]
+  },
+  {
+    "n": 10,
+    "loc": "The Grand Auditorium — Main Stage",
+    "letter": "B",
+    "tier": 1,
+    "ans": [
+      "auditorium",
+      "main auditorium",
+      "theatre",
+      "theater",
+      "auditorium theater",
+      "stage"
+    ]
+  },
+  {
+    "n": 11,
+    "loc": "Muse Pods — Creative Reflection Nooks",
+    "letter": "L",
+    "tier": 1,
+    "ans": [
+      "muse pods",
+      "muse pod",
+      "pods",
+      "muse",
+      "muse room"
+    ]
+  },
+  {
+    "n": 12,
+    "loc": "The Food Court — Indoor & Al Fresco Dining",
+    "letter": "E",
+    "tier": 1,
+    "ans": [
+      "food court",
+      "cafeteria",
+      "dining",
+      "restaurant",
+      "food pods"
+    ]
+  },
+  {
+    "n": 13,
+    "loc": "The Badya Sports Complex — Futsal Court",
+    "letter": "S",
+    "tier": 2,
+    "ans": [
+      "futsal",
+      "sports complex",
+      "sports",
+      "football",
+      "futsal court",
+      "sports court"
+    ]
+  },
+  {
+    "n": 14,
+    "loc": "The Padel & Tennis Courts — Outdoor Arena",
+    "letter": "T",
+    "tier": 2,
+    "ans": [
+      "padel",
+      "tennis",
+      "courts",
+      "padel court",
+      "tennis court"
+    ]
+  },
+  {
+    "n": 15,
+    "loc": "The Jogging Track — Open-Air Circuit",
+    "letter": "A",
+    "tier": 2,
+    "ans": [
+      "jogging track",
+      "track",
+      "running track",
+      "jogging",
+      "circuit"
+    ]
+  },
+  {
+    "n": 16,
+    "loc": "The Sculpture Garden — Green Spaces",
+    "letter": "T",
+    "tier": 2,
+    "ans": [
+      "garden",
+      "sculpture garden",
+      "green spaces",
+      "green space",
+      "park",
+      "sculpture"
+    ]
+  },
+  {
+    "n": 17,
+    "loc": "The Campus Store — Badya Merchandise",
+    "letter": "U",
+    "tier": 2,
+    "ans": [
+      "campus store",
+      "store",
+      "merchandise",
+      "shop",
+      "badya store",
+      "badya merchandise"
+    ]
+  },
+  {
+    "n": 18,
+    "loc": "The Prayer Rooms & Reflection Courtyard",
+    "letter": "E",
+    "tier": 2,
+    "ans": [
+      "prayer rooms",
+      "prayer room",
+      "prayer area",
+      "reflection courtyard",
+      "prayer"
+    ]
+  }
+]

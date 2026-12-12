@@ -1,0 +1,8 @@
+node_modules/
+.cache/
+.dev-data/
+.dev-media/
+.env.local
+.env*.local
+*.log
+.DS_Store

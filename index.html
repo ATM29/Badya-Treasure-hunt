@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>The Missing Masterpiece · Badya University Art Treasure Hunt</title>
+<style>
+  :root{
+    --gold:#b98a2e; --gold-light:#e6c67c; --teal:#1f4e79; --teal-dark:#14324f;
+    --sand:#f4ece0; --paper:#fffdf8; --ink:#2b2118; --red:#a93240; --plum:#7d3c98;
+    --green:#246347;
+  }
+  *{box-sizing:border-box}
+  body{font-family:"Segoe UI",Tahoma,Verdana,sans-serif;color:var(--ink);margin:0;min-height:100vh;background:
+    radial-gradient(circle at 10% 0%, rgba(185,138,46,.18), transparent 42%),
+    radial-gradient(circle at 90% 10%, rgba(31,78,121,.16), transparent 45%),
+    radial-gradient(circle at 50% 100%, rgba(125,60,152,.12), transparent 50%), var(--sand);}
+  .wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;}
+  .card{background:var(--paper);border-radius:22px;padding:34px 28px;max-width:580px;text-align:center;
+    box-shadow:0 18px 48px rgba(43,33,24,.18);border:1px solid #e7ddc7;position:relative;overflow:hidden;}
+  .card:before{content:"";position:absolute;top:-70px;right:-70px;width:190px;height:190px;border-radius:50%;
+    background:radial-gradient(circle,rgba(185,138,46,.18),transparent 70%);}
+  .eyebrow{font-size:11px;letter-spacing:3.5px;text-transform:uppercase;font-weight:800;color:var(--gold);}
+  h1{color:var(--teal-dark);margin:.2em 0 .1em;font-size:30px;line-height:1.2;}
+  .sub{opacity:.85;margin-bottom:10px;font-size:14px;}
+  .swatches{display:flex;gap:6px;justify-content:center;margin:14px 0 22px;}
+  .swatches i{width:34px;height:8px;border-radius:4px;display:block;}
+  .btn{display:block;width:100%;margin:12px 0;padding:16px;border-radius:12px;text-decoration:none;
+    font-weight:800;font-size:17px;transition:transform .08s ease, box-shadow .15s ease, opacity .15s ease;}
+  .btn:hover{transform:translateY(-1px);}
+  .btn.play{background:linear-gradient(135deg,var(--teal),#3a78a4 55%,var(--plum));color:#fff;font-size:19px;
+    padding:18px 22px;box-shadow:0 8px 22px rgba(31,78,121,.32);}
+  .btn.join{background:#fff;color:var(--teal-dark);border:2px solid var(--teal);}
+  .btn.score{background:var(--gold);color:#fff;box-shadow:0 6px 18px rgba(185,138,46,.3);}
+  .btn.host{background:#fff;color:var(--red);border:2px solid var(--red);}
+  .note{font-size:12px;color:#7a6a4f;margin-top:18px;line-height:1.6;}
+  .badge{display:inline-block;background:#f1e7d3;color:#6b5630;border-radius:999px;padding:3px 10px;
+    font-size:11px;font-weight:800;letter-spacing:.5px;margin:0 3px;}
+</style>
+<link rel="stylesheet" href="art-theme.css" />
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <div class="eyebrow">Badya University</div>
+    <h1>The Missing Masterpiece</h1>
+    <div class="sub">An art treasure hunt across eighteen stops, five crews and one stolen painting.</div>
+    <div class="swatches" aria-hidden="true">
+      <i style="background:#1f4e79"></i><i style="background:#a93240"></i><i style="background:#246347"></i><i style="background:#94701d"></i><i style="background:#7d3c98"></i>
+    </div>
+
+    <a class="btn play" href="/play">🎨 Enter the hunt</a>
+    <a class="btn join" href="/join.html">🖌️ Join a crew (roster)</a>
+    <a class="btn score" href="/scoreboard.html">🏆 Live scoreboard</a>
+    <a class="btn host" href="/host">🔐 Host mission control</a>
+
+    <p class="note">
+      <span class="badge">18 stops</span>
+      <span class="badge">3 dare levels</span>
+      <span class="badge">video proof</span>
+      <span class="badge">secret missions</span>
+      <br/>
+      Start at the join page, or open the hunt directly and pick your crew on the phone.
+      Hosts log in with the host PIN on <b>/host</b> (the same page as the game).
+    </p>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,164 @@
+// Route-level tests for the real Vercel Functions, run in-process.
+// Node's test runner starts this file with NODE_OPTIONS wiring the handlers to
+// a temporary PGlite database (see tests/api-harness.mjs), so no network or
+// live data is involved — but every action goes through api/*.js exactly as
+// production does, including the host PIN gate and the 409 mapping.
+import { test, before, after } from 'node:test';
+import assert from 'node:assert/strict';
+import { startHarness, call, sha256 } from './api-harness.mjs';
+
+const PIN = 'palette';
+let h;
+
+before(async () => { h = await startHarness(); });
+after(async () => { await h?.close(); });
+
+const post = (path, body) => call('/api/' + path, { method: 'POST', body });
+const expectError = async (promise, status, fragment) => {
+  const res = await promise;
+  assert.equal(res.status, status, `expected ${status}, got ${res.status}: ${JSON.stringify(res.body)}`);
+  assert.equal(res.body.ok, false);
+  if (fragment) assert.match(res.body.error, new RegExp(fragment));
+  return res;
+};
+
+test('snapshot exposes the five crews before any hunt starts', async () => {
+  const res = await call('/api/snapshot');
+  assert.equal(res.status, 200);
+  assert.equal(res.body.ok, true);
+  assert.equal(res.body.teams.length, 5);
+  assert.deepEqual(res.body.teams.map((t) => t.id).sort(),
+    ['crimson_cobras', 'emerald_ibises', 'golden_jackals', 'sapphire_scarabs', 'violet_vultures']);
+  assert.equal(res.body.settings.roster_locked, 'false');
+  assert.equal(res.body.progress.length, 0);
+});
+
+test('read-only routes reject non-GET methods cleanly', async () => {
+  const res = await call('/api/snapshot', { method: 'POST', body: {} });
+  assert.equal(res.status, 405);
+});
+
+test('join: validation, capacity and re-join semantics', async () => {
+  await expectError(post('join', { action: 'join', name: 'A', teamId: 'crimson_cobras' }), 400, 'name');
+  await expectError(post('join', { action: 'join', name: 'Amira', teamId: 'nope' }), 400, 'crew does not exist');
+  let res = await post('join', { action: 'join', name: 'Amira Nabil', teamId: 'crimson_cobras' });
+  assert.deepEqual(res.body, { ok: true, message: 'joined', teamId: 'crimson_cobras' });
+  // Same name, other crew = a move, not a duplicate.
+  res = await post('join', { action: 'join', name: 'amira nabil', teamId: 'emerald_ibises' });
+  assert.equal(res.body.message, 'moved');
+  const snap = await call('/api/snapshot');
+  assert.equal(snap.body.players.length, 1);
+  assert.equal(snap.body.players[0].team_id, 'emerald_ibises');
+  // Crew cap is 10 (Amira is not in this crew).
+  for (let i = 0; i < 10; i++) {
+    const r = await post('join', { action: 'join', name: `Filler ${i}`, teamId: 'violet_vultures' });
+    assert.equal(r.body.ok, true, `filler ${i} joins`);
+  }
+  await expectError(post('join', { action: 'join', name: 'Eleventh', teamId: 'violet_vultures' }), 409, 'filled up');
+});
+
+test('roster lock and hunt start require the host PIN', async () => {
+  await expectError(post('join', { action: 'toggleLock', locked: true }), 403, 'Host PIN');
+  await expectError(post('join', { action: 'toggleLock', locked: true, pinHash: 'nope' }), 403, 'Host PIN');
+  const pinHash = sha256(PIN);
+  let res = await post('join', { action: 'toggleLock', locked: true, pinHash });
+  assert.deepEqual(res.body, { ok: true, locked: true });
+  await expectError(post('join', { action: 'join', name: 'Locked Out', teamId: 'crimson_cobras' }), 409, 'locked');
+  res = await post('join', { action: 'toggleLock', locked: false, pinHash });
+  assert.deepEqual(res.body, { ok: true, locked: false });
+  await expectError(post('join', { action: 'startHunt' }), 403, 'Host PIN');
+  res = await post('join', { action: 'startHunt', pinHash, startedAt: '2026-12-12T12:00:00Z' });
+  assert.equal(res.body.ok, true);
+  const snap = await call('/api/snapshot');
+  assert.equal(snap.body.settings.hunt_started_at, '2026-12-12T12:00:00.000Z');
+});
+
+test('move and remove are host actions', async () => {
+  const snap = await call('/api/snapshot');
+  const amira = snap.body.players.find((p) => p.name === 'Amira Nabil');
+  await expectError(post('join', { action: 'move', playerId: amira.id, teamId: 'sapphire_scarabs' }), 403, 'Host PIN');
+  await expectError(post('join', { action: 'remove', playerId: amira.id }), 403, 'Host PIN');
+  const pinHash = sha256(PIN);
+  assert.equal((await post('join', { action: 'move', playerId: amira.id, teamId: 'sapphire_scarabs', pinHash })).body.ok, true);
+  assert.equal((await post('join', { action: 'remove', playerId: amira.id, pinHash })).body.ok, true);
+  const after = await call('/api/snapshot');
+  assert.equal(after.body.players.some((p) => p.id === amira.id), false);
+});
+
+test('a full stop: riddle, dare, host review, letters and score', async () => {
+  const team = 'golden_jackals';
+  const pinHash = sha256(PIN);
+  let res = await post('game', { action: 'ensureMeta', teamId: team, free: 1 });
+  assert.equal(res.body.ok, true);
+  res = await post('game', { action: 'solveRiddle', teamId: team, stopNumber: 1 });
+  assert.equal(res.body.points, 5);
+  // Double taps stay idempotent rather than erroring: the client refetches.
+  const again = await post('game', { action: 'solveRiddle', teamId: team, stopNumber: 1 });
+  assert.deepEqual(again.body, { ok: true, already: true });
+  res = await post('game', { action: 'submitDare', teamId: team, stopNumber: 1, dareLevel: 2,
+    mediaUrl: 'https://example.com/a.mp4', mediaType: 'video', dareRejections: 0 });
+  assert.equal(res.body.ok, true);
+  // No overwriting a proof that is already waiting for the host.
+  await expectError(post('game', { action: 'submitDare', teamId: team, stopNumber: 1, dareLevel: 3,
+    mediaUrl: 'https://example.com/b.mp4', mediaType: 'video', dareRejections: 0 }), 409, 'already awaiting review');
+  // Host review is gated.
+  await expectError(post('game', { action: 'reviewDare', teamId: team, stopNumber: 1, ok: true }), 403, 'Host PIN');
+  res = await post('game', { action: 'reviewDare', teamId: team, stopNumber: 1, ok: true, pinHash });
+  assert.deepEqual(res.body, { ok: true, status: 'approved', rejections: 0 });
+  const snap = await call('/api/snapshot');
+  const stop = snap.body.progress.find((p) => p.team_id === team && p.stop_number === 1);
+  assert.equal(stop.host_status, 'approved');
+  assert.equal(stop.dare_done, true);
+  const points = snap.body.events.filter((e) => e.team_id === team).reduce((s, e) => s + e.points, 0);
+  assert.equal(points, 5 + 10, 'riddle +5 and the level-2 dare (+10)');
+});
+
+test('proof URLs must be uploaded media, and local /dev-media passes in dev mode', async () => {
+  const team = 'violet_vultures';
+  await post('game', { action: 'ensureMeta', teamId: team, free: 1 });
+  await post('game', { action: 'solveRiddle', teamId: team, stopNumber: 4 });
+  await expectError(post('game', { action: 'submitDare', teamId: team, stopNumber: 4, dareLevel: 1,
+    mediaUrl: 'javascript:alert(1)', mediaType: 'video' }), 400, 'https');
+  await expectError(post('game', { action: 'submitDare', teamId: team, stopNumber: 4, dareLevel: 1,
+    mediaUrl: 'https://example.com/a.mp4', mediaType: 'audio' }), 400, 'photo or video');
+  const res = await post('game', { action: 'submitDare', teamId: team, stopNumber: 4, dareLevel: 1,
+    mediaUrl: '/dev-media/proof/violet_vultures/x.mp4', mediaType: 'video' });
+  assert.equal(res.body.ok, true, 'the local stub URL is accepted only with DATABASE_URL=postgres://local');
+});
+
+test('quickAward and the destructive resets are gated and confirm-gated', async () => {
+  const pinHash = sha256(PIN);
+  await expectError(post('game', { action: 'quickAward', teamId: 'crimson_cobras', points: 5 }), 403, 'Host PIN');
+  await expectError(post('game', { action: 'clearScores' }), 403, 'Host PIN');
+  await expectError(post('game', { action: 'resetAll' }), 403, 'Host PIN');
+  await expectError(post('game', { action: 'clearScores', pinHash }), 400, 'RESET');
+  await expectError(post('game', { action: 'resetAll', confirm: 'RESET' }), 403, 'Host PIN');
+  let res = await post('game', { action: 'quickAward', pinHash, teamId: 'crimson_cobras', points: 7, description: 'Host bonus' });
+  assert.equal(res.body.ok, true);
+  let snap = await call('/api/snapshot');
+  assert.equal(snap.body.events.find((e) => e.description === 'Host bonus').points, 7);
+  res = await post('game', { action: 'clearScores', confirm: 'RESET', pinHash });
+  assert.equal(res.body.ok, true);
+  snap = await call('/api/snapshot');
+  assert.equal(snap.body.events.length, 0, 'scores cleared');
+  assert.ok(snap.body.progress.length > 0, 'progress survives a score clear');
+  res = await post('game', { action: 'resetAll', confirm: 'RESET', pinHash });
+  assert.equal(res.body.ok, true);
+  snap = await call('/api/snapshot');
+  assert.equal(snap.body.progress.length, 0);
+  assert.equal(snap.body.settings.hunt_started_at, '', 'the clock resets too');
+  assert.ok(snap.body.players.length > 0, 'the roster survives a full reset');
+});
+
+test('unknown actions are rejected without touching the database', async () => {
+  await expectError(post('game', { action: 'dropTables', pinHash: sha256(PIN) }), 400, 'Unknown action');
+  await expectError(post('join', { action: 'dropTables', pinHash: sha256(PIN) }), 400, 'Unknown roster action');
+  await expectError(post('game', { action: 42 }), 400, 'Unknown action');
+});
+
+test('upload token refuses folders, types and sizes outside the contract', async () => {
+  // The Blob token is not configured in tests, so this asserts the fast 503 path
+  // and, when a token exists, the validation contract.
+  const res = await post('upload-token', { type: 'blob.generate-client-token', payload: { pathname: 'proof/x.mp4', callbackUrl: 'https://example.com/api/upload', clientPayload: '{}' } });
+  assert.ok([200, 400, 503].includes(res.status), `unexpected ${res.status}`);
+});

@@ -1,0 +1,14 @@
+# Everything here is developer tooling. Only the pages, assets, data, api/ and
+# lib/ need to reach Vercel.
+scripts/
+tests/
+vendor/
+.cache/
+.dev-data/
+.dev-media/
+node_modules/
+.env.local
+.env*.local
+migrations/
+*.md
+!START-HERE.md

@@ -1,0 +1,25 @@
+{
+  "name": "badya-treasure-hunt",
+  "version": "1.0.0",
+  "description": "Badya University · The Missing Masterpiece — an art-themed phone treasure hunt",
+  "scripts": {
+    "dev": "node scripts/dev-server.mjs",
+    "check": "node scripts/generate-dares.cjs --check && node scripts/generate-guide.cjs --check && node tests/art-hunt.cjs && node tests/art-database.cjs && node --test tests/api-routes.test.mjs",
+    "build:blob": "esbuild vendor/blob-client-entry.js --bundle --format=iife --global-name=blob --outfile=assets/vercel-blob.js --minify --platform=browser --target=es2020 --define:process.env.NODE_ENV=\"production\" --alias:@vercel/oidc=./vendor/blob-oidc-shim.js --alias:crypto=./node_modules/@vercel/blob/dist/crypto-browser.js --alias:stream=./node_modules/@vercel/blob/dist/stream-browser.js --alias:undici=./node_modules/@vercel/blob/dist/undici-browser.js",
+    "check:ui": "node tests/art-hunt.cjs",
+    "check:db": "node tests/art-database.cjs",
+    "check:api": "node --test tests/api-routes.test.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@neondatabase/serverless": "^1.2.2",
+    "@vercel/blob": "^2.9.0"
+  },
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  }
+}

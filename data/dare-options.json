@@ -1,0 +1,686 @@
+{
+  "1": [
+    {
+      "level": 1,
+      "title": "Fountain Critic",
+      "seconds": 10,
+      "requirements": [
+        "Introduce yourself as the campus’s least-qualified art critic",
+        "Declare the fountain a masterpiece in one loud sentence",
+        "End with an exaggerated gallery-owner bow"
+      ],
+      "proof": "video"
+    },
+    {
+      "level": 2,
+      "title": "Ripple Review",
+      "seconds": 20,
+      "requirements": [
+        "Introduce a review of the fountain as a live installation",
+        "Describe its ‘brushstrokes’ using only hand gestures",
+        "Interview an imaginary visitor with one ridiculous question",
+        "Finish with a freeze-frame critic pose"
+      ],
+      "proof": "video"
+    },
+    {
+      "level": 3,
+      "title": "The Fountain Vernissage",
+      "seconds": 30,
+      "requirements": [
+        "Host the opening night of the fountain exhibition",
+        "Assign each teammate a role: curator, artist, security, excited patron",
+        "Have a patron faint dramatically over its beauty",
+        "Reveal the ‘hidden meaning’ with total seriousness",
+        "Close with a synchronized ribbon-cutting pose"
+      ],
+      "proof": "video"
+    }
+  ],
+  "2": [
+    {
+      "level": 1,
+      "title": "Studio Muse",
+      "seconds": 10,
+      "requirements": [
+        "Pose as a sculptor’s muse for one dramatic second",
+        "Describe the statue you would chisel in three words",
+        "Hold the pose while one teammate ‘clicks’ an invisible camera"
+      ],
+      "proof": "video"
+    },
+    {
+      "level": 2,
+      "title": "Clay Fail",
+      "seconds": 20,
+      "requirements": [
+        "Introduce a live clay-sculpting demo",
+        "Have the ‘clay’ collapse at the worst moment",
+        "Deliver two contradictory artist excuses",
+        "End with everyone applauding the disaster"
+      ],
+      "proof": "video"
+    },
+    {
+      "level": 3,
+      "title": "The Fine Arts Recital",
+      "seconds": 30,
+      "requirements": [
+        "Stage a three-character art-school critique",
+        "Have the professor misunderstand the artwork completely",
+        "Reveal the true (and absurd) subject of the piece",
+        "Award an imaginary prize with a breathless speech",
+        "Finish with a slow-motion group sculpture"
+      ],
+      "proof": "video"
+    }
+  ],
+  "3": [
+    {
+      "level": 1,
+      "title": "Bridge Blueprint",
+      "seconds": 10,
+      "requirements": [
+        "Present an invisible blueprint to the crew",
+        "Point at one ‘load-bearing’ teammate",
+        "Finish with a confident engineering thumbs-up"
+      ],
+      "proof": "video"
+    },
+    {
+      "level": 2,
+      "title": "Kinetic Machine",
+      "seconds": 20,
+      "requirements": [
+        "Build a human machine where each teammate makes one sound",
+        "Start the machine slowly and speed it up",
+        "Have one part ‘break’ and freeze",
+        "Repair it with an invisible wrench and restart"
+      ],
+      "proof": "video"
+    },
+    {
+      "level": 3,
+      "title": "Engineering Art Show",
+      "seconds": 30,
+      "requirements": [
+        "Open a gallery of engineering ‘sculptures’",
+        "Have a visitor ask three increasingly silly questions",
+        "Reveal that the sculpture is actually a bridge",
+        "Walk an imaginary VIP across it",
+        "Finish with a synchronized ribbon-cut and bow"
+      ],
+      "proof": "video"
+    }
+  ],
+  "4": [
+    {
+      "level": 1,
+      "title": "Pixel Me",
+      "seconds": 10,
+      "requirements": [
+        "Strike a pose and hold it like a blocky video-game character",
+        "Announce your ‘pixel size’ out loud",
+        "Freeze for three seconds without blinking"
+      ],
+      "proof": "video"
+    },
+    {
+      "level": 2,
+      "title": "Internet Art",
+      "seconds": 20,
+      "requirements": [
+        "Host a tiny exhibition of digital art",
+        "Describe one download as if it were priceless",
+        "Have a teammate refresh the room dramatically",
+        "End with a synchronized ‘loading’ pose"
+      ],
+      "proof": "video"
+    },
+    {
+      "level": 3,
+      "title": "The Algorithm’s Masterpiece",
+      "seconds": 30,
+      "requirements": [
+        "Reveal an ‘algorithm’ that paints by itself",
+        "Have each teammate act out one step of the algorithm",
+        "Show the surprising final output",
+        "Interview the artist as if they were a mystery genius",
+        "Close with a PowerPoint-style pitch bow"
+      ],
+      "proof": "video"
+    }
+  ],
+  "5": [
+    {
+      "level": 1,
+      "title": "Auction Opener",
+      "seconds": 10,
+      "requirements": [
+        "Announce an imaginary masterpiece to the room",
+        "Set a starting bid of one imaginary coin",
+        "Drop the gavel with a dramatic pose"
+      ],
+      "proof": "video"
+    },
+    {
+      "level": 2,
+      "title": "Bid War",
+      "seconds": 20,
+      "requirements": [
+        "Run an auction with two rival imaginary bidders",
+        "Escalate the bids to an absurd number",
+        "Have the winner reveal they have no money",
+        "Auctioneer recovers with one triumphant line"
+      ],
+      "proof": "video"
+    },
+    {
+      "level": 3,
+      "title": "The Value of Art",
+      "seconds": 30,
+      "requirements": [
+        "Host a panel on whether the artwork is ‘worth it’",
+        "Give an economist, an artist and a tourist three conflicting opinions",
+        "Reveal the price tag and gasp together",
+        "Have one teammate faint slowly on cue",
+        "Finish with a synchronized ‘sold!’ pose"
+      ],
+      "proof": "video"
+    }
+  ],
+  "6": [
+    {
+      "level": 1,
+      "title": "Frozen Statue",
+      "seconds": 10,
+      "requirements": [
+        "Choose one body part and freeze the whole crew around it",
+        "Hold the pose for five seconds",
+        "Release with a loud ‘museum closes’ sigh"
+      ],
+      "proof": "video"
+    },
+    {
+      "level": 2,
+      "title": "Stretch the Canvas",
+      "seconds": 20,
+      "requirements": [
+        "Become one giant canvas where everyone is a corner",
+        "Slowly ‘stretch’ into the full shape",
+        "Have one corner wobble and recover",
+        "Hold the finished canvas for three seconds"
+      ],
+      "proof": "video"
+    },
+    {
+      "level": 3,
+      "title": "Motion Anatomy",
+      "seconds": 30,
+      "requirements": [
+        "Perform a slow-motion ‘anatomy sketch’ of the crew",
+        "Narrate each body part as if in a museum",
+        "Have one limb go on strike",
+        "Negotiate with the limb until it rejoins",
+        "Finish as a perfect synchronized sculpture"
+      ],
+      "proof": "video"
+    }
+  ],
+  "7": [
+    {
+      "level": 1,
+      "title": "Biggest Smile",
+      "seconds": 10,
+      "requirements": [
+        "Draw a giant invisible smile in the air",
+        "Pose as a giant toothbrush advert",
+        "Hold for three seconds"
+      ],
+      "proof": "video"
+    },
+    {
+      "level": 2,
+      "title": "Dental Gallery",
+      "seconds": 20,
+      "requirements": [
+        "Curate a gallery of imaginary dental art",
+        "Describe one piece as if it were priceless",
+        "Have the curator inspect the artwork with a tiny mirror",
+        "Finish with a synchronized ‘cheese’ pose"
+      ],
+      "proof": "video"
+    },
+    {
+      "level": 3,
+      "title": "Smile Makeover Show",
+      "seconds": 30,
+      "requirements": [
+        "Host a makeover show for a famous imaginary smile",
+        "Introduce the before and after ‘states’",
+        "Reveal the grand transformation with a drumroll",
+        "Have the audience (the crew) applaud in slow motion",
+        "Close with a group victory smile"
+      ],
+      "proof": "video"
+    }
+  ],
+  "8": [
+    {
+      "level": 1,
+      "title": "Sketch of a Hero",
+      "seconds": 10,
+      "requirements": [
+        "Pose as a hands-on-hips hero for one second",
+        "Explain the pose like a museum guide",
+        "End with a serious art-signature gesture"
+      ],
+      "proof": "video"
+    },
+    {
+      "level": 2,
+      "title": "Anatomy Class",
+      "seconds": 20,
+      "requirements": [
+        "Recreate one famous anatomy pose as a crew",
+        "Point out two imaginary details to the camera",
+        "Have one ‘student’ ask a ridiculous question",
+        "Hold the final pose for three seconds"
+      ],
+      "proof": "video"
+    },
+    {
+      "level": 3,
+      "title": "The Great Diagnosis",
+      "seconds": 30,
+      "requirements": [
+        "Stage a mystery where the museum’s masterpiece looks unwell",
+        "Assign a detective, a doctor and a suspicious frame role",
+        "Interrogate the frame with two dramatic questions",
+        "Reveal the harmless truth",
+        "Finish with a synchronized ‘case closed’ pose"
+      ],
+      "proof": "video"
+    }
+  ],
+  "9": [
+    {
+      "level": 1,
+      "title": "Book Spine",
+      "seconds": 10,
+      "requirements": [
+        "Stand like a book spine and announce your title",
+        "Whisper one sentence of the plot",
+        "End with a very quiet page-turn sound"
+      ],
+      "proof": "video"
+    },
+    {
+      "level": 2,
+      "title": "Silent Library Choir",
+      "seconds": 20,
+      "requirements": [
+        "Form a choir of imaginary books",
+        "Perform a totally silent song with gestures",
+        "Have one book fall off the shelf",
+        "Recover without making a sound"
+      ],
+      "proof": "video"
+    },
+    {
+      "level": 3,
+      "title": "The Librarian’s Masterpiece",
+      "seconds": 30,
+      "requirements": [
+        "Present a sculpture made entirely of imaginary books",
+        "Explain each tier as a different genre",
+        "Have a reader knock it over in slow motion",
+        "Rebuild it in a new and ridiculous order",
+        "Finish with a silent synchronized bow"
+      ],
+      "proof": "video"
+    }
+  ],
+  "10": [
+    {
+      "level": 1,
+      "title": "Acceptance Speech",
+      "seconds": 10,
+      "requirements": [
+        "Hold an imaginary golden trophy",
+        "Give a ten-second acceptance speech",
+        "Thank one imaginary patron by name"
+      ],
+      "proof": "video"
+    },
+    {
+      "level": 2,
+      "title": "Stage Fright",
+      "seconds": 20,
+      "requirements": [
+        "Introduce the crew’s ‘big performance’",
+        "Have one teammate freeze completely",
+        "Improve the moment into a dramatic monologue",
+        "End with a synchronized spotlight pose"
+      ],
+      "proof": "video"
+    },
+    {
+      "level": 3,
+      "title": "The Grand Premiere",
+      "seconds": 30,
+      "requirements": [
+        "Host a premiere for an imaginary play",
+        "Introduce the director, the star and the nervous critic",
+        "Have the curtain fall too early",
+        "Deliver a quick improvised encore",
+        "Close with a synchronized red-carpet pose"
+      ],
+      "proof": "video"
+    }
+  ],
+  "11": [
+    {
+      "level": 1,
+      "title": "Muse Whisper",
+      "seconds": 10,
+      "requirements": [
+        "Whisper one creative idea to the camera",
+        "Act out receiving it as a lightning bolt",
+        "Pose as a thinker for two seconds"
+      ],
+      "proof": "video"
+    },
+    {
+      "level": 2,
+      "title": "Still Life Table",
+      "seconds": 20,
+      "requirements": [
+        "Arrange a still life with the crew as objects",
+        "Name each object as if cataloguing it",
+        "Have one object sneeze",
+        "Restore the perfect still life and freeze"
+      ],
+      "proof": "video"
+    },
+    {
+      "level": 3,
+      "title": "The Idea Factory",
+      "seconds": 30,
+      "requirements": [
+        "Run a tiny ‘idea factory’ with assigned roles",
+        "Receive a silly idea and inspect it",
+        "Reject it, then quietly approve it",
+        "Package the idea for an imaginary client",
+        "Finish with a synchronized launch pose"
+      ],
+      "proof": "video"
+    }
+  ],
+  "12": [
+    {
+      "level": 1,
+      "title": "Edible Still Life",
+      "seconds": 10,
+      "requirements": [
+        "Place one imaginary dish into the composition",
+        "Name the dish with a French accent",
+        "Take a pretend overhead photograph"
+      ],
+      "proof": "video"
+    },
+    {
+      "level": 2,
+      "title": "Food Critic",
+      "seconds": 20,
+      "requirements": [
+        "Review an imaginary meal like fine art",
+        "Describe two ‘brushstrokes’ of flavour",
+        "Have a teammate disagree with you loudly",
+        "Agree on a single ridiculous rating"
+      ],
+      "proof": "video"
+    },
+    {
+      "level": 3,
+      "title": "The Last Supper Masterpiece",
+      "seconds": 30,
+      "requirements": [
+        "Recreate a famous group portrait with invisible food",
+        "Give each teammate a role and a dish",
+        "Announce the ‘hidden symbol’ in the table spread",
+        "Have one guest reach for the wrong plate",
+        "Finish with a classical painted-pose freeze"
+      ],
+      "proof": "video"
+    }
+  ],
+  "13": [
+    {
+      "level": 1,
+      "title": "Athlete Freeze",
+      "seconds": 10,
+      "requirements": [
+        "Freeze mid-action like an athlete sculpture",
+        "Have one teammate be the ‘energy’ around you",
+        "Hold for three seconds"
+      ],
+      "proof": "video"
+    },
+    {
+      "level": 2,
+      "title": "Match Commentator",
+      "seconds": 20,
+      "requirements": [
+        "Commentate an imaginary futsal match",
+        "Call one impossible trick shot",
+        "React to a totally unfair imaginary referee",
+        "Finish with a broadcast sign-off"
+      ],
+      "proof": "video"
+    },
+    {
+      "level": 3,
+      "title": "The Sports Mural",
+      "seconds": 30,
+      "requirements": [
+        "Build a living mural of a futsal match",
+        "Assign the striker, the goalkeeper, the crowd and the ball",
+        "Replay the winning move in slow motion",
+        "Have the crowd celebrate in statues",
+        "Finish with a synchronized victory pose"
+      ],
+      "proof": "video"
+    }
+  ],
+  "14": [
+    {
+      "level": 1,
+      "title": "Poster Pose",
+      "seconds": 10,
+      "requirements": [
+        "Strike a classic sports-poster pose",
+        "Invent a crest name for the crew’s team",
+        "Hold for three seconds"
+      ],
+      "proof": "video"
+    },
+    {
+      "level": 2,
+      "title": "Racket Ballet",
+      "seconds": 20,
+      "requirements": [
+        "Perform a slow-motion ‘racket ballet’",
+        "Have each teammate add one elegant movement",
+        "Introduce the imaginary umpire who awards a perfect score",
+        "End in a perfectly timed group silhouette"
+      ],
+      "proof": "video"
+    },
+    {
+      "level": 3,
+      "title": "Grand Slam Sculpture",
+      "seconds": 30,
+      "requirements": [
+        "Present an imaginary sculpture titled ‘Grand Slam’",
+        "Have each teammate be a different racket",
+        "Reveal the hidden meaning to an imaginary critic",
+        "Have the critic ask one absurd question",
+        "Finish with a synchronized trophy-lift pose"
+      ],
+      "proof": "video"
+    }
+  ],
+  "15": [
+    {
+      "level": 1,
+      "title": "Slow Lap",
+      "seconds": 10,
+      "requirements": [
+        "Walk an imaginary lap in extreme slow motion",
+        "Narrate it like performance art",
+        "Freeze at the finish line"
+      ],
+      "proof": "video"
+    },
+    {
+      "level": 2,
+      "title": "Track Critique",
+      "seconds": 20,
+      "requirements": [
+        "Review the track as if it were a painting",
+        "Point out two invisible brushstrokes",
+        "Have a teammate applaud slowly",
+        "Finish with a signature pose"
+      ],
+      "proof": "video"
+    },
+    {
+      "level": 3,
+      "title": "The Marathon of Art",
+      "seconds": 30,
+      "requirements": [
+        "Stage a race where everyone runs in slow motion",
+        "Introduce a dramatic ‘photo finish’",
+        "Reveal all participants tied for first",
+        "Give a breathless joint interview",
+        "Close with a synchronized medal pose"
+      ],
+      "proof": "video"
+    }
+  ],
+  "16": [
+    {
+      "level": 1,
+      "title": "Living Sculpture",
+      "seconds": 10,
+      "requirements": [
+        "Install a living sculpture of the crew",
+        "Give it a title and a price",
+        "Hold it for three seconds"
+      ],
+      "proof": "video"
+    },
+    {
+      "level": 2,
+      "title": "Curator’s Tour",
+      "seconds": 20,
+      "requirements": [
+        "Give a guided tour of an imaginary garden sculpture",
+        "Point out two invisible details",
+        "Have the sculpture ‘move’ and blame the wind",
+        "End with a very serious art nod"
+      ],
+      "proof": "video"
+    },
+    {
+      "level": 3,
+      "title": "The Opening Gala",
+      "seconds": 30,
+      "requirements": [
+        "Host the opening of a garden exhibition",
+        "Introduce the artist, the patron and a confused pigeon",
+        "Reveal the sculpture’s absurd secret",
+        "Have the patron give a tearful speech",
+        "Finish with a synchronized ribbon-cut pose"
+      ],
+      "proof": "video"
+    }
+  ],
+  "17": [
+    {
+      "level": 1,
+      "title": "Window Display",
+      "seconds": 10,
+      "requirements": [
+        "Compose a museum-shop window display pose",
+        "Pitch one imaginary souvenir",
+        "Freeze with a price tag hand gesture"
+      ],
+      "proof": "video"
+    },
+    {
+      "level": 2,
+      "title": "Souvenir Advert",
+      "seconds": 20,
+      "requirements": [
+        "Host a live shopping-channel advert",
+        "Sell an imaginary Badya art souvenir",
+        "Have a teammate act as the delighted customer",
+        "Close with a slogan and a pose"
+      ],
+      "proof": "video"
+    },
+    {
+      "level": 3,
+      "title": "Merchandise Auction",
+      "seconds": 30,
+      "requirements": [
+        "Auction a one-of-a-kind imaginary campus artwork",
+        "Describe its ‘provenance’ dramatically",
+        "Have two bidders fight over it",
+        "Reveal it is actually a mug",
+        "Finish with a synchronized sold-out pose"
+      ],
+      "proof": "video"
+    }
+  ],
+  "18": [
+    {
+      "level": 1,
+      "title": "Stillness Pose",
+      "seconds": 10,
+      "requirements": [
+        "Stand in a silent appreciation pose",
+        "Hold it for five seconds without speaking",
+        "End with a small respectful nod"
+      ],
+      "proof": "video"
+    },
+    {
+      "level": 2,
+      "title": "Silent Portrait",
+      "seconds": 20,
+      "requirements": [
+        "Paint a portrait of the crew using only gestures",
+        "Have each teammate contribute one silent stroke",
+        "Reveal the finished portrait with a slow turn",
+        "Finish with a quiet synchronized bow"
+      ],
+      "proof": "video"
+    },
+    {
+      "level": 3,
+      "title": "The Quiet Masterpiece",
+      "seconds": 30,
+      "requirements": [
+        "Create a completely silent thirty-second masterpiece",
+        "Use only poses, one shared imaginary brush and one slow turn",
+        "Have every teammate take a turn as the artist",
+        "React to an imaginary visitor who misunderstands the work",
+        "Finish in a still composition, then release together"
+      ],
+      "proof": "video"
+    }
+  ]
+}

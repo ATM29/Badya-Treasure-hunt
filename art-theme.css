@@ -1,0 +1,45 @@
+/* Badya University · The Missing Masterpiece — a shared, lightweight, phone-first gallery skin. */
+:root{--gold:#c99a2e;--gold-light:#eccf86;--teal:#2f6b5e;--teal-dark:#151b2e;--sand:#f6f1e6;--paper:#fffdf7;--ink:#28312b;--red:#a93240;--green:#2f6b5e;--accent:#c8553d;color-scheme:light}
+body{background-color:var(--sand);background-image:radial-gradient(circle at 12% 25%,#c99a2e14 0 2px,transparent 3px),radial-gradient(circle at 85% 70%,#2f6b5e12 0 2px,transparent 3px);background-size:48px 64px,64px 48px}
+body::before{content:"";display:block;height:6px;position:fixed;inset:0 0 auto;z-index:100;pointer-events:none;background:repeating-linear-gradient(110deg,#c8553d 0 18px,#f6e8c9 18px 30px,#1f4e79 30px 48px,#f6e8c9 48px 60px,#c99a2e 60px 78px,#f6e8c9 78px 90px)}
+h1,h2,h3{color:var(--teal-dark)}
+header:not(.top){background:linear-gradient(125deg,#151b2e,#1f4e79)!important;border-bottom:3px solid var(--gold)}
+header h1{color:#fff}
+header.top{margin:0 0 12px;background:#151b2e;border-bottom:2px solid var(--gold);padding-top:16px}
+.card{border-color:#e3d9c4;box-shadow:0 5px 20px #151b2e09}
+.riddle{background:#fbf6ea;border-color:#c99a2e;color:#344b3b}
+.dare{background:#eef3ed;border-color:var(--teal)}
+nav.bot{border-top:2px solid #c99a2e;background:#fffdf8;padding-bottom:env(safe-area-inset-bottom,0px)}
+nav.bot button.on{color:#c8553d;background:#fbefeb}
+.gallery-banner{max-width:640px;margin:18px auto 0;padding:0 12px;color:var(--teal-dark);text-align:center}
+.gallery-banner .eyebrow,.eyebrow{display:block;font-size:10px;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;color:#8a6520;margin-bottom:6px}
+.gallery-banner p{font-size:12px;margin:5px 0 14px;color:#546754}
+.gallery-banner strong{font-family:Georgia,serif;font-size:22px}
+.gallery-scene{display:block;width:100%;height:auto;border-radius:14px;margin:14px auto}
+.gallery-story{font-size:14px;color:#536454;line-height:1.65;background:#f4f1e8;border:1px solid #e0d8c5;border-radius:12px;padding:14px;text-align:left}
+.gallery-story b{color:#151b2e}
+.teamcard{background:linear-gradient(155deg,#fffdf8,#f7f1e2)}
+.btn.main,.btn.score,.btn.join{background:#2f6b5e;color:#fff}
+.btn.gold{background:#eccf86;color:#3a321f}
+.btn.play{background:linear-gradient(125deg,#c8553d,#9c3a28)!important;box-shadow:0 6px 18px #c8553d22!important}
+.btn.ghost{border-color:#2f6b5e;color:#151b2e}
+input,select,button,textarea{font-family:inherit}
+a{color:#1f4e79}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #c8553d;outline-offset:3px}
+.brush-strip{height:12px;background:radial-gradient(ellipse at 10px 2px,#eccf86 0 3px,transparent 4px),radial-gradient(ellipse at 34px 2px,#d96a72 0 3px,transparent 4px);background-size:48px 12px;border-top:1px solid #c99a2e66;margin:16px 0}
+.gallery-home .card{max-width:560px;padding:30px 24px}
+.gallery-home h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(30px,8vw,44px);line-height:1.1;margin:12px 0}
+.gallery-home .sub{font-size:14px;line-height:1.6;color:#536454;margin:14px 0 20px}
+.gallery-home .badge{font-size:11px;line-height:1.8;background:#f4f1e8;color:#2f6b5e;border:1px solid #e0d8c5}
+.gallery-home .wrap{padding:28px 16px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media print{body{background:#fff}body::before,.gallery-banner,.gallery-scene{display:none}}
+
+.reveal{background:rgba(21,27,46,.97)}
+
+/* Host broadcast controls and response uploads must fit narrow player phones. */
+.broadcast-panel label,#broadcastLayer label{display:block;margin:10px 0;overflow-wrap:anywhere}
+.broadcast-panel input,.broadcast-panel textarea,#broadcastLayer input{max-width:100%;min-width:0}
+.broadcast-panel input[type="file"],#broadcastLayer input[type="file"]{display:block;width:100%;font-size:13px;margin-top:6px}
+.broadcast-panel input[type="number"]{display:block;width:100%;padding:10px;border:1px solid #d8cba9;border-radius:8px;font:inherit}
+.broadcast-panel .card,#broadcastLayer .card{overflow-wrap:anywhere}

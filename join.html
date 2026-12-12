@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Join an Art Crew · Badya University</title>
+<style>
+  :root{
+    --gold:#b98a2e; --gold-light:#e6c67c; --teal:#1f4e79; --teal-dark:#14324f;
+    --sand:#f4ece0; --ink:#2b2118; --paper:#fffdf8; --red:#a93240; --line:#e3d5bc;
+    --plum:#5d3a63;
+  }
+  *{box-sizing:border-box}
+  body{font-family:"Segoe UI",Tahoma,Verdana,sans-serif;color:var(--ink);margin:0;background:
+    radial-gradient(circle at 12% 0%, rgba(185,138,46,.16), transparent 40%),
+    radial-gradient(circle at 88% 8%, rgba(31,78,121,.13), transparent 42%), var(--sand);
+    line-height:1.5;}
+  .wrap{max-width:780px;margin:0 auto;padding:16px 14px 70px;}
+  header{background:linear-gradient(135deg,var(--teal-dark),#2c6a9e 60%,#7b5a99);color:#fff;border-radius:18px;padding:22px 18px;text-align:center;box-shadow:0 10px 26px rgba(20,50,79,.28);position:relative;overflow:hidden;}
+  header:after{content:"";position:absolute;inset:auto -40px -60px auto;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,.08);}
+  header .eyebrow{font-size:11px;letter-spacing:3px;text-transform:uppercase;opacity:.85;font-weight:800;}
+  header h1{margin:.25em 0 .1em;font-size:24px;letter-spacing:.4px;}
+  header .sub{font-size:13px;opacity:.93;}
+  .banner{border-radius:12px;padding:12px 16px;margin:14px 0;font-weight:700;text-align:center;border:2px solid transparent;}
+  .banner.open{background:#eaf4ec;border-color:#2e7d4f;color:#1d5c39;}
+  .banner.locked{background:#fbecee;border-color:var(--red);color:#8a2432;}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px;margin:14px 0;box-shadow:0 3px 12px rgba(43,33,24,.06);}
+  .card h2{margin:0 0 10px;font-size:18px;color:var(--teal-dark);border-bottom:3px solid var(--gold);padding-bottom:7px;}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;}
+  .team{border-left:8px solid;border-radius:12px;padding:10px 12px;background:#fff;border-top:1px solid #eee3cd;border-right:1px solid #eee3cd;border-bottom:1px solid #eee3cd;position:relative;}
+  .team .tname{font-weight:800;font-size:15px;}
+  .team .tgod{font-size:12px;color:#7a6a4f;}
+  .team .chant{font-size:11px;color:#8a7a5d;font-style:italic;margin-top:4px;}
+  .team .count{position:absolute;top:8px;right:10px;background:var(--teal);color:#fff;border-radius:999px;font-size:12px;font-weight:800;padding:2px 9px;}
+  .team .count.full{background:var(--red);}
+  .team ul{margin:8px 0 2px;padding-left:18px;font-size:13px;}
+  .team li{padding:1px 0;}
+  .team .empty{font-size:12px;color:#9a8b70;font-style:italic;margin:6px 0 2px;}
+  label{display:block;font-size:13px;font-weight:700;margin:10px 0 4px;color:#5a4a32;}
+  input,select,button{font-family:inherit;}
+  input[type=text],input[type=password],select{width:100%;padding:11px 10px;border-radius:9px;border:1px solid #d8cba9;font-size:16px;background:#fff;color:var(--ink);}
+  .btn{width:100%;margin-top:12px;border:none;border-radius:10px;padding:14px;font-size:16px;font-weight:800;cursor:pointer;}
+  .btn.join{background:linear-gradient(135deg,var(--teal),#2f6f9e);color:#fff;}
+  .btn.join:hover{background:var(--teal-dark);}
+  .btn.leave{background:#fff;color:var(--red);border:2px solid var(--red);margin-top:8px;padding:10px;font-size:14px;}
+  .btn.host{background:#efe6cf;color:#5a4a32;font-size:13px;padding:9px;margin-top:10px;}
+  .btn.small{width:auto;padding:7px 12px;font-size:13px;border-radius:8px;margin-top:0;}
+  .btn.lock{background:var(--gold);color:#fff;}
+  .btn.start{background:var(--teal);color:#fff;}
+  .msg{border-radius:10px;padding:10px 14px;margin-top:12px;font-weight:700;font-size:14px;display:none;}
+  .msg.ok{display:block;background:#eaf4ec;border:1px solid #2e7d4f;color:#1d5c39;}
+  .msg.err{display:block;background:#fbecee;border:1px solid var(--red);color:#8a2432;}
+  .msg.info{display:block;background:#eef3f8;border:1px solid #4b7aa6;color:#1d4266;}
+  .hint{font-size:12px;color:#7a6a4f;margin-top:8px;}
+  details.hostbox{margin-top:6px;}
+  details.hostbox summary{cursor:pointer;font-weight:700;font-size:13px;color:#7a6a4f;}
+  .hostpanel{display:none;margin-top:12px;border-top:1px dashed var(--gold);padding-top:10px;}
+  .hostpanel.on{display:block;}
+  .prow{display:flex;gap:8px;align-items:center;background:#fff;border:1px solid #ece3cd;border-radius:9px;padding:7px 9px;margin:7px 0;flex-wrap:wrap;}
+  .prow .pname{font-weight:700;font-size:14px;flex:1;min-width:110px;}
+  .prow select{width:auto;flex:1;min-width:130px;padding:6px 8px;font-size:13px;}
+  .prow .del{background:#fbecee;color:var(--red);border:1px solid var(--red);border-radius:7px;padding:6px 9px;font-size:12px;font-weight:700;cursor:pointer;}
+  .roster-note{font-size:12px;color:#7a6a4f;text-align:center;margin-top:6px;}
+  .foot{font-size:12px;color:#6b5b42;text-align:center;margin-top:26px;border-top:1px solid var(--line);padding-top:12px;}
+  .loading{text-align:center;color:#7a6a4f;padding:18px;font-weight:600;}
+  .swatches{display:flex;gap:5px;justify-content:center;margin:10px 0 2px;}
+  .swatches i{width:22px;height:6px;border-radius:3px;display:block;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="eyebrow">Badya University · The Missing Masterpiece</div>
+  <h1>Join an art crew</h1>
+  <div class="sub">Eighteen stops · five crews · one stolen painting</div>
+  <div class="swatches" aria-hidden="true">
+    <i style="background:#1f4e79"></i><i style="background:#a93240"></i><i style="background:#246347"></i><i style="background:#94701d"></i><i style="background:#7d3c98"></i>
+  </div>
+</header>
+
+<div id="banner" class="banner open">Loading the roster…</div>
+<div id="huntBanner" class="banner open" style="display:none;cursor:pointer" onclick="enterGame()">🎨 The hunt is <b>LIVE</b> — tap to enter the game →</div>
+
+<div class="card">
+  <h2>🎨 The five art crews <span style="font-weight:400;font-size:12px;color:#7a6a4f">(live roster)</span></h2>
+  <div id="teams" class="grid"><div class="loading">Setting up the studios…</div></div>
+  <div class="roster-note">Each crew holds <b>10</b> painters. Full crews show in red.</div>
+</div>
+
+<div class="card">
+  <h2>📜 Put your name on the guest list</h2>
+  <div id="formArea">
+    <label for="name">Your name (as it should appear on the roster)</label>
+    <input type="text" id="name" maxlength="60" placeholder="e.g. Mariam Adel" autocomplete="name" />
+    <label for="team">Choose your crew</label>
+    <select id="team"><option value="">— pick a crew —</option></select>
+    <button class="btn join" id="joinBtn" onclick="joinTeam()">Join the hunt 🖌️</button>
+    <div class="hint">Changed your mind? Join again with the same name and a different crew and you'll be moved. Want out completely? Use “Leave the hunt”.</div>
+    <button class="btn leave" onclick="leaveGuild()">Leave the hunt</button>
+  </div>
+  <div id="msg" class="msg"></div>
+</div>
+
+<div class="card">
+  <details class="hostbox">
+    <summary>🔐 Host controls (review roster, move painters, lock the crews)</summary>
+    <div id="pinArea" style="margin-top:10px;">
+      <label for="pin">Host PIN</label>
+      <input type="password" id="pin" placeholder="PIN" autocomplete="off" />
+      <button class="btn host" onclick="hostLogin()">Unlock host controls</button>
+    </div>
+    <div id="hostpanel" class="hostpanel">
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px;">
+        <button class="btn small start" id="startBtn" onclick="startHunt()">▶️ Start the hunt</button>
+        <button class="btn small lock" id="lockBtn" onclick="toggleLock()">🔒 Lock roster</button>
+        <span class="hint" style="margin-top:0">Review everyone, balance the crews, then lock before the briefing ends.</span>
+      </div>
+      <div id="hostlist"></div>
+    </div>
+  </details>
+</div>
+
+<div class="foot">
+  How it works: ① join here from your phone → ② the host balances the crews and locks the roster at the briefing → ③ open the phone game and pick your crew → ④ follow the art trail across campus.<br/>
+  Vercel Functions · Neon Postgres · Vercel Blob — the roster refreshes every few seconds.
+</div>
+
+</div>
+
+<script>
+const MAX=10;
+let TEAMS=[],PLAYERS=[],LOCKED=false,PINHASH='',hostMode=false,HUNT='';
+
+const byId=id=>document.getElementById(id);
+const teamName=id=>{const t=TEAMS.find(t=>t.id===id);return t?t.name:id;};
+
+const HOST_ACTIONS=new Set(['move','remove','startHunt','toggleLock']);
+async function api(action,payload={}){
+  const body={action,...payload};
+  if(HOST_ACTIONS.has(action)&&PINHASH)body.pinHash=PINHASH;
+  const r=await fetch('/api/join',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});
+  let data={};try{data=await r.json();}catch(e){}
+  if(!r.ok||!data.ok)throw new Error(data.error||('Request failed ('+r.status+')'));
+  return data;
+}
+
+async function loadAll(){
+  try{
+    const r=await fetch('/api/snapshot',{cache:'no-store'});
+    const d=await r.json();
+    if(!r.ok||!d.ok)throw new Error(d.error||'Could not load the roster');
+    TEAMS=d.teams||[];PLAYERS=d.players||[];
+    LOCKED=d.settings&&d.settings.roster_locked==='true';
+    PINHASH=(d.settings&&d.settings.host_pin_sha256)||'';
+    HUNT=(d.settings&&d.settings.hunt_started_at)||'';
+    render();
+    maybeEnterHunt(true);
+  }catch(e){
+    byId('teams').innerHTML='<div class="loading">Could not load the roster — '+(e.message||e)+'</div>';
+    showMsg('Could not load the roster — '+(e.message||e),'err');
+  }
+}
+
+function render(){
+  const b=byId('banner');
+  if(LOCKED){b.className='banner locked';b.textContent='🔒 Roster is LOCKED — the host is finalising the crews. See you at the briefing!';}
+  else{b.className='banner open';b.textContent='✅ Roster is OPEN — '+PLAYERS.length+' painter'+(PLAYERS.length===1?'':'s')+' so far. Pick your crew!';}
+
+  const g=byId('teams');g.innerHTML='';
+  TEAMS.forEach(t=>{
+    const members=PLAYERS.filter(p=>p.team_id===t.id);
+    const full=members.length>=MAX;
+    const div=document.createElement('div');
+    div.className='team';
+    div.style.borderColor=t.color;
+    div.innerHTML=`<span class="count ${full?'full':''}">${members.length}/${MAX}</span>
+      <div class="tname" style="color:${t.color}">${escapeHtml(t.name)}</div>
+      <div class="tgod">${escapeHtml(t.mascot||'')} · ${escapeHtml(t.god||'')}</div>
+      ${t.chant?`<div class="chant">“${escapeHtml(t.chant)}”</div>`:''}
+      ${members.length?`<ul>${members.map(m=>`<li>${escapeHtml(m.name)}</li>`).join('')}</ul>`:'<div class="empty">No painters yet — be first to the easel.</div>'}`;
+    g.appendChild(div);
+  });
+
+  const sel=byId('team');const cur=sel.value;
+  sel.innerHTML='<option value="">— pick a crew —</option>'+
+    TEAMS.map(t=>{
+      const n=PLAYERS.filter(p=>p.team_id===t.id).length;
+      const full=n>=MAX;
+      return `<option value="${t.id}" ${full?'disabled':''}>${escapeHtml(t.name)} (${n}/${MAX})${full?' — FULL':''}</option>`;
+    }).join('');
+  sel.value=cur;
+
+  byId('formArea').style.opacity=LOCKED?'.45':'1';
+  byId('joinBtn').disabled=LOCKED;
+
+  if(hostMode)renderHost();
+}
+
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));}
+
+function showMsg(text,kind){
+  const m=byId('msg');m.className='msg '+(kind||'ok');m.textContent=text;
+  if(kind!=='err')setTimeout(()=>{m.className='msg';},6000);
+}
+
+/* When the host starts the hunt, every phone on this page is carried into the game. */
+function maybeEnterHunt(auto){
+  const b=byId('huntBanner');
+  if(!HUNT){b.style.display='none';return;}
+  const team=localStorage.getItem('ght_team');
+  if(!team){
+    b.style.display='none';
+    showMsg('🎨 The hunt has STARTED! Type your name and pick your crew below — you\'ll jump straight into the game.','ok');
+    return;
+  }
+  if(auto&&sessionStorage.getItem('ght_jumped')!=='1'){
+    sessionStorage.setItem('ght_jumped','1');
+    showMsg('🎨 The hunt has started! Entering the game…','ok');
+    setTimeout(()=>{location.href='/play';},1800);
+    return;
+  }
+  b.style.display='block';
+}
+function enterGame(){location.href='/play';}
+
+async function joinTeam(){
+  if(LOCKED){showMsg('The roster is locked — talk to the host at the briefing.','err');return;}
+  const name=byId('name').value.trim().replace(/\s+/g,' ');
+  const team=byId('team').value;
+  if(name.length<2){showMsg('Please enter your name (2+ characters).','err');return;}
+  if(!team){showMsg('Pick a crew first!','err');return;}
+  byId('joinBtn').disabled=true;
+  try{
+    const res=await api('join',{name,teamId:team});
+    localStorage.setItem('ght_team',team);
+    localStorage.setItem('ght_name',name);
+    if(res.message==='already')showMsg(`You're already in the ${teamName(team)}, ${name}!`,'ok');
+    else if(res.message==='moved')showMsg(`Switched! You're now in the ${teamName(team)}, ${name}. 🎉`,'ok');
+    else showMsg(`Welcome to the ${teamName(team)}, ${name}! 🖌️ See you at the briefing.`,'ok');
+    byId('name').value='';
+  }catch(e){
+    showMsg(e.message||'Something went wrong saving your name.','err');
+  }
+  byId('joinBtn').disabled=LOCKED;
+  loadAll();
+}
+
+async function leaveGuild(){
+  if(LOCKED){showMsg('Roster is locked — the host can remove you at the briefing.','err');return;}
+  const name=byId('name').value.trim();
+  if(!name){showMsg('Type your name first, then tap Leave.','err');return;}
+  if(!confirm(`Remove ${name} from the hunt?`))return;
+  try{
+    const res=await api('leave',{name});
+    byId('name').value='';
+    localStorage.removeItem('ght_team');
+    showMsg(`Removed ${res.name}. The phantom curator pretends not to notice.`,'ok');
+  }catch(e){showMsg(e.message||'Could not remove you.','err');}
+  loadAll();
+}
+
+async function sha256hex(text){
+  const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text));
+  return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');
+}
+
+async function hostLogin(){
+  const pin=byId('pin').value;
+  if(!pin){alert('Enter the host PIN');return;}
+  const hex=await sha256hex(pin);
+  if(PINHASH&&hex===PINHASH){
+    hostMode=true;
+    byId('pinArea').style.display='none';
+    byId('hostpanel').classList.add('on');
+    renderHost();
+  }else{
+    alert('Wrong PIN.');
+    byId('pin').value='';
+  }
+}
+
+function renderHost(){
+  const list=byId('hostlist');
+  byId('lockBtn').textContent=LOCKED?'🔓 Unlock roster':'🔒 Lock roster';
+  byId('startBtn').textContent=HUNT?'⏱ Restart shared start time':'▶️ Start the hunt';
+  if(!PLAYERS.length){list.innerHTML='<div class="hint">Nobody has joined yet.</div>';return;}
+  list.innerHTML=PLAYERS.map(p=>`
+    <div class="prow">
+      <span class="pname">${escapeHtml(p.name)}</span>
+      <select onchange="movePlayer('${p.id}',this.value)">
+        ${TEAMS.map(t=>`<option value="${t.id}" ${p.team_id===t.id?'selected':''}>${escapeHtml(t.name)}</option>`).join('')}
+      </select>
+      <button class="del" onclick="removePlayer('${p.id}')">Remove</button>
+    </div>`).join('');
+}
+
+async function movePlayer(id,team){
+  try{await api('move',{playerId:id,teamId:team});}catch(e){alert('Move failed: '+(e.message||e));}
+  loadAll();
+}
+
+async function removePlayer(id){
+  const p=PLAYERS.find(x=>x.id===id);
+  const name=p?p.name:'this painter';
+  if(!confirm(`Remove ${name} from the roster?`))return;
+  try{await api('remove',{playerId:id});}catch(e){alert('Remove failed: '+(e.message||e));}
+  loadAll();
+}
+
+async function startHunt(){
+  if(HUNT&&!confirm('Restart the shared start time for all five crews? Progress is kept.'))return;
+  sessionStorage.setItem('ght_jumped','1');
+  try{
+    await api('startHunt',{startedAt:new Date().toISOString()});
+    showMsg('▶️ Hunt started! All five crews begin together — every phone on this page jumps into the game.','ok');
+  }catch(e){alert('Could not start: '+(e.message||e));}
+  await loadAll();
+}
+
+async function toggleLock(){
+  try{
+    const res=await api('toggleLock',{locked:!LOCKED});
+    showMsg(res.locked?'🔒 Roster locked — no new joiners.':'🔓 Roster unlocked — painters can join again.','info');
+  }catch(e){alert('Could not update lock: '+(e.message||e));}
+  loadAll();
+}
+
+/* Pick up a join started from a shared link, then keep the roster fresh. */
+const prefill=new URLSearchParams(location.search).get('crew');
+loadAll().then(()=>{if(prefill){const sel=byId('team');sel.value=prefill;}});
+setInterval(loadAll,6000);
+</script>
+</body>
+</html>
