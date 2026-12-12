@@ -87,6 +87,7 @@ The PIN is required by the server for host-only actions (starting the hunt, revi
 | Join a crew | `/join.html` |
 | Live scoreboard | `/scoreboard.html` |
 | Host guide + answers | `/badya-host-guide.html` |
+| Deployment health check | `/api/health` |
 
 `/host` and `/play` both load `game.html`; the mode is derived from the path (`vercel.json` rewrites keep `?mode=host|play` working too). Player mode hides the Host tab; host mode opens the PIN-gated panel after a crew is chosen.
 

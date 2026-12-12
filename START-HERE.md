@@ -36,6 +36,22 @@ If `teams` is empty, the schema did not run — paste it again and read the erro
 
 ---
 
+### Check it from the browser
+
+Open **`/api/health`** on the deployed site. It answers with:
+
+```json
+{"ok":true,"database":{"configured":true,"variablesFound":["DATABASE_URL"],...},
+ "blob":{"configured":true},
+ "schema":{"installed":true,"crews":5,"hostPinSet":true},"error":null}
+```
+
+- `database.configured: false` → no Neon connection string on this deployment (connect the store, then **redeploy**).
+- `schema.installed: false` → the database is reachable but `db/schema.sql` has not been run.
+- `schema.crews: 0` → the schema ran against an empty database; run it again.
+- `blob.configured: false` → uploads will fail; connect a Blob store.
+- `error` is a one-line plain-English explanation of the first thing to fix.
+
 ## 2. Connect file storage (2 minutes)
 
 1. Vercel project → **Storage** → **Create** → **Blob** → connect it to the project.

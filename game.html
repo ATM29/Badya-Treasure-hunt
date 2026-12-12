@@ -1248,7 +1248,11 @@ async function loadAll(){
     syncBroadcastOverlay();
     return true;
   }catch(e){
-    if(generation===loadGeneration)showMsg('Could not refresh: '+e.message,'err');
+    if(generation===loadGeneration){
+      // Point staff at the diagnostic instead of leaving them with a bare API error.
+      const hint=/not configured|does not exist|schema/i.test(String(e.message||''))?' Open /api/health for the exact missing piece.':'';
+      showMsg('Could not refresh: '+e.message+hint,'err');
+    }
     return false;
   }
 }

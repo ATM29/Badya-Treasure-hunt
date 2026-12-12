@@ -156,6 +156,21 @@ test('unknown actions are rejected without touching the database', async () => {
   await expectError(post('game', { action: 42 }), 400, 'Unknown action');
 });
 
+test('health reports the crews and the schema state without leaking secrets', async () => {
+  const res = await call('/api/health');
+  assert.equal(res.status, 200);
+  assert.equal(res.body.ok, true);
+  assert.equal(res.body.database.configured, true);
+  assert.ok(res.body.database.variablesFound.includes('DATABASE_URL'));
+  assert.equal(res.body.schema.installed, true);
+  assert.equal(res.body.schema.crews, 5);
+  assert.equal(res.body.schema.hostPinSet, true);
+  assert.equal(res.body.blob.configured, Boolean(process.env.BLOB_READ_WRITE_TOKEN));
+  // The payload must never contain a connection string or a token.
+  assert.doesNotMatch(res.raw, /postgres(ql)?:\/\//);
+  assert.doesNotMatch(res.raw, /vercel_blob_rw|BLOB_READ_WRITE_TOKEN=/);
+});
+
 test('upload token refuses folders, types and sizes outside the contract', async () => {
   // The Blob token is not configured in tests, so this asserts the fast 503 path
   // and, when a token exists, the validation contract.
