@@ -42,7 +42,7 @@ async function reviewStop({ teamId, stopNumber, ok: accept, comment, creativity 
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') return methodNotAllowed(res);
-  if (!dbConfigured()) return fail(res, 503, 'The database is not configured yet. Add DATABASE_URL in Vercel.');
+  if (!dbConfigured()) return fail(res, 503, 'The database is not configured yet. In Vercel, open Storage → connect a Neon database, then redeploy.');
   let body;
   try { body = await readBody(req); } catch (error) { return badRequest(res, error.message); }
   const action = String(body.action || '');

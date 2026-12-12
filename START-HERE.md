@@ -20,7 +20,8 @@ Nothing else. No Supabase project, no keys in the HTML, no build step.
 ## 1. Connect the database (5 minutes)
 
 1. Open the Vercel project → **Storage** → **Create Database** → **Neon** → connect it to the project.
-   Vercel adds `DATABASE_URL` to every environment automatically.
+   Neon's integration adds the connection string automatically. Depending on the integration version it is called `DATABASE_URL`, `POSTGRES_URL`, `NEON_DATABASE_URL` or a prefixed variant — `lib/backend.js` accepts any of them, so no renaming is needed.
+   **Redeploy after connecting**, because environment variables are only read by new deployments (Deployments → ⋯ → Redeploy).
 2. Open **Neon → SQL Editor** (from the Vercel storage tab) and paste the entire contents of [`db/schema.sql`](db/schema.sql). Run it.
    - It creates the tables, the guard triggers, the RPCs and the five art crews.
    - It is idempotent: running it twice changes nothing and never wipes a game in progress.
@@ -142,7 +143,7 @@ Read the story aloud from the host guide, agree the safety word, explain that pr
 
 | Symptom | Fix |
 |---|---|
-| `{"ok":false,"error":"The database is not configured yet…"}` | The Neon database is not connected to this Vercel project. Storage → connect Neon, then redeploy. |
+| `The database is not configured yet.` | No Neon connection string reached the function. Storage → connect (or create) the Neon database, then **redeploy** — env vars are not picked up by an existing deployment. If it is already connected, check Deployments → the function's Environment Variables for `DATABASE_URL`/`POSTGRES_URL`. |
 | `{"ok":false,"error":"…does not exist"}` from an API route | `db/schema.sql` was not run, or ran against a different database. Paste it in the Neon SQL Editor. |
 | Uploads fail with "Failed to retrieve the client token" | Blob store not connected, or `BLOB_READ_WRITE_TOKEN` is missing for the environment. |
 | Host PIN does not work | Compare `select value from settings where key='host_pin_sha256'` with `sha256` of what you typed. Reset with the SQL in step 4. |

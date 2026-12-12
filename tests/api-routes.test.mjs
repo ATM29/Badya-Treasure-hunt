@@ -162,3 +162,27 @@ test('upload token refuses folders, types and sizes outside the contract', async
   const res = await post('upload-token', { type: 'blob.generate-client-token', payload: { pathname: 'proof/x.mp4', callbackUrl: 'https://example.com/api/upload', clientPayload: '{}' } });
   assert.ok([200, 400, 503].includes(res.status), `unexpected ${res.status}`);
 });
+
+test('the database URL is found under any name Neon injects', async () => {
+  const { databaseUrl } = await import('../lib/backend.js');
+  const names = ['DATABASE_URL', 'POSTGRES_URL', 'NEON_DATABASE_URL', 'STORAGE_POSTGRES_URL', 'POSTGRES_PRISMA_URL'];
+  const saved = { ...process.env };
+  try {
+    for (const name of names) {
+      for (const other of names) delete process.env[other];
+      assert.equal(databaseUrl(), null, `nothing set for ${name}`);
+      process.env[name] = 'postgres://user:pass@example.neon.tech/db';
+      assert.equal(databaseUrl(), 'postgres://user:pass@example.neon.tech/db', `${name} is accepted`);
+    }
+    // A local URL still wins so `npm run dev` keeps using PGlite.
+    process.env.DATABASE_URL = 'postgres://local@127.0.0.1:4321/badya';
+    assert.equal(databaseUrl(), 'postgres://local@127.0.0.1:4321/badya');
+    // Anything that is not a Postgres URL is ignored rather than crashing.
+    for (const other of names) delete process.env[other];
+    process.env.DATABASE_URL = 'https://not-a-database';
+    assert.equal(databaseUrl(), null);
+  } finally {
+    for (const key of Object.keys(process.env)) if (!(key in saved)) delete process.env[key];
+    Object.assign(process.env, saved);
+  }
+});

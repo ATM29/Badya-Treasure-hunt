@@ -8,7 +8,7 @@ const NO_STORE = { 'cache-control': 'no-store' };
 export default async function handler(req, res) {
   if (req.method !== 'GET') return methodNotAllowed(res);
   if (!dbConfigured()) {
-    return fail(res, 503, 'The database is not configured yet. In Vercel, add the Neon DATABASE_URL environment variable (START-HERE.md → Connect the database).');
+    return fail(res, 503, 'The database is not configured yet. In Vercel, open Storage → connect a Neon database, then redeploy.');
   }
   try {
     const payload = await snapshotPayload();

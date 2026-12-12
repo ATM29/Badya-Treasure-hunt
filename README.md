@@ -47,7 +47,7 @@ tests/               Read-only content suite + isolated Postgres suite
 
 ### 1. Create the Neon database
 
-1. In Vercel: **Storage → Create Database → Neon**. Connect it to this project. Vercel injects `DATABASE_URL`.
+1. In Vercel: **Storage → Create Database → Neon**. Connect it to this project. Neon injects a connection string as `DATABASE_URL` (older integrations: `POSTGRES_URL`, `NEON_DATABASE_URL` or a prefixed variant); `lib/backend.js` accepts any of them. **Redeploy afterwards** — existing deployments do not see new environment variables.
 2. Open the Neon SQL Editor (or `psql "$DATABASE_URL"`) and run **all of `db/schema.sql`**.
    It is idempotent: re-running it is safe and never resets progress.
 3. Confirm you see five crews:
