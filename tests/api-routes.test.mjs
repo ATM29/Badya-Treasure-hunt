@@ -31,6 +31,17 @@ test('snapshot exposes the five crews before any hunt starts', async () => {
     ['crimson_cobras', 'emerald_ibises', 'golden_jackals', 'sapphire_scarabs', 'violet_vultures']);
   assert.equal(res.body.settings.roster_locked, 'false');
   assert.equal(res.body.progress.length, 0);
+  // The phone must be told whether proof uploads can work before it records
+  // anything: no Blob token in the test env means configured:false.
+  assert.equal(res.body.uploads.configured, false);
+
+  process.env.BLOB_READ_WRITE_TOKEN = 'vercel_blob_rw_test_token';
+  try {
+    const withBlob = await call('/api/snapshot');
+    assert.equal(withBlob.body.uploads.configured, true, 'a Blob token switches uploads on');
+  } finally {
+    delete process.env.BLOB_READ_WRITE_TOKEN;
+  }
 });
 
 test('read-only routes reject non-GET methods cleanly', async () => {

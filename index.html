@@ -34,6 +34,9 @@
   .btn.score{background:var(--gold);color:#fff;box-shadow:0 6px 18px rgba(185,138,46,.3);}
   .btn.host{background:#fff;color:var(--red);border:2px solid var(--red);}
   .note{font-size:12px;color:#7a6a4f;margin-top:18px;line-height:1.6;}
+  .storage{background:#fdf2f4;border:1px solid #f0c6cd;color:#8c2a36;border-radius:12px;
+    padding:11px 14px;font-size:13px;line-height:1.55;text-align:left;margin:6px 0 18px;font-weight:600}
+  .storage a{color:#8c2a36}
   .badge{display:inline-block;background:#f1e7d3;color:#6b5630;border-radius:999px;padding:3px 10px;
     font-size:11px;font-weight:800;letter-spacing:.5px;margin:0 3px;}
 </style>
@@ -54,6 +57,8 @@
     <a class="btn score" href="/scoreboard.html">🏆 Live scoreboard</a>
     <a class="btn host" href="/host">🔐 Host mission control</a>
 
+    <div id="storageNote" class="storage" hidden></div>
+
     <p class="note">
       <span class="badge">18 stops</span>
       <span class="badge">3 dare levels</span>
@@ -65,6 +70,22 @@
     </p>
   </div>
 </div>
+<script>
+/* If the deployment has no Blob store, say so up front: riddle answering,
+   missions and scoring all work, but video proof cannot be handed in. */
+fetch('/api/snapshot', { cache: 'no-store' })
+  .then((r) => r.json())
+  .then((d) => {
+    if (d && d.uploads && d.uploads.configured === false) {
+      const box = document.getElementById('storageNote');
+      box.hidden = false;
+      box.innerHTML = 'No file storage connected yet — riddles, missions, scoring and the scoreboard all work, '
+        + 'but crews cannot submit photo or video proof. Connect a Vercel Blob store, or use the host panel\'s '
+        + 'Quick points for performances. <a href="/api/health">Details</a>';
+    }
+  })
+  .catch(() => {});
+</script>
 </body>
 </html>
 

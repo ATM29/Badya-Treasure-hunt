@@ -1159,7 +1159,7 @@ const FINISH_PTS={1:10,2:6,3:3};
 let S={team:localStorage.getItem('ght_team')||null,teams:[],progress:[],meta:null,events:[],settings:{},
        finishes:[],players:[],missions:[],tab:'play',hostMode:false,playView:'riddle',curStop:null,reveal:null,
        _loaded:false,photo:null,mediaType:null,gauntletPick:null,gTimer:null,gStart:0,waitTimer:null,hintMsg:'',wrongN:0,quiz:{},justDone:null,
-       pinHash:localStorage.getItem('ght_pin_hash')||null};
+       pinHash:localStorage.getItem('ght_pin_hash')||null,uploadsOk:true};
 let lastData='',loadGeneration=0;
 
 function $(id){return document.getElementById(id);}
@@ -1229,6 +1229,7 @@ async function loadAll(){
     const d=await api('/api/snapshot');
     if(generation!==loadGeneration)return false;
     S.teams=d.teams||[];S.players=d.players||[];S.progress=d.progress||[];
+    S.uploadsOk=!(d.uploads&&d.uploads.configured===false);
     S.meta=(d.meta||[]).find(x=>x.team_id===S.team)||null;
     S.events=d.events||[];S.settings=d.settings||{};
     S.finishes=d.finishes||[];S.missions=d.missions||[];
@@ -1539,9 +1540,14 @@ function onVideo(ev){
   saveMedia(curStop(),'video',f);
   const n=curStop();renderDare(STOPS[n-1]);
 }
+/* Proof storage is a Vercel Blob store. Until it is connected, say so once and
+   plainly instead of letting a crew film a performance that cannot be handed in. */
+const UPLOAD_OFF_MSG='Proof uploads are not switched on yet: this site has no file storage connected. Show your performance to the host instead, and they can award the dare with Quick points from the host panel.';
+function uploadsBlocked(){if(S.uploadsOk)return false;pmsg(UPLOAD_OFF_MSG,'err');return true;}
 /* Browser-direct upload to Vercel Blob: videos never pass through a
    serverless function, so the 4.5 MB request limit does not apply. */
 async function uploadProof(label,media){
+  if(!S.uploadsOk)throw new Error(UPLOAD_OFF_MSG);
   const photo=media?media.url:S.photo,isVid=(media?media.type:S.mediaType)==='video',tid=media?media.owner:S.team;
   const blob=await (await fetch(photo)).blob();
   const head=new Uint8Array(await blob.slice(0,16).arrayBuffer());
@@ -1564,7 +1570,9 @@ async function uploadProof(label,media){
   // Local development has no Blob store: the dev server advertises a stub and
   // stores the file under /dev-media/ so every upload flow can be exercised.
   const probe=await fetch('/api/upload',{method:'HEAD'}).catch(()=>null);
-  if(probe&&probe.ok&&probe.headers.get('x-dev-blob-stub')==='1'){
+  const stubbed=Boolean(probe&&probe.ok&&probe.headers.get('x-dev-blob-stub')==='1');
+  if(stubbed)S.uploadsOk=true;
+  if(stubbed){
     const put=await fetch('/dev-media/upload?pathname='+encodeURIComponent(pathname),{method:'POST',body:blob});
     const saved=await put.json();
     if(!put.ok||!saved.url)throw new Error(saved.error||'Local upload failed');
@@ -1590,6 +1598,7 @@ async function acceptDare(n){
   if(!level){pmsg('Choose your dare difficulty first.','err');return;}
   if(!pr.dare_legacy&&S.mediaType!=='video'){pmsg('This performance needs video proof showing all checklist items.','err');return;}
   if(!S.photo){pmsg('Capture a photo or video first.','err');return;}
+  if(uploadsBlocked())return;
   S.dareSending=true;
   const btn=$('claimBtn');if(btn)btn.disabled=true;
   pmsg('Uploading your proof…','ok');
@@ -1885,6 +1894,7 @@ async function submitMission(id){
   if(S.missionSending)return;
   const pr=missionRow(id);
   if(!MISSIONS.some(m=>m.id===id)||!S.photo||finished()||(pr&&['approved','failed','pending'].includes(pr.host_status))){pmsg('Choose proof for an open mission first.','err');return;}
+  if(uploadsBlocked())return;
   const tid=S.team;
   S.missionSending=true;const b=$('missionSend');if(b)b.disabled=true;
   try{
@@ -2175,6 +2185,7 @@ async function submitBroadcastProof(id){
   const media=S.broadcastMedia&&S.broadcastMedia[broadcastFileKey(id)];
   const r=broadcastResponse(id);
   if(!media){showMsg('Choose a photo or video response first.','err');return;}
+  if(!S.uploadsOk){showMsg(UPLOAD_OFF_MSG,'err');return;}
   const b=$('broadcastSend');if(b)b.disabled=true;
   try{
     const pub=await uploadProof('broadcast-'+id,media);
@@ -2226,6 +2237,7 @@ async function saveBroadcastDraft(){
   if(!S.hostMode||S.savingBroadcast)return;
   const d={...hostBroadcastDraft()},points=Number(d.points),minutes=String(d.minutes).trim()===''?null:Number(d.minutes),media=S.hostBroadcastMedia;
   if(!d.title.trim()||!d.instructions.trim()||!media||!Number.isInteger(points)||points<1||points>100||(minutes!==null&&(!Number.isInteger(minutes)||minutes<1||minutes>60))){alert('Add a title, instructions and video. Points: 1–100. Minutes: 1–60 or blank.');return;}
+  if(!S.uploadsOk){alert('Video requests need the Blob store. '+UPLOAD_OFF_MSG);return;}
   S.savingBroadcast=true;renderHostBroadcastPanel();
   try{
     const url=await uploadProof('host-broadcast',media);
