@@ -94,6 +94,10 @@ function page(state, message = '') {
 <script>
 const btn = document.getElementById('go'), msg = document.getElementById('msg');
 function show(text, kind) { msg.hidden = false; msg.className = 'msg ' + kind; msg.textContent = text; }
+async function readJson(res) {
+  const text = await res.text();
+  try { return JSON.parse(text); } catch { return { ok: res.ok, error: text.slice(0, 300) || ('Request failed (' + res.status + ')') }; }
+}
 async function sha256hex(text) {
   const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
   return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
@@ -102,14 +106,14 @@ btn.addEventListener('click', async () => {
   btn.disabled = true; show('Installing… this takes a few seconds.', 'ok');
   try {
     let pinHash = '';
-    let res = await fetch('/api/setup', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ apply: true }) });
-    let data = await res.json().catch(() => ({}));
+    let res = await fetch('/api/setup?format=json', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ apply: true }) });
+    let data = await readJson(res);
     if (res.status === 403) {
       const pin = prompt('This database already has data. Enter the host PIN to re-install:');
       if (!pin) { btn.disabled = false; show('Cancelled.', 'err'); return; }
       pinHash = await sha256hex(pin);
-      res = await fetch('/api/setup', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ apply: true, pinHash }) });
-      data = await res.json().catch(() => ({}));
+      res = await fetch('/api/setup?format=json', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ apply: true, pinHash }) });
+      data = await readJson(res);
     }
     if (!res.ok || !data.ok) throw new Error(data.error || ('Request failed (' + res.status + ')'));
     show(data.message + '\\nCrews: ' + data.schema.crews + ' · host PIN seeded: ' + (data.schema.hostPinSet ? 'yes' : 'no'), 'ok');
@@ -134,7 +138,11 @@ export default async function handler(req, res) {
   }
 
   const url = new URL(req.url, 'http://localhost');
-  const wantsJson = url.searchParams.get('format') === 'json'
+  // Machine callers (fetch with a JSON body) must always get JSON back, even if
+  // they forget ?format=json. Browsers submitting the plain form get the page.
+  const format = url.searchParams.get('format');
+  const wantsJson = format === 'json'
+    || (format !== 'html' && String(req.headers['content-type'] || '').includes('application/json'))
     || String(req.headers.accept || '').includes('application/json');
 
   if (req.method === 'GET' || req.method === 'HEAD') {

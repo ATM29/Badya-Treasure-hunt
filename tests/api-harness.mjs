@@ -43,7 +43,8 @@ async function invoke(path, { method = 'GET', body, headers = {} } = {}) {
   const req = Readable.from(raw);
   req.method = method;
   req.url = path;
-  req.headers = { ...headers };
+  // fetch() sets this automatically when a body is stringified; mirror it.
+  req.headers = { ...(body === undefined ? {} : { 'content-type': 'application/json' }), ...headers };
   const res = fakeResponse();
   await handler(req, res);
   let parsed = null;

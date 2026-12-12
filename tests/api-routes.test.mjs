@@ -262,6 +262,17 @@ test('setup refuses unconfirmed or unauthenticated re-applies', async () => {
   assert.equal(after.body.settings.host_pin_sha256, before.body.settings.host_pin_sha256);
 });
 
+test('a JSON POST always gets JSON back, even without ?format=json', async () => {
+  // This exact combination produced "Install failed: Request failed (200)":
+  // the typed fetch forgot ?format=json and the route answered with HTML.
+  const res = await post('setup', { apply: true, pinHash: sha256(PIN) });
+  assert.equal(res.status, 200);
+  assert.ok(res.body, 'the reply must parse as JSON, got: ' + res.raw.slice(0, 120));
+  assert.equal(res.body.ok, true);
+  assert.ok(res.body.applied >= 60);
+  assert.match(res.body.message, /five art crews/);
+});
+
 test('setup installs an entirely empty database without a PIN', async () => {
   // Simulate the first-run case by dropping every table the schema owns.
   const { sqlQuery } = await import('../lib/backend.js');
