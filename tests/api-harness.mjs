@@ -31,17 +31,19 @@ function fakeResponse() {
   };
 }
 
-async function invoke(path, { method = 'GET', body } = {}) {
-  if (!modules.has(path)) {
-    const file = path.slice('/api/'.length); // no extension here: ESM needs one
+async function invoke(path, { method = 'GET', body, headers = {} } = {}) {
+  const route = path.split('?')[0]; // ?format=json and friends are query strings
+  if (!modules.has(route)) {
+    const file = route.slice('/api/'.length); // no extension here: ESM needs one
     const mod = await import(`../api/${file}.js`);
-    modules.set(path, mod.default);
+    modules.set(route, mod.default);
   }
-  const handler = modules.get(path);
+  const handler = modules.get(route);
   const raw = body === undefined ? [] : [Buffer.from(JSON.stringify(body))];
   const req = Readable.from(raw);
   req.method = method;
   req.url = path;
+  req.headers = { ...headers };
   const res = fakeResponse();
   await handler(req, res);
   let parsed = null;

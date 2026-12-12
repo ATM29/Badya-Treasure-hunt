@@ -218,30 +218,45 @@ test('schema splitter keeps dollar-quoted function bodies whole', async () => {
   assert.equal(statements.filter((s) => s.includes('return 1')).length, 1);
 });
 
-test('setup reports the installed schema and refuses unprotected re-applies', async () => {
-  // Fresh database already seeded by the harness, so GET is a status call.
+test('setup page renders for a host and reports the JSON state on request', async () => {
+  // A browser gets a page with an Install button, not raw JSON.
   let res = await call('/api/setup');
+  assert.equal(res.status, 200);
+  assert.match(res.headers['content-type'] || 'text/html', /text\/html/);
+  assert.match(res.raw, /Install the database schema|Re-install the schema/);
+  assert.match(res.raw, /Art crews seeded/);
+
+  // The machine-readable view keeps the old shape.
+  res = await call('/api/setup?format=json');
   assert.equal(res.status, 200);
   assert.equal(res.body.schema.installed, true);
   assert.equal(res.body.schema.crews, 5);
   assert.equal(res.body.schema.hostPinSet, true);
+});
+
+test('setup refuses unconfirmed or unauthenticated re-applies', async () => {
+  // A POST without {"apply":true} is rejected.
+  let res = await post('setup', {});
+  assert.equal(res.status, 400);
+  assert.match(res.body.error, /apply/);
 
   // Re-applying without the PIN is refused, and nothing changes.
-  res = await post('setup', {});
+  res = await post('setup', { apply: true });
   assert.equal(res.status, 403);
-  assert.match(res.body.error, /pinHash/);
+  assert.match(res.body.error, /host PIN/);
 
   // Wrong hash is refused too.
-  res = await post('setup', { pinHash: 'deadbeef' });
+  res = await post('setup?format=json', { apply: true, pinHash: 'deadbeef' });
   assert.equal(res.status, 403);
 
   // With the right hash the idempotent schema applies cleanly and keeps data.
   const before = await call('/api/snapshot');
-  res = await post('setup', { pinHash: sha256(PIN) });
+  res = await post('setup?format=json', { apply: true, pinHash: sha256(PIN) });
   assert.equal(res.status, 200, res.raw);
   assert.ok(res.body.applied >= 60, `expected the full file, got ${res.body.applied}`);
   assert.equal(res.body.schema.installed, true);
   assert.equal(res.body.schema.crews, 5);
+  assert.match(res.body.message, /five art crews/);
   const after = await call('/api/snapshot');
   assert.deepEqual(after.body.players, before.body.players, 'roster survives a re-apply');
   assert.equal(after.body.settings.host_pin_sha256, before.body.settings.host_pin_sha256);
@@ -254,10 +269,16 @@ test('setup installs an entirely empty database without a PIN', async () => {
     'game_meta', 'score_events', 'art_stops', 'players', 'settings', 'teams']) {
     await sqlQuery(`drop table if exists public.${table} cascade`, []);
   }
-  let res = await call('/api/setup');
+  let res = await call('/api/setup?format=json');
   assert.equal(res.body.schema.installed, false);
+  assert.match(res.body.schema.error, /does not exist/);
 
-  res = await post('setup', {});
+  // The page shows the install button on an empty database.
+  res = await call('/api/setup');
+  assert.equal(res.status, 200);
+  assert.match(res.raw, /Install the database schema/);
+
+  res = await post('setup?format=json', { apply: true });
   assert.equal(res.status, 200, res.raw);
   assert.equal(res.body.schema.installed, true);
   assert.equal(res.body.schema.crews, 5);
